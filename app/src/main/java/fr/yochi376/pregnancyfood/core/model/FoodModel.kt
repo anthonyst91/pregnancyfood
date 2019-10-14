@@ -1,0 +1,370 @@
+package fr.yochi376.pregnancyfood.core.model
+
+import com.squareup.moshi.Json
+
+/**
+ * Columns not handled yet:
+ * - col_5 ORIGGPCD
+ * - col_7 ORIGFDCD
+ * - col_36 -> col_49 (included)
+ */
+data class FoodModel(
+
+    /**
+     * The name of this food (french)
+     * Example: Beurre léger (60%-62% MG)
+     */
+    @field:Json(name = "col_8")
+    val nameFr: String,
+
+    /**
+     * The name of this food (english)
+     * Example: Butter light (60%-62% fat)
+     */
+    @field:Json(name = "col_8")
+    val nameEn: String,
+
+    /**
+     * The status of this food
+     * Example: OK, ATTENTION, INTERDIT
+     */
+    @field:Json(name = "col_1")
+    val status: String,
+
+    /**
+     * The risks of this food
+     * Example: Toxoplasmose
+     */
+    @field:Json(name = "col_2")
+    val risk: String?,
+
+    /**
+     * Extra information about this food
+     * Example: Do not eat rare
+     */
+    @field:Json(name = "col_3")
+    val info: String,
+
+    /**
+     * The group of this food
+     * Example: Drinks
+     */
+    @field:Json(name = "col_4")
+    val group: String,
+
+    /**
+     * The sub-group of this food
+     * Example: Beers
+     */
+    @field:Json(name = "col_6")
+    val subGroup: String,
+
+    /**
+     * Amount of sodium in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_9")
+    val sodium: String,
+
+    /**
+     * Amount of magnesium in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_10")
+    val magnesium: String,
+
+    /**
+     * Amount of phosphorus in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_11")
+    val phosphorus: String,
+
+    /**
+     * Amount of potassium in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_12")
+    val potassium: String,
+
+    /**
+     * Amount of calcium in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_13")
+    val calcium: String,
+
+    /**
+     * Amount of manganese in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_14")
+    val manganese: String,
+
+    /**
+     * Amount of iron in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_15")
+    val iron: String,
+
+    /**
+     * Amount of copper in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_16")
+    val copper: String,
+
+    /**
+     * Amount of zinc in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_17")
+    val zinc: String,
+
+    /**
+     * Amount of selenium in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_18")
+    val selenium: String,
+
+    /**
+     * Amount of iodine in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_19")
+    val iodine: String,
+
+    /**
+     * Amount of protein in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_20")
+    val protein: String,
+
+    /**
+     * Amount of raw protein in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_21")
+    val rawProtein: String,
+
+    /**
+     * Amount of carbohydrates in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_22")
+    val carbohydrates: String,
+
+    /**
+     * Amount of sugar in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_23")
+    val sugar: String,
+
+    /**
+     * Amount of starch in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_26")
+    val starch: String,
+
+    /**
+     * Amount of energy in this food
+     * Unit: kJ/100g
+     */
+    @field:Json(name = "col_24")
+    val energyKj: Float,
+
+    /**
+     * Amount of energy in this food
+     * Unit: kcal/100g
+     */
+    @field:Json(name = "col_25")
+    val energyKcal: Float,
+
+    /**
+     * Amount of energy in this food (Jones's factor)
+     * Unit: kJ/100g
+     */
+    @field:Json(name = "col_27")
+    val energyJonesKj: Float,
+
+    /**
+     * Amount of energy in this food (Jones's factor)
+     * Unit: kcal/100g
+     */
+    @field:Json(name = "col_28")
+    val energyJonesKcal: Float,
+
+    /**
+     * Amount of total polyols in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_29")
+    val totalPolyols: String,
+
+    /**
+     * Amount of fiber in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_30")
+    val fiber: String,
+
+    /**
+     * Amount of water in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_31")
+    val water: String,
+
+    /**
+     * Amount of lipids in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_32")
+    val lipids: String,
+
+    /**
+     * Amount of saturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_33")
+    val saturatedFattyAcids: String,
+
+    /**
+     * Amount of monounsaturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_34")
+    val monounsaturatedFattyAcids: String,
+
+    /**
+     * Amount of polyunsaturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_35")
+    val polyunsaturatedFattyAcids: String,
+
+    /**
+     * Amount of retinol in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_50")
+    val retinol: String,
+
+    /**
+     * Amount of beta carotene in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_51")
+    val betaCarotene: String,
+
+    /**
+     * Amount of D vitamin in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_52")
+    val vitaminD: String,
+
+    /**
+     * Amount of E vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_53")
+    val vitaminE: String,
+
+    /**
+     * Amount of K1 vitamin in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_54")
+    val vitaminK1: String,
+
+    /**
+     * Amount of K2 vitamin in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_55")
+    val vitaminK2: String,
+
+    /**
+     * Amount of C vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_56")
+    val vitaminC: String,
+
+    /**
+     * Amount of B1 (thiamin) vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_57")
+    val vitaminB1: String,
+
+    /**
+     * Amount of B2 (riboflavin) vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_58")
+    val vitaminB2: String,
+
+    /**
+     * Amount of B3 (PP / niacin) vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_59")
+    val vitaminB3: String,
+
+    /**
+     * Amount of B5 (pantothenic acid) vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_60")
+    val vitaminB5: String,
+
+    /**
+     * Amount of B6 vitamin in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_61")
+    val vitaminB6: String,
+
+    /**
+     * Amount of B12 vitamin in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_62")
+    val vitaminB12: String,
+
+    /**
+     * Amount of B9 (total folates) vitamin in this food
+     * Unit: μg/100g
+     */
+    @field:Json(name = "col_63")
+    val vitaminB9: String,
+
+    /**
+     * Amount of alcohol in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_64")
+    val alcohol: String,
+
+    /**
+     * Amount of organic acids in this food
+     * Unit: g/100g
+     */
+    @field:Json(name = "col_65")
+    val organicAcids: String,
+
+    /**
+     * Amount of cholesterol in this food
+     * Unit: mg/100g
+     */
+    @field:Json(name = "col_66")
+    val cholesterol: String
+
+)

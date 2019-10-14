@@ -16,4 +16,9 @@
         android:icon="@drawable/ic_minerals"
         android:title="@string/title_minerals" />
 
+    <item
+        android:id="@+id/navigation_vitamins"
+        android:icon="@drawable/ic_vitamins"
+        android:title="@string/title_vitamins" />
+
 </menu>

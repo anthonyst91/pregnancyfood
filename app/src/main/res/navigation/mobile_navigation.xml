@@ -24,4 +24,10 @@
         android:label="@string/title_minerals"
         tools:layout="@layout/fragment_minerals" />
 
+    <fragment
+        android:id="@+id/navigation_vitamins"
+        android:name="fr.yochi376.pregnancyfood.ui.vitamins.VitaminsFragment"
+        android:label="@string/title_vitamins"
+        tools:layout="@layout/fragment_vitamins" />
+
 </navigation>

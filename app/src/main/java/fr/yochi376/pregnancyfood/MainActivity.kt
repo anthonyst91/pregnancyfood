@@ -32,7 +32,8 @@ class MainActivity : AppCompatActivity() {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         val appBarConfiguration = AppBarConfiguration(
-            setOf(R.id.navigation_home, R.id.navigation_food, R.id.navigation_minerals)
+            setOf(R.id.navigation_home, R.id.navigation_food,
+                R.id.navigation_minerals, R.id.navigation_vitamins)
         )
 
         setupActionBarWithNavController(navController, appBarConfiguration)
