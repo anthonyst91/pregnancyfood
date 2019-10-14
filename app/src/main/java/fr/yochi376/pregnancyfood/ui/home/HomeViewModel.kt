@@ -6,8 +6,14 @@ import androidx.lifecycle.ViewModel
 
 class HomeViewModel : ViewModel() {
 
+    ////////////////////////////////////////////
+    // Attributes //////////////////////////////
+    ////////////////////////////////////////////
+
     private val _text = MutableLiveData<String>().apply {
-        value = "This is home Fragment"
+        value = "This is the home page"
     }
+
     val text: LiveData<String> = _text
+
 }

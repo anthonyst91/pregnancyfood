@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#008577</color>
-    <color name="colorPrimaryDark">#00574B</color>
-    <color name="colorAccent">#D81B60</color>
+
+    <!-- Material: Purple 500 -->
+    <color name="colorPrimary">#9c27b0</color>
+
+    <!-- Material: Purple 900 -->
+    <color name="colorPrimaryDark">#4a148c</color>
+
+    <!-- Material: Red A700 -->
+    <color name="colorAccent">#d50000</color>
+
 </resources>
