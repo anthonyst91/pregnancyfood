@@ -1,5 +1,8 @@
 package fr.yochi376.pregnancyfood.core.model
 
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import com.squareup.moshi.Json
 
 /**
@@ -8,12 +11,24 @@ import com.squareup.moshi.Json
  * - col_7 ORIGFDCD
  * - col_36 -> col_49 (included)
  */
+@Entity(tableName = FoodModel.TABLE_NAME)
 data class FoodModel(
+
+    /**
+     * The food ID from Ciqual table (ORIGFDCD)
+     * Example: 24523
+     *
+     */
+    @PrimaryKey
+    @ColumnInfo(name = "col_7")
+    @field:Json(name = "col_7")
+    val foodId: String,
 
     /**
      * The name of this food (french)
      * Example: Beurre léger (60%-62% MG)
      */
+    @ColumnInfo(name = "col_8")
     @field:Json(name = "col_8")
     val nameFr: String,
 
@@ -21,13 +36,15 @@ data class FoodModel(
      * The name of this food (english)
      * Example: Butter light (60%-62% fat)
      */
-    @field:Json(name = "col_8")
+    @ColumnInfo(name = "col_8_en")
+    @field:Json(name = "col_8_en")
     val nameEn: String,
 
     /**
      * The status of this food
      * Example: OK, ATTENTION, INTERDIT
      */
+    @ColumnInfo(name = "col_1")
     @field:Json(name = "col_1")
     val status: String,
 
@@ -35,13 +52,15 @@ data class FoodModel(
      * The risks of this food
      * Example: Toxoplasmose
      */
+    @ColumnInfo(name = "col_2")
     @field:Json(name = "col_2")
-    val risk: String?,
+    val risk: String,
 
     /**
      * Extra information about this food
      * Example: Do not eat rare
      */
+    @ColumnInfo(name = "col_3")
     @field:Json(name = "col_3")
     val info: String,
 
@@ -49,6 +68,7 @@ data class FoodModel(
      * The group of this food
      * Example: Drinks
      */
+    @ColumnInfo(name = "col_4")
     @field:Json(name = "col_4")
     val group: String,
 
@@ -56,6 +76,7 @@ data class FoodModel(
      * The sub-group of this food
      * Example: Beers
      */
+    @ColumnInfo(name = "col_6")
     @field:Json(name = "col_6")
     val subGroup: String,
 
@@ -63,6 +84,7 @@ data class FoodModel(
      * Amount of sodium in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_9")
     @field:Json(name = "col_9")
     val sodium: String,
 
@@ -70,6 +92,7 @@ data class FoodModel(
      * Amount of magnesium in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_10")
     @field:Json(name = "col_10")
     val magnesium: String,
 
@@ -77,6 +100,7 @@ data class FoodModel(
      * Amount of phosphorus in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_11")
     @field:Json(name = "col_11")
     val phosphorus: String,
 
@@ -84,6 +108,7 @@ data class FoodModel(
      * Amount of potassium in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_12")
     @field:Json(name = "col_12")
     val potassium: String,
 
@@ -91,6 +116,7 @@ data class FoodModel(
      * Amount of calcium in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_13")
     @field:Json(name = "col_13")
     val calcium: String,
 
@@ -98,6 +124,7 @@ data class FoodModel(
      * Amount of manganese in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_14")
     @field:Json(name = "col_14")
     val manganese: String,
 
@@ -105,6 +132,7 @@ data class FoodModel(
      * Amount of iron in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_15")
     @field:Json(name = "col_15")
     val iron: String,
 
@@ -112,6 +140,7 @@ data class FoodModel(
      * Amount of copper in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_16")
     @field:Json(name = "col_16")
     val copper: String,
 
@@ -119,6 +148,7 @@ data class FoodModel(
      * Amount of zinc in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_17")
     @field:Json(name = "col_17")
     val zinc: String,
 
@@ -126,6 +156,7 @@ data class FoodModel(
      * Amount of selenium in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_18")
     @field:Json(name = "col_18")
     val selenium: String,
 
@@ -133,6 +164,7 @@ data class FoodModel(
      * Amount of iodine in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_19")
     @field:Json(name = "col_19")
     val iodine: String,
 
@@ -140,6 +172,7 @@ data class FoodModel(
      * Amount of protein in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_20")
     @field:Json(name = "col_20")
     val protein: String,
 
@@ -147,6 +180,7 @@ data class FoodModel(
      * Amount of raw protein in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_21")
     @field:Json(name = "col_21")
     val rawProtein: String,
 
@@ -154,6 +188,7 @@ data class FoodModel(
      * Amount of carbohydrates in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_22")
     @field:Json(name = "col_22")
     val carbohydrates: String,
 
@@ -161,6 +196,7 @@ data class FoodModel(
      * Amount of sugar in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_23")
     @field:Json(name = "col_23")
     val sugar: String,
 
@@ -168,6 +204,7 @@ data class FoodModel(
      * Amount of starch in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_26")
     @field:Json(name = "col_26")
     val starch: String,
 
@@ -175,34 +212,39 @@ data class FoodModel(
      * Amount of energy in this food
      * Unit: kJ/100g
      */
+    @ColumnInfo(name = "col_24")
     @field:Json(name = "col_24")
-    val energyKj: Float,
+    val energyKj: String,
 
     /**
      * Amount of energy in this food
      * Unit: kcal/100g
      */
+    @ColumnInfo(name = "col_25")
     @field:Json(name = "col_25")
-    val energyKcal: Float,
+    val energyKcal: String,
 
     /**
      * Amount of energy in this food (Jones's factor)
      * Unit: kJ/100g
      */
+    @ColumnInfo(name = "col_27")
     @field:Json(name = "col_27")
-    val energyJonesKj: Float,
+    val energyJonesKj: String,
 
     /**
      * Amount of energy in this food (Jones's factor)
      * Unit: kcal/100g
      */
+    @ColumnInfo(name = "col_28")
     @field:Json(name = "col_28")
-    val energyJonesKcal: Float,
+    val energyJonesKcal: String,
 
     /**
      * Amount of total polyols in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_29")
     @field:Json(name = "col_29")
     val totalPolyols: String,
 
@@ -210,6 +252,7 @@ data class FoodModel(
      * Amount of fiber in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_30")
     @field:Json(name = "col_30")
     val fiber: String,
 
@@ -217,6 +260,7 @@ data class FoodModel(
      * Amount of water in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_31")
     @field:Json(name = "col_31")
     val water: String,
 
@@ -224,6 +268,7 @@ data class FoodModel(
      * Amount of lipids in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_32")
     @field:Json(name = "col_32")
     val lipids: String,
 
@@ -231,6 +276,7 @@ data class FoodModel(
      * Amount of saturated fatty acids in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_33")
     @field:Json(name = "col_33")
     val saturatedFattyAcids: String,
 
@@ -238,6 +284,7 @@ data class FoodModel(
      * Amount of monounsaturated fatty acids in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_34")
     @field:Json(name = "col_34")
     val monounsaturatedFattyAcids: String,
 
@@ -245,6 +292,7 @@ data class FoodModel(
      * Amount of polyunsaturated fatty acids in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_35")
     @field:Json(name = "col_35")
     val polyunsaturatedFattyAcids: String,
 
@@ -252,6 +300,7 @@ data class FoodModel(
      * Amount of retinol in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_50")
     @field:Json(name = "col_50")
     val retinol: String,
 
@@ -259,6 +308,7 @@ data class FoodModel(
      * Amount of beta carotene in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_51")
     @field:Json(name = "col_51")
     val betaCarotene: String,
 
@@ -266,6 +316,7 @@ data class FoodModel(
      * Amount of D vitamin in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_52")
     @field:Json(name = "col_52")
     val vitaminD: String,
 
@@ -273,6 +324,7 @@ data class FoodModel(
      * Amount of E vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_53")
     @field:Json(name = "col_53")
     val vitaminE: String,
 
@@ -280,6 +332,7 @@ data class FoodModel(
      * Amount of K1 vitamin in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_54")
     @field:Json(name = "col_54")
     val vitaminK1: String,
 
@@ -287,6 +340,7 @@ data class FoodModel(
      * Amount of K2 vitamin in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_55")
     @field:Json(name = "col_55")
     val vitaminK2: String,
 
@@ -294,6 +348,7 @@ data class FoodModel(
      * Amount of C vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_56")
     @field:Json(name = "col_56")
     val vitaminC: String,
 
@@ -301,6 +356,7 @@ data class FoodModel(
      * Amount of B1 (thiamin) vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_57")
     @field:Json(name = "col_57")
     val vitaminB1: String,
 
@@ -308,6 +364,7 @@ data class FoodModel(
      * Amount of B2 (riboflavin) vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_58")
     @field:Json(name = "col_58")
     val vitaminB2: String,
 
@@ -315,6 +372,7 @@ data class FoodModel(
      * Amount of B3 (PP / niacin) vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_59")
     @field:Json(name = "col_59")
     val vitaminB3: String,
 
@@ -322,6 +380,7 @@ data class FoodModel(
      * Amount of B5 (pantothenic acid) vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_60")
     @field:Json(name = "col_60")
     val vitaminB5: String,
 
@@ -329,6 +388,7 @@ data class FoodModel(
      * Amount of B6 vitamin in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_61")
     @field:Json(name = "col_61")
     val vitaminB6: String,
 
@@ -336,6 +396,7 @@ data class FoodModel(
      * Amount of B12 vitamin in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_62")
     @field:Json(name = "col_62")
     val vitaminB12: String,
 
@@ -343,6 +404,7 @@ data class FoodModel(
      * Amount of B9 (total folates) vitamin in this food
      * Unit: μg/100g
      */
+    @ColumnInfo(name = "col_63")
     @field:Json(name = "col_63")
     val vitaminB9: String,
 
@@ -350,6 +412,7 @@ data class FoodModel(
      * Amount of alcohol in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_64")
     @field:Json(name = "col_64")
     val alcohol: String,
 
@@ -357,6 +420,7 @@ data class FoodModel(
      * Amount of organic acids in this food
      * Unit: g/100g
      */
+    @ColumnInfo(name = "col_65")
     @field:Json(name = "col_65")
     val organicAcids: String,
 
@@ -364,7 +428,82 @@ data class FoodModel(
      * Amount of cholesterol in this food
      * Unit: mg/100g
      */
+    @ColumnInfo(name = "col_66")
     @field:Json(name = "col_66")
-    val cholesterol: String
+    val cholesterol: String,
 
-)
+    ////////////////////////////////////////////
+    // Unused fields ///////////////////////////
+    ////////////////////////////////////////////
+
+    @ColumnInfo(name = "col_5")
+    @field:Json(name = "col_5")
+    val col5: String,
+
+    @ColumnInfo(name = "col_36")
+    @field:Json(name = "col_36")
+    val col36: String,
+
+    @ColumnInfo(name = "col_37")
+    @field:Json(name = "col_37")
+    val col37: String,
+
+    @ColumnInfo(name = "col_38")
+    @field:Json(name = "col_38")
+    val col38: String,
+
+    @ColumnInfo(name = "col_39")
+    @field:Json(name = "col_39")
+    val col39: String,
+
+    @ColumnInfo(name = "col_40")
+    @field:Json(name = "col_40")
+    val col40: String,
+
+    @ColumnInfo(name = "col_41")
+    @field:Json(name = "col_41")
+    val col41: String,
+
+    @ColumnInfo(name = "col_42")
+    @field:Json(name = "col_42")
+    val col42: String,
+
+    @ColumnInfo(name = "col_43")
+    @field:Json(name = "col_43")
+    val col43: String,
+
+    @ColumnInfo(name = "col_44")
+    @field:Json(name = "col_44")
+    val col44: String,
+
+    @ColumnInfo(name = "col_45")
+    @field:Json(name = "col_45")
+    val col45: String,
+
+    @ColumnInfo(name = "col_46")
+    @field:Json(name = "col_46")
+    val col46: String,
+
+    @ColumnInfo(name = "col_47")
+    @field:Json(name = "col_47")
+    val col47: String,
+
+    @ColumnInfo(name = "col_48")
+    @field:Json(name = "col_48")
+    val col48: String,
+
+    @ColumnInfo(name = "col_49")
+    @field:Json(name = "col_49")
+    val col49: String) {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        internal const val TABLE_NAME = "food"
+
+    }
+
+}
