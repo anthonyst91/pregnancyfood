@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.core.database
 
 import android.content.Context
-import androidx.room.*
-import androidx.sqlite.db.SupportSQLiteOpenHelper
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import fr.yochi376.pregnancyfood.core.database.dao.FoodDao
 import fr.yochi376.pregnancyfood.core.model.FoodModel
+import java.util.*
 
 @Database(
     entities = [FoodModel::class],
@@ -17,8 +20,9 @@ abstract class FoodDatabase internal constructor(): RoomDatabase() {
 
     companion object {
 
-        const val DATABASE_NAME = "food_database"
+        private const val ASSETS_DATABASE_PATH = "database/food_db.v%d.sqlite"
 
+        const val DATABASE_NAME = "food_database"
         const val DATABASE_VERSION = 1
 
         private var instance: FoodDatabase? = null
@@ -26,11 +30,12 @@ abstract class FoodDatabase internal constructor(): RoomDatabase() {
         @Synchronized
         fun getInstance(context: Context): FoodDatabase {
             if (instance == null) {
-                // Copy the database file if needed
-                AssetsDatabaseParser(context).copyAttachedDatabase()
+                val databasePath = String.format(Locale.getDefault(),
+                    ASSETS_DATABASE_PATH, DATABASE_VERSION)
 
                 instance = Room
                     .databaseBuilder(context, FoodDatabase::class.java, DATABASE_NAME)
+                    .createFromAsset(databasePath)
                     .build()
             }
             return instance!!
@@ -39,15 +44,9 @@ abstract class FoodDatabase internal constructor(): RoomDatabase() {
     }
 
     ////////////////////////////////////////////
-    // Implementation //////////////////////////
+    // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    override fun createOpenHelper(config: DatabaseConfiguration?): SupportSQLiteOpenHelper {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
-
-    override fun clearAllTables() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+    abstract fun foodDao(): FoodDao
 
 }

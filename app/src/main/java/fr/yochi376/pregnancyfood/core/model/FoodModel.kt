@@ -14,8 +14,15 @@ import com.squareup.moshi.Json
 @Entity(tableName = FoodModel.TABLE_NAME)
 data class FoodModel(
 
-    @PrimaryKey(autoGenerate = true)
-    val uid: Long,
+    /**
+     * The food ID from Ciqual table (ORIGFDCD)
+     * Example: 24523
+     *
+     */
+    @PrimaryKey
+    @ColumnInfo(name = "col_7")
+    @field:Json(name = "col_7")
+    val foodId: String,
 
     /**
      * The name of this food (french)
@@ -47,7 +54,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_2")
     @field:Json(name = "col_2")
-    val risk: String?,
+    val risk: String,
 
     /**
      * Extra information about this food
@@ -207,7 +214,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_24")
     @field:Json(name = "col_24")
-    val energyKj: Float,
+    val energyKj: String,
 
     /**
      * Amount of energy in this food
@@ -215,7 +222,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_25")
     @field:Json(name = "col_25")
-    val energyKcal: Float,
+    val energyKcal: String,
 
     /**
      * Amount of energy in this food (Jones's factor)
@@ -223,7 +230,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_27")
     @field:Json(name = "col_27")
-    val energyJonesKj: Float,
+    val energyJonesKj: String,
 
     /**
      * Amount of energy in this food (Jones's factor)
@@ -231,7 +238,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_28")
     @field:Json(name = "col_28")
-    val energyJonesKcal: Float,
+    val energyJonesKcal: String,
 
     /**
      * Amount of total polyols in this food
@@ -423,7 +430,71 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_66")
     @field:Json(name = "col_66")
-    val cholesterol: String) {
+    val cholesterol: String,
+
+    ////////////////////////////////////////////
+    // Unused fields ///////////////////////////
+    ////////////////////////////////////////////
+
+    @ColumnInfo(name = "col_5")
+    @field:Json(name = "col_5")
+    val col5: String,
+
+    @ColumnInfo(name = "col_36")
+    @field:Json(name = "col_36")
+    val col36: String,
+
+    @ColumnInfo(name = "col_37")
+    @field:Json(name = "col_37")
+    val col37: String,
+
+    @ColumnInfo(name = "col_38")
+    @field:Json(name = "col_38")
+    val col38: String,
+
+    @ColumnInfo(name = "col_39")
+    @field:Json(name = "col_39")
+    val col39: String,
+
+    @ColumnInfo(name = "col_40")
+    @field:Json(name = "col_40")
+    val col40: String,
+
+    @ColumnInfo(name = "col_41")
+    @field:Json(name = "col_41")
+    val col41: String,
+
+    @ColumnInfo(name = "col_42")
+    @field:Json(name = "col_42")
+    val col42: String,
+
+    @ColumnInfo(name = "col_43")
+    @field:Json(name = "col_43")
+    val col43: String,
+
+    @ColumnInfo(name = "col_44")
+    @field:Json(name = "col_44")
+    val col44: String,
+
+    @ColumnInfo(name = "col_45")
+    @field:Json(name = "col_45")
+    val col45: String,
+
+    @ColumnInfo(name = "col_46")
+    @field:Json(name = "col_46")
+    val col46: String,
+
+    @ColumnInfo(name = "col_47")
+    @field:Json(name = "col_47")
+    val col47: String,
+
+    @ColumnInfo(name = "col_48")
+    @field:Json(name = "col_48")
+    val col48: String,
+
+    @ColumnInfo(name = "col_49")
+    @field:Json(name = "col_49")
+    val col49: String) {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////
