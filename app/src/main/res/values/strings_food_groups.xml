@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="group_all">All the foods</string>
+    <string name="group_biscuits">Biscuits, cereals, candies</string>
+    <string name="group_drinks">Drinks</string>
+    <string name="group_fruits">Fruits</string>
+    <string name="group_spices">Herbs, spices</string>
+    <string name="group_vegetables">Vegetables</string>
+    <string name="group_seeds">Seeds, leguminous</string>
+    <string name="group_eggs">Eggs</string>
+    <string name="group_cooked_dishes">Cooked dishes</string>
+    <string name="group_fishes">Fishes, shellfishes</string>
+    <string name="group_dairy">Dairy</string>
+    <string name="group_sauces">Sauces</string>
+    <string name="group_meat">Meat, delicatessen</string>
+
+</resources>

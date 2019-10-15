@@ -10,4 +10,14 @@
     <!-- Material: Red A700 -->
     <color name="colorAccent">#d50000</color>
 
+    <!-- Tile colors -->
+    <color name="tile_color_gray">#8c97b5</color>
+    <color name="tile_color_blue">#6a7ebb</color>
+    <color name="tile_color_cyan">#6dbbbb</color>
+    <color name="tile_color_yellow">#eebc4b</color>
+    <color name="tile_color_orange">#d17743</color>
+    <color name="tile_color_red">#d56466</color>
+    <color name="tile_color_green">#8ab85e</color>
+    <color name="tile_color_purple">#a468a6</color>
+
 </resources>

@@ -1,16 +1,59 @@
 package fr.yochi376.pregnancyfood.core.model
 
-enum class Vitamin(val unit: String) {
-    B1("mg/100g"),
-    B2("mg/100g"),
-    B5("mg/100g"),
-    B6("mg/100g"),
-    B9("μg/100g"),
-    B12("μg/100g"),
-    C("mg/100g"),
-    D("μg/100g"),
-    E("mg/100g"),
-    K1("μg/100g"),
-    K2("μg/100g"),
-    PP("mg/100g"),
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import fr.yochi376.pregnancyfood.R
+
+enum class Vitamin(val unit: String,
+                   @StringRes val nameRes: Int,
+                   @DrawableRes val iconRes: Int) {
+
+    B1("mg/100g",
+        R.string.vitamin_b1,
+        R.drawable.ic_vitamin_b1),
+
+    B2("mg/100g",
+        R.string.vitamin_b2,
+        R.drawable.ic_vitamin_b2),
+
+    B3("mg/100g",
+        R.string.vitamin_b3,
+        R.drawable.ic_vitamin_b3),
+
+    B5("mg/100g",
+        R.string.vitamin_b5,
+        R.drawable.ic_vitamin_b5),
+
+    B6("mg/100g",
+        R.string.vitamin_b6,
+        R.drawable.ic_vitamin_b6),
+
+    B9("μg/100g",
+        R.string.vitamin_b9,
+        R.drawable.ic_vitamin_b9),
+
+    B12("μg/100g",
+        R.string.vitamin_b12,
+        R.drawable.ic_vitamin_b12),
+
+    C("mg/100g",
+        R.string.vitamin_c,
+        R.drawable.ic_vitamin_c),
+
+    D("μg/100g",
+        R.string.vitamin_d,
+        R.drawable.ic_vitamin_d),
+
+    E("mg/100g",
+        R.string.vitamin_e,
+        R.drawable.ic_vitamin_e),
+
+    K1("μg/100g",
+        R.string.vitamin_k1,
+        R.drawable.ic_vitamin_k1),
+
+    K2("μg/100g",
+        R.string.vitamin_k2,
+        R.drawable.ic_vitamin_k2)
+
 }

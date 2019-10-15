@@ -5,12 +5,27 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.GridLayoutManager
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.Mineral
+import fr.yochi376.pregnancyfood.ui.minerals.adapter.MineralsAdapter
+import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_minerals.*
 
 class MineralsFragment : Fragment() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TAG = "MineralsFragment"
+
+        private const val COL_COUNT = 3
+
+    }
 
     ////////////////////////////////////////////
     // Attributes //////////////////////////////
@@ -22,19 +37,39 @@ class MineralsFragment : Fragment() {
     // Lifecycle ///////////////////////////////
     ////////////////////////////////////////////
 
-    override fun onCreateView(inflater: LayoutInflater,
-                              container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
         mineralsViewModel =
             ViewModelProviders.of(this).get(MineralsViewModel::class.java)
+    }
 
-        val root = inflater.inflate(R.layout.fragment_minerals, container, false)
+    override fun onCreateView(inflater: LayoutInflater,
+                              container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? =
+        inflater.inflate(R.layout.fragment_minerals, container, false)
 
-        mineralsViewModel.text.observe(this, Observer {
-            text_minerals.text = it
-        })
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        return root
+        initRecyclerView()
+    }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun initRecyclerView() {
+        val grid = GridLayoutManager(context, COL_COUNT)
+        rcv_minerals.layoutManager = grid
+
+        rcv_minerals.adapter = MineralsAdapter(::onMineralClicked)
+    }
+
+    private fun onMineralClicked(mineral: Mineral) {
+        Log.i(TAG, "onMineralClicked.mineral: $mineral")
+
+        //TODO
     }
 
 }

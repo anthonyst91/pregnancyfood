@@ -5,12 +5,27 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.GridLayoutManager
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter
+import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_vitamins.*
 
 class VitaminsFragment : Fragment() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TAG = "VitaminsFragment"
+
+        private const val COL_COUNT = 3
+
+    }
 
     ////////////////////////////////////////////
     // Attributes //////////////////////////////
@@ -22,19 +37,39 @@ class VitaminsFragment : Fragment() {
     // Lifecycle ///////////////////////////////
     ////////////////////////////////////////////
 
-    override fun onCreateView(inflater: LayoutInflater,
-                              container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
         vitaminsViewModel =
             ViewModelProviders.of(this).get(VitaminsViewModel::class.java)
+    }
 
-        val root = inflater.inflate(R.layout.fragment_vitamins, container, false)
+    override fun onCreateView(inflater: LayoutInflater,
+                              container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? =
+        inflater.inflate(R.layout.fragment_vitamins, container, false)
 
-        vitaminsViewModel.text.observe(this, Observer {
-            text_vitamins.text = it
-        })
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        return root
+        initRecyclerView()
+    }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun initRecyclerView() {
+        val grid = GridLayoutManager(context, COL_COUNT)
+        rcv_vitamins.layoutManager = grid
+
+        rcv_vitamins.adapter = VitaminsAdapter(::onVitaminClicked)
+    }
+
+    private fun onVitaminClicked(vitamin: Vitamin) {
+        Log.i(TAG, "onVitaminClicked.vitamin: $vitamin")
+
+        //TODO
     }
 
 }
