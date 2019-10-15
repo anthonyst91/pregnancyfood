@@ -23,6 +23,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.browser.BrowserActivity"
+            android:label="@string/title_browser"/>
+
     </application>
 
 </manifest>

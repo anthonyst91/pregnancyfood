@@ -11,6 +11,7 @@ import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.ui.food.adapter.FoodGroupsAdapter
 import fr.yochi376.pregnancyfood.ui.food.adapter.FoodGroupsAdapter.Companion.TYPE_ALL
+import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_food.*
 
@@ -77,7 +78,9 @@ class FoodFragment : Fragment() {
     private fun onFoodGroupClicked(foodGroup: FoodGroup) {
         Log.i(TAG, "onFoodGroupClicked.foodGroup: $foodGroup")
 
-        //TODO
+        context?.let {
+            startActivity(IntentFactory.getBrowserIntent(it, foodGroup))
+        }
     }
 
 }

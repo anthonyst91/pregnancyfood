@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.core.model
 
+import android.annotation.SuppressLint
+import android.content.Context
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.squareup.moshi.Json
+import fr.yochi376.pregnancyfood.R
 
 /**
  * Columns not handled yet:
@@ -504,6 +507,25 @@ data class FoodModel(
 
         internal const val TABLE_NAME = "food"
 
+    }
+
+    ////////////////////////////////////////////
+    // Business Methods ////////////////////////
+    ////////////////////////////////////////////
+
+    fun getFoodStatus(): FoodStatus = when (status) {
+        FoodStatus.SAFE.key -> FoodStatus.SAFE
+        FoodStatus.WARNING.key -> FoodStatus.WARNING
+        else -> FoodStatus.PROHIBITED
+    }
+
+    @SuppressLint("DefaultLocale")
+    fun getFoodName(context: Context): String {
+        val name = when (context.resources.getString(R.string.config_language)) {
+            "fr" -> nameFr
+            else -> nameEn
+        }
+        return name.capitalize()
     }
 
 }

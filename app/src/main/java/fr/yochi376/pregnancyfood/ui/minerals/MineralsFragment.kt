@@ -8,8 +8,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.ui.minerals.adapter.MineralsAdapter
+import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_minerals.*
 
@@ -69,7 +71,9 @@ class MineralsFragment : Fragment() {
     private fun onMineralClicked(mineral: Mineral) {
         Log.i(TAG, "onMineralClicked.mineral: $mineral")
 
-        //TODO
+        context?.let {
+            startActivity(IntentFactory.getBrowserIntent(it, FoodGroup.ALL, mineral = mineral))
+        }
     }
 
 }

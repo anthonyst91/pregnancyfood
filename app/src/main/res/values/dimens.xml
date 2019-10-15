@@ -21,4 +21,9 @@
     <dimen name="radius_medium">8dp</dimen>
     <dimen name="radius_large">16dp</dimen>
 
+    <!-- Default icons -->
+    <dimen name="icon_small">48dp</dimen>
+    <dimen name="icon_medium">64dp</dimen>
+    <dimen name="icon_large">128dp</dimen>
+
 </resources>

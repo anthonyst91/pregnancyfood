@@ -8,8 +8,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter
+import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_vitamins.*
 
@@ -69,7 +71,9 @@ class VitaminsFragment : Fragment() {
     private fun onVitaminClicked(vitamin: Vitamin) {
         Log.i(TAG, "onVitaminClicked.vitamin: $vitamin")
 
-        //TODO
+        context?.let {
+            startActivity(IntentFactory.getBrowserIntent(it, FoodGroup.ALL, vitamin = vitamin))
+        }
     }
 
 }
