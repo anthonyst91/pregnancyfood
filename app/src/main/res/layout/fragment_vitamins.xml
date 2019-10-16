@@ -7,7 +7,7 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcv_vitamins"
-        style="@style/AppStyle.RecyclerView"
+        style="@style/AppStyle.Scrollable"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:listitem="@layout/row_vitamin"

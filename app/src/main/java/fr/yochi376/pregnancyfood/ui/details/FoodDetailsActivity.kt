@@ -6,9 +6,11 @@ import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.FoodStatus
 import fr.yochi376.pregnancyfood.core.model.Mineral
+import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
 import kotlinx.android.synthetic.main.activity_food_details_minerals.*
+import kotlinx.android.synthetic.main.activity_food_details_vitamins.*
 
 class FoodDetailsActivity: AppCompatActivity() {
 
@@ -94,6 +96,20 @@ class FoodDetailsActivity: AppCompatActivity() {
             tv_value_zinc.text = Mineral.ZINC.getReadableValueFor(context, this)
             tv_value_selenium.text = Mineral.SELENIUM.getReadableValueFor(context, this)
             tv_value_iodine.text = Mineral.IODINE.getReadableValueFor(context, this)
+
+            // Vitamins values
+            tv_value_vitamin_b1.text = Vitamin.B1.getReadableValueFor(context, this)
+            tv_value_vitamin_b2.text = Vitamin.B2.getReadableValueFor(context, this)
+            tv_value_vitamin_b3.text = Vitamin.B3.getReadableValueFor(context, this)
+            tv_value_vitamin_b5.text = Vitamin.B5.getReadableValueFor(context, this)
+            tv_value_vitamin_b6.text = Vitamin.B6.getReadableValueFor(context, this)
+            tv_value_vitamin_b9.text = Vitamin.B9.getReadableValueFor(context, this)
+            tv_value_vitamin_b12.text = Vitamin.B12.getReadableValueFor(context, this)
+            tv_value_vitamin_c.text = Vitamin.C.getReadableValueFor(context, this)
+            tv_value_vitamin_d.text = Vitamin.D.getReadableValueFor(context, this)
+            tv_value_vitamin_e.text = Vitamin.E.getReadableValueFor(context, this)
+            tv_value_vitamin_k1.text = Vitamin.K1.getReadableValueFor(context, this)
+            tv_value_vitamin_k2.text = Vitamin.K2.getReadableValueFor(context, this)
 
         }
     }

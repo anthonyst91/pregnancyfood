@@ -8,5 +8,6 @@
     <string name="food_state_prohibited">Not recommended</string>
 
     <string name="food_state_minerals">Minerals</string>
+    <string name="food_state_vitamins">Vitamins</string>
 
 </resources>
