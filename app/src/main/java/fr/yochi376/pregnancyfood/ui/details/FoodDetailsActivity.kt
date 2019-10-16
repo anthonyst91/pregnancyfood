@@ -9,7 +9,9 @@ import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
+import kotlinx.android.synthetic.main.activity_food_details_group.*
 import kotlinx.android.synthetic.main.activity_food_details_minerals.*
+import kotlinx.android.synthetic.main.activity_food_details_safety.*
 import kotlinx.android.synthetic.main.activity_food_details_vitamins.*
 
 class FoodDetailsActivity: BaseActivity() {
@@ -73,6 +75,10 @@ class FoodDetailsActivity: BaseActivity() {
 
             // Food name
             tv_name.text = getFoodName(context)
+
+            // Food group
+            iv_group_icon.setImageResource(getFoodGroup().icon1Res)
+            tv_group_name.text = subGroup
 
             // Icons status
             iv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
