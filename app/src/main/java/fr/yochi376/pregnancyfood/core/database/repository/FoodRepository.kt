@@ -163,7 +163,7 @@ class FoodRepository(val context: Context) {
         CoroutineScope(Dispatchers.IO).launch {
             val result = mutableListOf<FoodModel>()
             list.forEach { food ->
-                if (food.getFoodName(context).contains(searchedText)) {
+                if (food.getFoodName(context).contains(searchedText, true)) {
                     result.add(food)
                 }
             }
