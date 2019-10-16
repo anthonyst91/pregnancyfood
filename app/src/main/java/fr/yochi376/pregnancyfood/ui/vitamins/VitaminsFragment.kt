@@ -11,6 +11,7 @@ import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter
+import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter.Companion.TYPE_HEADER
 import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_vitamins.*
@@ -62,10 +63,17 @@ class VitaminsFragment : Fragment() {
     ////////////////////////////////////////////
 
     private fun initRecyclerView() {
+        val adapter = VitaminsAdapter(::onVitaminClicked)
+
         val grid = GridLayoutManager(context, COL_COUNT)
+        grid.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int) =
+                if (adapter.getItemViewType(position) == TYPE_HEADER) COL_COUNT
+                else 1
+        }
         rcv_vitamins.layoutManager = grid
 
-        rcv_vitamins.adapter = VitaminsAdapter(::onVitaminClicked)
+        rcv_vitamins.adapter = adapter
     }
 
     private fun onVitaminClicked(vitamin: Vitamin) {

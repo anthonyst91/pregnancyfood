@@ -11,6 +11,7 @@ import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.ui.minerals.adapter.MineralsAdapter
+import fr.yochi376.pregnancyfood.ui.minerals.adapter.MineralsAdapter.Companion.TYPE_HEADER
 import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_minerals.*
@@ -62,10 +63,17 @@ class MineralsFragment : Fragment() {
     ////////////////////////////////////////////
 
     private fun initRecyclerView() {
+        val adapter = MineralsAdapter(::onMineralClicked)
+
         val grid = GridLayoutManager(context, COL_COUNT)
+        grid.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int) =
+                if (adapter.getItemViewType(position) == TYPE_HEADER) COL_COUNT
+                else 1
+        }
         rcv_minerals.layoutManager = grid
 
-        rcv_minerals.adapter = MineralsAdapter(::onMineralClicked)
+        rcv_minerals.adapter = adapter
     }
 
     private fun onMineralClicked(mineral: Mineral) {
