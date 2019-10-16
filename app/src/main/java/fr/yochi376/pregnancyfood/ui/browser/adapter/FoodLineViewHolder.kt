@@ -16,6 +16,7 @@ class FoodLineViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
     ////////////////////////////////////////////
 
     private val ivIcon = itemView.findViewById<ImageView>(R.id.iv_icon)
+    private val ivIconSmall = itemView.findViewById<ImageView>(R.id.iv_icon_small)
     private val tvName = itemView.findViewById<TextView>(R.id.tv_name)
     private val tvExtraInfo = itemView.findViewById<TextView>(R.id.tv_extra_info)
 
@@ -33,6 +34,12 @@ class FoodLineViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
                 setImageResource(food.getFoodGroup().icon1Res)
             else
                 setImageResource(food.getFoodStatus().iconRes)
+        }
+
+        ivIconSmall.apply {
+            visibility = if (extendedLine) View.VISIBLE else View.GONE
+
+            setImageResource(food.getFoodStatus().iconRes)
         }
 
         tvName.apply {

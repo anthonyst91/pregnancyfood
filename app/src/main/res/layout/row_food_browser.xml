@@ -15,7 +15,18 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        tools:src="@drawable/ic_state_ok"/>
+        tools:src="@drawable/ic_state_caution"/>
+
+    <ImageView
+        android:id="@+id/iv_icon_small"
+        android:layout_width="@dimen/icon_xsmall"
+        android:layout_height="@dimen/icon_xsmall"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_icon"
+        app:layout_constraintEnd_toEndOf="@+id/iv_icon"
+        android:visibility="gone"
+        android:alpha="0.75"
+        tools:src="@drawable/ic_state_ok"
+        tools:visibility="visible"/>
 
     <TextView
         android:id="@+id/tv_name"
