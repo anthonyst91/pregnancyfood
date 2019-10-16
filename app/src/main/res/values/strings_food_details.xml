@@ -3,4 +3,10 @@
 
     <string name="title_food_details">Food details</string>
 
+    <string name="food_state_ok">Safe</string>
+    <string name="food_state_caution">Caution</string>
+    <string name="food_state_prohibited">Not recommended</string>
+
+    <string name="food_state_minerals">Minerals</string>
+
 </resources>

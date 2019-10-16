@@ -2,39 +2,103 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="@dimen/margin_medium_2"
     tools:context=".ui.details.FoodDetailsActivity">
+
+    <TextView
+        android:id="@+id/tv_name"
+        style="@style/TextAppearance.MaterialComponents.Headline4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:maxLines="3"
+        android:ellipsize="end"
+        tools:text="Butter light (60% fat)"/>
 
     <ImageView
         android:id="@+id/iv_state_ok"
         android:layout_width="0dp"
         android:layout_height="@dimen/icon_large"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_name"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/iv_state_caution"
         android:padding="@dimen/margin_medium_2"
         android:src="@drawable/ic_state_ok_selector"/>
+    <TextView
+        android:id="@+id/tv_state_ok"
+        android:layout_width="0dp"
+        style="@style/TextAppearance.MaterialComponents.Subtitle1"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/iv_state_ok"
+        app:layout_constraintStart_toStartOf="@id/iv_state_ok"
+        app:layout_constraintEnd_toEndOf="@id/iv_state_ok"
+        android:text="@string/food_state_ok"
+        android:textColor="@color/text_state_color"
+        android:gravity="center"
+        android:lines="2"/>
 
     <ImageView
         android:id="@+id/iv_state_caution"
         android:layout_width="0dp"
         android:layout_height="@dimen/icon_large"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_state_ok"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_state_ok"
         app:layout_constraintStart_toEndOf="@+id/iv_state_ok"
         app:layout_constraintEnd_toStartOf="@+id/iv_state_prohibited"
         android:padding="@dimen/margin_medium_2"
         android:src="@drawable/ic_state_caution_selector"/>
+    <TextView
+        android:id="@+id/tv_state_caution"
+        android:layout_width="0dp"
+        style="@style/TextAppearance.MaterialComponents.Subtitle1"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/iv_state_caution"
+        app:layout_constraintStart_toStartOf="@id/iv_state_caution"
+        app:layout_constraintEnd_toEndOf="@id/iv_state_caution"
+        android:text="@string/food_state_caution"
+        android:textColor="@color/text_state_color"
+        android:gravity="center"
+        android:lines="2"/>
 
     <ImageView
         android:id="@+id/iv_state_prohibited"
         android:layout_width="0dp"
         android:layout_height="@dimen/icon_large"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_state_ok"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_state_ok"
         app:layout_constraintStart_toEndOf="@+id/iv_state_caution"
         app:layout_constraintEnd_toEndOf="parent"
         android:padding="@dimen/margin_medium_2"
         android:src="@drawable/ic_state_prohibited_selector"/>
+    <TextView
+        android:id="@+id/tv_state_prohibited"
+        android:layout_width="0dp"
+        style="@style/TextAppearance.MaterialComponents.Subtitle1"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/iv_state_prohibited"
+        app:layout_constraintEnd_toEndOf="@id/iv_state_prohibited"
+        app:layout_constraintTop_toBottomOf="@+id/iv_state_prohibited"
+        android:text="@string/food_state_prohibited"
+        android:textColor="@color/text_state_color"
+        android:gravity="center"
+        android:lines="2"/>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/tv_state_ok"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="@dimen/margin_medium_1"
+        app:cardElevation="@dimen/elevation_medium"
+        app:cardCornerRadius="@dimen/radius_medium">
+        <include
+            layout="@layout/activity_food_details_minerals"/>
+    </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

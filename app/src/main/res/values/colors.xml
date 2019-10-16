@@ -22,6 +22,7 @@
 
     <color name="color_divider">#EEEEEE</color>
 
-    <color name="color_icon_disabled">#AAAAAA</color>
+    <color name="color_disabled">#AAAAAA</color>
+    <color name="color_row_highlight">#F9F9F9</color>
 
 </resources>

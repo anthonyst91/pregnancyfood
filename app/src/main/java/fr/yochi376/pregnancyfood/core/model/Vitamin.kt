@@ -1,5 +1,6 @@
 package fr.yochi376.pregnancyfood.core.model
 
+import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import fr.yochi376.pregnancyfood.R
@@ -55,24 +56,38 @@ enum class Vitamin(val unit: String,
     K2("μg/100g",
         R.string.vitamin_k2,
         R.drawable.ic_vitamin_k2);
-    
+
     ////////////////////////////////////////////
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
-    
-    fun getReadableValueFor(food: FoodModel) = when (this) {
-        B1 -> "${food.vitaminB1} $unit"
-        B2 -> "${food.vitaminB2} $unit"
-        B3 -> "${food.vitaminB3} $unit"
-        B5 -> "${food.vitaminB5} $unit"
-        B6 -> "${food.vitaminB6} $unit"
-        B9 -> "${food.vitaminB9} $unit"
-        B12 -> "${food.vitaminB12} $unit"
-        C -> "${food.vitaminC} $unit"
-        D -> "${food.vitaminD} $unit"
-        E -> "${food.vitaminE} $unit"
-        K1 -> "${food.vitaminK1} $unit"
-        K2 -> "${food.vitaminK2} $unit"
+
+    fun getReadableValueFor(context: Context,
+                            food: FoodModel) = when (this) {
+        B1 -> formatValue(context, food.vitaminB1)
+        B2 -> formatValue(context, food.vitaminB2)
+        B3 -> formatValue(context, food.vitaminB3)
+        B5 -> formatValue(context, food.vitaminB5)
+        B6 -> formatValue(context, food.vitaminB6)
+        B9 -> formatValue(context, food.vitaminB9)
+        B12 -> formatValue(context, food.vitaminB12)
+        C -> formatValue(context, food.vitaminC)
+        D -> formatValue(context, food.vitaminD)
+        E -> formatValue(context, food.vitaminE)
+        K1 -> formatValue(context, food.vitaminK1)
+        K2 -> formatValue(context, food.vitaminK2)
     }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun formatValue(context: Context,
+                            value: String): String =
+        when (value) {
+            "-" -> "-"
+            "0" -> "-"
+            "traces" -> context.getString(R.string.traces)
+            else -> "$value $unit"
+        }
 
 }

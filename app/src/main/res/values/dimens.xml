@@ -15,7 +15,7 @@
     <dimen name="elevation_small">2dp</dimen>
     <dimen name="elevation_medium">4dp</dimen>
     <dimen name="elevation_large">8dp</dimen>
-    scrollbar_size
+
     <!-- Default radius -->
     <dimen name="radius_small">4dp</dimen>
     <dimen name="radius_medium">8dp</dimen>

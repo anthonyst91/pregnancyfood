@@ -5,9 +5,10 @@ import androidx.appcompat.app.AppCompatActivity
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.FoodStatus
+import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
-import java.lang.IllegalArgumentException
+import kotlinx.android.synthetic.main.activity_food_details_minerals.*
 
 class FoodDetailsActivity: AppCompatActivity() {
 
@@ -50,8 +51,8 @@ class FoodDetailsActivity: AppCompatActivity() {
     ////////////////////////////////////////////
 
     private fun getExtras() {
-        if (intent?.extras?.containsKey(EXTRA_FOOD) == false) {
-            throw IllegalArgumentException("missing extra 'food'")
+        require(intent?.extras?.containsKey(EXTRA_FOOD) != false) {
+            "missing extra 'food'"
         }
 
         foodModel = intent.extras!!.getParcelable(EXTRA_FOOD)!!
@@ -66,10 +67,33 @@ class FoodDetailsActivity: AppCompatActivity() {
     private fun fillViewContent() {
         foodModel.run {
 
+            val context = this@FoodDetailsActivity
+
+            // Food name
+            tv_name.text = getFoodName(context)
+
             // Icons status
             iv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
             iv_state_caution.isEnabled = getFoodStatus() == FoodStatus.WARNING
             iv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
+
+            // Text status
+            tv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
+            tv_state_caution.isEnabled = getFoodStatus() == FoodStatus.WARNING
+            tv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
+
+            // Minerals values
+            tv_value_sodium.text = Mineral.SODIUM.getReadableValueFor(context, this)
+            tv_value_magnesium.text = Mineral.MAGNESIUM.getReadableValueFor(context, this)
+            tv_value_phosphorus.text = Mineral.PHOSPHORUS.getReadableValueFor(context, this)
+            tv_value_potassium.text = Mineral.POTASSIUM.getReadableValueFor(context, this)
+            tv_value_calcium.text = Mineral.CALCIUM.getReadableValueFor(context, this)
+            tv_value_manganese.text = Mineral.MANGANESE.getReadableValueFor(context, this)
+            tv_value_iron.text = Mineral.IRON.getReadableValueFor(context, this)
+            tv_value_copper.text = Mineral.COPPER.getReadableValueFor(context, this)
+            tv_value_zinc.text = Mineral.ZINC.getReadableValueFor(context, this)
+            tv_value_selenium.text = Mineral.SELENIUM.getReadableValueFor(context, this)
+            tv_value_iodine.text = Mineral.IODINE.getReadableValueFor(context, this)
 
         }
     }
