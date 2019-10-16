@@ -158,7 +158,8 @@ class BrowserActivity: BaseActivity() {
 
         view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
 
-        val intent = IntentFactory.getFoodDetailsIntent(this, food)
+        val intent = IntentFactory
+            .getFoodDetailsIntent(this, food, filterMineral, filterVitamin)
         val options = ActivityOptionsCompat.makeScaleUpAnimation(
             view, 0, 0, view.width, view.height).toBundle()
         ActivityCompat.startActivity(this, intent, options)

@@ -27,9 +27,13 @@ object IntentFactory {
     }
 
     fun getFoodDetailsIntent(context: Context,
-                             food: FoodModel): Intent {
+                             food: FoodModel,
+                             highLightMineral: Mineral? = null,
+                             highLightVitamin: Vitamin? = null): Intent {
         val intent = Intent(context, FoodDetailsActivity::class.java)
         intent.putExtra(FoodDetailsActivity.EXTRA_FOOD, food)
+        highLightMineral?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_MINERAL, it.name)}
+        highLightVitamin?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_VITAMIN, it.name)}
         return intent
     }
 
