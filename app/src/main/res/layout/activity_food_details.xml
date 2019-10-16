@@ -92,7 +92,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/cv_minerals"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_margin="@dimen/margin_small"
@@ -101,6 +100,11 @@
             <include
                 layout="@layout/activity_food_details_misc"/>
         </androidx.cardview.widget.CardView>
+
+        <Space
+            app:layout_constraintTop_toBottomOf="@+id/cv_misc"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/margin_medium_1"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
