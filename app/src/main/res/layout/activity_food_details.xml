@@ -4,7 +4,37 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.details.FoodDetailsActivity">
 
+    <ImageView
+        android:id="@+id/iv_state_ok"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/icon_large"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/iv_state_caution"
+        android:padding="@dimen/margin_medium_2"
+        android:src="@drawable/ic_state_ok_selector"/>
+
+    <ImageView
+        android:id="@+id/iv_state_caution"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/icon_large"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/iv_state_ok"
+        app:layout_constraintEnd_toStartOf="@+id/iv_state_prohibited"
+        android:padding="@dimen/margin_medium_2"
+        android:src="@drawable/ic_state_caution_selector"/>
+
+    <ImageView
+        android:id="@+id/iv_state_prohibited"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/icon_large"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/iv_state_caution"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:padding="@dimen/margin_medium_2"
+        android:src="@drawable/ic_state_prohibited_selector"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
+import fr.yochi376.pregnancyfood.core.model.FoodStatus
 import fr.yochi376.pregnancyfood.util.Log
+import kotlinx.android.synthetic.main.activity_food_details.*
 import java.lang.IllegalArgumentException
 
 class FoodDetailsActivity: AppCompatActivity() {
@@ -39,6 +41,8 @@ class FoodDetailsActivity: AppCompatActivity() {
         getExtras()
 
         initTitle()
+
+        fillViewContent()
     }
 
     ////////////////////////////////////////////
@@ -57,6 +61,17 @@ class FoodDetailsActivity: AppCompatActivity() {
 
     private fun initTitle() {
         title = foodModel.getFoodName(this)
+    }
+
+    private fun fillViewContent() {
+        foodModel.run {
+
+            // Icons status
+            iv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
+            iv_state_caution.isEnabled = getFoodStatus() == FoodStatus.WARNING
+            iv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
+
+        }
     }
 
 }

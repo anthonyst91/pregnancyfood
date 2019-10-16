@@ -22,4 +22,6 @@
 
     <color name="color_divider">#EEEEEE</color>
 
+    <color name="color_icon_disabled">#AAAAAA</color>
+
 </resources>
