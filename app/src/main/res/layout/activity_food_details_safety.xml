@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:padding="@dimen/margin_medium_1">
@@ -39,7 +40,7 @@
         style="@style/TextAppearance.MaterialComponents.Subtitle1"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/iv_state_ok"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tv_risks"
         app:layout_constraintStart_toStartOf="@id/iv_state_ok"
         app:layout_constraintEnd_toEndOf="@id/iv_state_ok"
         android:text="@string/food_state_ok"
@@ -63,7 +64,7 @@
         style="@style/TextAppearance.MaterialComponents.Subtitle1"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/iv_state_caution"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_state_ok"
         app:layout_constraintStart_toStartOf="@id/iv_state_caution"
         app:layout_constraintEnd_toEndOf="@id/iv_state_caution"
         android:text="@string/food_state_caution"
@@ -87,12 +88,45 @@
         style="@style/TextAppearance.MaterialComponents.Subtitle1"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/iv_state_prohibited"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_state_ok"
         app:layout_constraintStart_toStartOf="@id/iv_state_prohibited"
         app:layout_constraintEnd_toEndOf="@id/iv_state_prohibited"
         android:text="@string/food_state_prohibited"
         android:textColor="@color/text_state_color"
         android:gravity="center"
         android:lines="2"/>
+
+    <TextView
+        android:id="@+id/tv_risks"
+        android:layout_width="0dp"
+        style="@style/TextAppearance.MaterialComponents.Body1"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/tv_state_ok"
+        app:layout_constraintBottom_toTopOf="@+id/tv_info"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_small"
+        android:textColor="@color/color_prohibited"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:visibility="gone"
+        tools:text="Toxoplasmose, Listeriose"
+        tools:visibility="visible"/>
+
+    <TextView
+        android:id="@+id/tv_info"
+        android:layout_width="0dp"
+        style="@style/TextAppearance.MaterialComponents.Body1"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/tv_risks"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/margin_small"
+        android:textColor="@color/color_prohibited"
+        android:gravity="center"
+        android:visibility="gone"
+        tools:text="Wash it properly with clean water before cooking it"
+        tools:visibility="visible"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

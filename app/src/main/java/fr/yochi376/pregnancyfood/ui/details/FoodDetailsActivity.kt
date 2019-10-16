@@ -1,6 +1,8 @@
 package fr.yochi376.pregnancyfood.ui.details
 
 import android.os.Bundle
+import android.view.View
+import androidx.core.content.ContextCompat
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.FoodStatus
@@ -80,15 +82,24 @@ class FoodDetailsActivity: BaseActivity() {
             iv_group_icon.setImageResource(getFoodGroup().icon1Res)
             tv_group_name.text = subGroup
 
-            // Icons status
+            // Food safety
             iv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
-            iv_state_caution.isEnabled = getFoodStatus() == FoodStatus.WARNING
+            iv_state_caution.isEnabled = getFoodStatus() == FoodStatus.CAUTION
             iv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
 
-            // Text status
             tv_state_ok.isEnabled = getFoodStatus() == FoodStatus.SAFE
-            tv_state_caution.isEnabled = getFoodStatus() == FoodStatus.WARNING
+            tv_state_caution.isEnabled = getFoodStatus() == FoodStatus.CAUTION
             tv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
+
+            val hasRisks = getFoodStatus() != FoodStatus.SAFE && risk.isNotEmpty()
+            tv_risks.visibility = if (hasRisks) View.VISIBLE else View.GONE
+            tv_risks.text = risk
+            tv_risks.setTextColor(ContextCompat.getColor(context, getFoodStatus().colorRes))
+
+            val hasInformation = getFoodStatus() != FoodStatus.SAFE && info.isNotEmpty()
+            tv_info.visibility = if (hasInformation) View.VISIBLE else View.GONE
+            tv_info.text = info
+            tv_info.setTextColor(ContextCompat.getColor(context, getFoodStatus().colorRes))
 
             // Minerals values
             tv_value_sodium.text = Mineral.SODIUM.getReadableValueFor(context, this)

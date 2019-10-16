@@ -66,7 +66,7 @@ class FoodRepositoryTests {
 
     @Test
     fun test_getFoodsByStatus_Warning() =
-        test_getFoodByStatus(FoodStatus.WARNING)
+        test_getFoodByStatus(FoodStatus.CAUTION)
 
     @Test
     fun test_getFoodsByStatus_Prohibited() =

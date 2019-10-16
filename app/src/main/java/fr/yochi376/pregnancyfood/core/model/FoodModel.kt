@@ -521,7 +521,7 @@ data class FoodModel(
 
     fun getFoodStatus(): FoodStatus = when (status) {
         FoodStatus.SAFE.key -> FoodStatus.SAFE
-        FoodStatus.WARNING.key -> FoodStatus.WARNING
+        FoodStatus.CAUTION.key -> FoodStatus.CAUTION
         else -> FoodStatus.PROHIBITED
     }
 

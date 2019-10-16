@@ -67,9 +67,9 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByStatus_Warning() {
-        val foods = foodDao.getFoodsByStatus(FoodStatus.WARNING.key)
+        val foods = foodDao.getFoodsByStatus(FoodStatus.CAUTION.key)
         foods.forEach { food ->
-            if (food.status != FoodStatus.WARNING.key) Assert.fail()
+            if (food.status != FoodStatus.CAUTION.key) Assert.fail()
         }
     }
 
