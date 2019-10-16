@@ -1,12 +1,13 @@
 package fr.yochi376.pregnancyfood.ui.minerals.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.Mineral
 
-class MineralsAdapter(private val clickListener: (Mineral) -> Unit):
+class MineralsAdapter(private val clickListener: (View, Mineral) -> Unit):
     RecyclerView.Adapter<AbstractMineralViewHolder>() {
 
     ////////////////////////////////////////////
@@ -49,7 +50,7 @@ class MineralsAdapter(private val clickListener: (Mineral) -> Unit):
                 holder.bind(mineral)
 
                 holder.itemView.setOnClickListener {
-                    clickListener.invoke(mineral)
+                    clickListener.invoke(holder.itemView, mineral)
                 }
             }
         }

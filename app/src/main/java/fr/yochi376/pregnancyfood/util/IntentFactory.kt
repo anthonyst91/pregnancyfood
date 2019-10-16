@@ -3,9 +3,11 @@ package fr.yochi376.pregnancyfood.util
 import android.content.Context
 import android.content.Intent
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
+import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.browser.BrowserActivity
+import fr.yochi376.pregnancyfood.ui.details.FoodDetailsActivity
 
 object IntentFactory {
 
@@ -21,6 +23,13 @@ object IntentFactory {
         intent.putExtra(BrowserActivity.EXTRA_FILTER_GROUP, foodGroup.name)
         mineral?.let { intent.putExtra(BrowserActivity.EXTRA_FILTER_MINERAL, it.name) }
         vitamin?.let { intent.putExtra(BrowserActivity.EXTRA_FILTER_VITAMIN, it.name) }
+        return intent
+    }
+
+    fun getFoodDetailsIntent(context: Context,
+                             food: FoodModel): Intent {
+        val intent = Intent(context, FoodDetailsActivity::class.java)
+        intent.putExtra(FoodDetailsActivity.EXTRA_FOOD, food)
         return intent
     }
 

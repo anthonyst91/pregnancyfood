@@ -1,9 +1,13 @@
 package fr.yochi376.pregnancyfood.ui.browser
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.Menu
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
+import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -15,6 +19,7 @@ import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.browser.adapter.FoodLinesAdapter
+import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_browser.*
 
@@ -141,10 +146,16 @@ class BrowserActivity: AppCompatActivity() {
         rcv_browser.adapter = foodAdapter
     }
 
-    private fun onFoodLineClicked(food: FoodModel) {
+    private fun onFoodLineClicked(view: View,
+                                  food: FoodModel) {
         Log.i(TAG, "onFoodLineClicked.food: $food")
 
-        //TODO deal with it
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+
+        val intent = IntentFactory.getFoodDetailsIntent(this, food)
+        val options = ActivityOptionsCompat.makeScaleUpAnimation(
+            view, 0, 0, view.width, view.height).toBundle()
+        ActivityCompat.startActivity(this, intent, options)
     }
 
     private fun onSearchFor(text: String?): Boolean {

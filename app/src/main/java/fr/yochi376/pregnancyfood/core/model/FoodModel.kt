@@ -2,11 +2,13 @@ package fr.yochi376.pregnancyfood.core.model
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.squareup.moshi.Json
 import fr.yochi376.pregnancyfood.R
+import kotlinx.android.parcel.Parcelize
 import java.lang.Exception
 
 /**
@@ -16,6 +18,7 @@ import java.lang.Exception
  * - col_36 -> col_49 (included)
  */
 @Entity(tableName = FoodModel.TABLE_NAME)
+@Parcelize
 data class FoodModel(
 
     /**
@@ -498,7 +501,9 @@ data class FoodModel(
 
     @ColumnInfo(name = "col_49")
     @field:Json(name = "col_49")
-    val col49: String) {
+    val col49: String
+
+): Parcelable {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////

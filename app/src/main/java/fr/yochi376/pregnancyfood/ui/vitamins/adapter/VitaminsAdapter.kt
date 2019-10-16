@@ -1,12 +1,13 @@
 package fr.yochi376.pregnancyfood.ui.vitamins.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 
-class VitaminsAdapter(private val clickListener: (Vitamin) -> Unit):
+class VitaminsAdapter(private val clickListener: (View, Vitamin) -> Unit):
     RecyclerView.Adapter<AbstractVitaminViewHolder>() {
 
     ////////////////////////////////////////////
@@ -49,7 +50,7 @@ class VitaminsAdapter(private val clickListener: (Vitamin) -> Unit):
                 holder.bind(vitamin)
 
                 holder.itemView.setOnClickListener {
-                    clickListener.invoke(vitamin)
+                    clickListener.invoke(holder.itemView, vitamin)
                 }
             }
         }

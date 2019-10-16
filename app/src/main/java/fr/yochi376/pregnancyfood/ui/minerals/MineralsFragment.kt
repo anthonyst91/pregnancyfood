@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.ui.minerals
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
@@ -76,11 +79,17 @@ class MineralsFragment : Fragment() {
         rcv_minerals.adapter = adapter
     }
 
-    private fun onMineralClicked(mineral: Mineral) {
+    private fun onMineralClicked(view: View,
+                                 mineral: Mineral) {
         Log.i(TAG, "onMineralClicked.mineral: $mineral")
 
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+
         context?.let {
-            startActivity(IntentFactory.getBrowserIntent(it, FoodGroup.ALL, mineral = mineral))
+            val intent = IntentFactory.getBrowserIntent(it, FoodGroup.ALL, mineral = mineral)
+            val options = ActivityOptionsCompat.makeScaleUpAnimation(
+                view, 0, 0, view.width, view.height).toBundle()
+            ActivityCompat.startActivity(it, intent, options)
         }
     }
 

@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.ui.vitamins
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
@@ -76,11 +79,17 @@ class VitaminsFragment : Fragment() {
         rcv_vitamins.adapter = adapter
     }
 
-    private fun onVitaminClicked(vitamin: Vitamin) {
+    private fun onVitaminClicked(view: View,
+                                 vitamin: Vitamin) {
         Log.i(TAG, "onVitaminClicked.vitamin: $vitamin")
 
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+
         context?.let {
-            startActivity(IntentFactory.getBrowserIntent(it, FoodGroup.ALL, vitamin = vitamin))
+            val intent = IntentFactory.getBrowserIntent(it, FoodGroup.ALL, vitamin = vitamin)
+            val options = ActivityOptionsCompat.makeScaleUpAnimation(
+                view, 0, 0, view.width, view.height).toBundle()
+            ActivityCompat.startActivity(it, intent, options)
         }
     }
 

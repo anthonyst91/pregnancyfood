@@ -1,6 +1,7 @@
 package fr.yochi376.pregnancyfood.ui.browser.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
@@ -11,7 +12,7 @@ import fr.yochi376.pregnancyfood.core.model.Vitamin
 class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
                        private val filterMineral: Mineral? = null,
                        private val filterVitamin: Vitamin? = null,
-                       private val clickListener: (FoodModel) -> Unit):
+                       private val clickListener: (View, FoodModel) -> Unit):
     RecyclerView.Adapter<FoodLineViewHolder>() {
 
     ////////////////////////////////////////////
@@ -29,7 +30,7 @@ class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
         holder.bind(food, filterMineral, filterVitamin)
 
         holder.itemView.setOnClickListener {
-            clickListener.invoke(food)
+            clickListener.invoke(holder.itemView, food)
         }
     }
 

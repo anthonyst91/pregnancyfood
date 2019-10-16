@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.ui.food
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
@@ -75,11 +78,17 @@ class FoodFragment : Fragment() {
         rcv_food_groups.adapter = adapter
     }
 
-    private fun onFoodGroupClicked(foodGroup: FoodGroup) {
+    private fun onFoodGroupClicked(view: View,
+                                   foodGroup: FoodGroup) {
         Log.i(TAG, "onFoodGroupClicked.foodGroup: $foodGroup")
 
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+
         context?.let {
-            startActivity(IntentFactory.getBrowserIntent(it, foodGroup))
+            val intent = IntentFactory.getBrowserIntent(it, foodGroup)
+            val options = ActivityOptionsCompat.makeScaleUpAnimation(
+                view, 0, 0, view.width, view.height).toBundle()
+            ActivityCompat.startActivity(it, intent, options)
         }
     }
 

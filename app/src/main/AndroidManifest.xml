@@ -27,6 +27,10 @@
             android:name=".ui.browser.BrowserActivity"
             android:label="@string/title_browser"/>
 
+        <activity
+            android:name=".ui.details.FoodDetailsActivity"
+            android:label="@string/title_food_details"/>
+
     </application>
 
 </manifest>
