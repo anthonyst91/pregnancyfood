@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class FoodRepository(context: Context) {
+class FoodRepository(val context: Context) {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////
@@ -155,6 +155,22 @@ class FoodRepository(context: Context) {
                 Vitamin.K2 -> v2.getVitaminK2Value().compareTo(v1.getVitaminK2Value())
             }.toInt()
         })
+    }
+
+    fun filterFoods(list: List<FoodModel>,
+                    searchedText: String,
+                    resultListener: (List<FoodModel>) -> Unit) {
+        CoroutineScope(Dispatchers.IO).launch {
+            val result = mutableListOf<FoodModel>()
+            list.forEach { food ->
+                if (food.getFoodName(context).contains(searchedText)) {
+                    result.add(food)
+                }
+            }
+            withContext(Dispatchers.Main) {
+                resultListener.invoke(result)
+            }
+        }
     }
 
 }

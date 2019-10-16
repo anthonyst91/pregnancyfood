@@ -1,7 +1,9 @@
 package fr.yochi376.pregnancyfood.ui.browser
 
 import android.os.Bundle
+import android.view.Menu
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -15,7 +17,6 @@ import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.browser.adapter.FoodLinesAdapter
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_browser.*
-
 
 class BrowserActivity: AppCompatActivity() {
 
@@ -85,6 +86,17 @@ class BrowserActivity: AppCompatActivity() {
         super.onStop()
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.browser_menu, menu)
+
+        val searchView = menu.findItem(R.id.action_search).actionView as SearchView
+        searchView.setOnQueryTextListener(object: SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?) = true
+            override fun onQueryTextChange(newText: String?): Boolean = onSearchFor(newText)
+        })
+        return super.onCreateOptionsMenu(menu)
+    }
+
     ////////////////////////////////////////////
     // Private Methods /////////////////////////
     ////////////////////////////////////////////
@@ -133,6 +145,11 @@ class BrowserActivity: AppCompatActivity() {
         Log.i(TAG, "onFoodLineClicked.food: $food")
 
         //TODO deal with it
+    }
+
+    private fun onSearchFor(text: String?): Boolean {
+        Log.i(TAG, "onSearchFor.text: $text")
+        return viewModel.filterFoods(text)
     }
 
 }

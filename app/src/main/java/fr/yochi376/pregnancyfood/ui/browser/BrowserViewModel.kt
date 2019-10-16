@@ -17,8 +17,9 @@ class BrowserViewModel: ViewModel() {
         PFApplication.getFoodRepository()
     }
 
-    private val _foods = MutableLiveData<List<FoodModel>?>()
+    private var originFoods: List<FoodModel>? = null
 
+    private val _foods = MutableLiveData<List<FoodModel>?>()
     val foods: LiveData<List<FoodModel>?> = _foods
 
     ////////////////////////////////////////////
@@ -45,7 +46,23 @@ class BrowserViewModel: ViewModel() {
                 foodRepository.sortByVitaminAsc(result, v)
             }
 
+            originFoods = result
             _foods.postValue(result)
+        }
+    }
+
+    fun filterFoods(searchedText: String?): Boolean {
+        return if (searchedText == null || searchedText.isBlank()) {
+            _foods.postValue(originFoods)
+            false
+
+        } else {
+            originFoods?.let { origin ->
+                foodRepository.filterFoods(origin, searchedText) { result ->
+                    _foods.postValue(result)
+                }
+            }
+            true
         }
     }
 
