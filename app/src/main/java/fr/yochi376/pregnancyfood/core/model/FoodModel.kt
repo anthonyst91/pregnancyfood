@@ -1,9 +1,15 @@
 package fr.yochi376.pregnancyfood.core.model
 
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.squareup.moshi.Json
+import fr.yochi376.pregnancyfood.R
+import kotlinx.android.parcel.Parcelize
+import java.lang.Exception
 
 /**
  * Columns not handled yet:
@@ -12,6 +18,7 @@ import com.squareup.moshi.Json
  * - col_36 -> col_49 (included)
  */
 @Entity(tableName = FoodModel.TABLE_NAME)
+@Parcelize
 data class FoodModel(
 
     /**
@@ -494,7 +501,9 @@ data class FoodModel(
 
     @ColumnInfo(name = "col_49")
     @field:Json(name = "col_49")
-    val col49: String) {
+    val col49: String
+
+): Parcelable {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////
@@ -504,6 +513,102 @@ data class FoodModel(
 
         internal const val TABLE_NAME = "food"
 
+    }
+
+    ////////////////////////////////////////////
+    // Getters/Setters /////////////////////////
+    ////////////////////////////////////////////
+
+    fun getFoodStatus(): FoodStatus = when (status) {
+        FoodStatus.SAFE.key -> FoodStatus.SAFE
+        FoodStatus.WARNING.key -> FoodStatus.WARNING
+        else -> FoodStatus.PROHIBITED
+    }
+
+    fun getFoodGroup(): FoodGroup = when (group) {
+        FoodGroup.BISCUITS.key -> FoodGroup.BISCUITS
+        FoodGroup.MEAT.key -> FoodGroup.MEAT
+        FoodGroup.FISHES.key -> FoodGroup.FISHES
+        FoodGroup.COOKED_DISHES.key -> FoodGroup.COOKED_DISHES
+        FoodGroup.FRUITS.key -> FoodGroup.FRUITS
+        FoodGroup.VEGETABLES.key -> FoodGroup.VEGETABLES
+        FoodGroup.DAIRY.key -> FoodGroup.DAIRY
+        FoodGroup.EGGS.key -> FoodGroup.EGGS
+        FoodGroup.SEEDS.key -> FoodGroup.SEEDS
+        FoodGroup.DRINKS.key -> FoodGroup.DRINKS
+        FoodGroup.SPICES.key -> FoodGroup.SPICES
+        FoodGroup.SAUCES.key -> FoodGroup.SAUCES
+        else -> FoodGroup.COOKED_DISHES
+    }
+
+    @SuppressLint("DefaultLocale")
+    fun getFoodName(context: Context): String {
+        val name = when (context.resources.getString(R.string.config_language)) {
+            "fr" -> nameFr
+            else -> nameEn
+        }
+        return name.capitalize()
+    }
+
+    fun getSodiumValue(): Float = sodium.getFloatValue()
+
+    fun getMagnesiumValue(): Float = magnesium.getFloatValue()
+
+    fun getPhosphorusValue(): Float = phosphorus.getFloatValue()
+
+    fun getPotassiumValue(): Float = potassium.getFloatValue()
+
+    fun getCalciumValue(): Float = calcium.getFloatValue()
+
+    fun getManganeseValue(): Float = manganese.getFloatValue()
+
+    fun getIronValue(): Float = iron.getFloatValue()
+
+    fun getCopperValue(): Float = copper.getFloatValue()
+
+    fun getZincValue(): Float = zinc.getFloatValue()
+
+    fun getSeleniumValue(): Float = selenium.getFloatValue()
+
+    fun getIodineValue(): Float = iodine.getFloatValue()
+
+    fun getVitaminB1Value(): Float = vitaminB1.getFloatValue()
+
+    fun getVitaminB2Value(): Float = vitaminB2.getFloatValue()
+
+    fun getVitaminB3Value(): Float = vitaminB3.getFloatValue()
+
+    fun getVitaminB5Value(): Float = vitaminB5.getFloatValue()
+
+    fun getVitaminB6Value(): Float = vitaminB6.getFloatValue()
+
+    fun getVitaminB9Value(): Float = vitaminB9.getFloatValue()
+
+    fun getVitaminB12Value(): Float = vitaminB12.getFloatValue()
+
+    fun getVitaminCValue(): Float = vitaminC.getFloatValue()
+
+    fun getVitaminDValue(): Float = vitaminD.getFloatValue()
+
+    fun getVitaminEValue(): Float = vitaminE.getFloatValue()
+
+    fun getVitaminK1Value(): Float = vitaminK1.getFloatValue()
+
+    fun getVitaminK2Value(): Float = vitaminK2.getFloatValue()
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun String.getFloatValue(): Float = try {
+        replace(" ", "", true)
+            .replace(",", ".", true)
+            .replace("<", "", true)
+            .replace("-", "", true)
+            .replace("traces", "", true)
+            .toFloat()
+    } catch (e: Exception) {
+        0f
     }
 
 }

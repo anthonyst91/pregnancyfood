@@ -1,0 +1,166 @@
+package fr.yochi376.pregnancyfood.ui.browser
+
+import android.os.Bundle
+import android.view.HapticFeedbackConstants
+import android.view.Menu
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.FoodGroup
+import fr.yochi376.pregnancyfood.core.model.FoodModel
+import fr.yochi376.pregnancyfood.core.model.Mineral
+import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.ui.browser.adapter.FoodLinesAdapter
+import fr.yochi376.pregnancyfood.util.IntentFactory
+import fr.yochi376.pregnancyfood.util.Log
+import kotlinx.android.synthetic.main.activity_browser.*
+
+class BrowserActivity: AppCompatActivity() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TAG = "BrowserActivity"
+
+        const val EXTRA_FILTER_GROUP = "extra.filter_group"
+        const val EXTRA_FILTER_MINERAL = "extra.filter_mineral"
+        const val EXTRA_FILTER_VITAMIN = "extra.filter_vitamin"
+
+    }
+
+    ////////////////////////////////////////////
+    // Attributes //////////////////////////////
+    ////////////////////////////////////////////
+
+    private lateinit var viewModel: BrowserViewModel
+
+    private lateinit var filterFoodGroup: FoodGroup
+    private var filterMineral: Mineral? = null
+    private var filterVitamin: Vitamin? = null
+
+    private lateinit var foodAdapter: FoodLinesAdapter
+
+    private var foodsObserver: Observer<List<FoodModel>?> = Observer { list ->
+        list?.let {
+            Log.d(TAG, "foods received.size: ${it.size}")
+            foodAdapter.foods = it
+            foodAdapter.notifyDataSetChanged()
+        }
+    }
+
+    ////////////////////////////////////////////
+    // Lifecycle ///////////////////////////////
+    ////////////////////////////////////////////
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        viewModel =
+            ViewModelProviders.of(this).get(BrowserViewModel::class.java)
+
+        setContentView(R.layout.activity_browser)
+
+        getExtras()
+        initRecycler()
+
+        initTitle()
+    }
+
+    override fun onStart() {
+        super.onStart()
+
+        viewModel.foods.observe(this, foodsObserver)
+
+        viewModel.loadFoods(filterFoodGroup, filterMineral, filterVitamin)
+    }
+
+    override fun onStop() {
+        viewModel.foods.removeObserver(foodsObserver)
+
+        super.onStop()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.browser_menu, menu)
+
+        val searchView = menu.findItem(R.id.action_search).actionView as SearchView
+        searchView.setOnQueryTextListener(object: SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?) = true
+            override fun onQueryTextChange(newText: String?): Boolean = onSearchFor(newText)
+        })
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun getExtras() {
+        intent.extras?: throw IllegalArgumentException("missing filter 'food group'")
+
+        filterFoodGroup = FoodGroup.valueOf(intent.extras!!
+            .getString(EXTRA_FILTER_GROUP, FoodGroup.ALL.name))
+
+        intent.extras?.takeIf { it.containsKey(EXTRA_FILTER_MINERAL) }?.run {
+            filterMineral = Mineral.valueOf(getString(EXTRA_FILTER_MINERAL)!!)
+        }
+
+        intent.extras?.takeIf { it.containsKey(EXTRA_FILTER_VITAMIN) }?.run {
+            filterVitamin = Vitamin.valueOf(getString(EXTRA_FILTER_VITAMIN)!!)
+        }
+    }
+
+    private fun initTitle() {
+        title = when {
+            filterMineral != null ->
+                getString(R.string.browser_filtered_by, getString(filterMineral!!.nameRes))
+            filterVitamin != null ->
+                getString(R.string.browser_filtered_by, getString(filterVitamin!!.nameRes))
+            else ->
+                getString(filterFoodGroup.nameRes)
+        }
+    }
+
+    private fun initRecycler() {
+        rcv_browser.layoutManager = LinearLayoutManager(this)
+
+        val dividerItem = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+        dividerItem.setDrawable(ContextCompat.getDrawable(this, R.drawable.divider)!!)
+        rcv_browser.addItemDecoration(dividerItem)
+
+        foodAdapter = FoodLinesAdapter(
+            filterMineral = filterMineral,
+            filterVitamin = filterVitamin,
+            clickListener = ::onFoodLineClicked)
+        rcv_browser.adapter = foodAdapter
+    }
+
+    private fun onFoodLineClicked(view: View,
+                                  food: FoodModel) {
+        Log.i(TAG, "onFoodLineClicked.food: $food")
+
+        view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+
+        val intent = IntentFactory.getFoodDetailsIntent(this, food)
+        val options = ActivityOptionsCompat.makeScaleUpAnimation(
+            view, 0, 0, view.width, view.height).toBundle()
+        ActivityCompat.startActivity(this, intent, options)
+    }
+
+    private fun onSearchFor(text: String?): Boolean {
+        Log.i(TAG, "onSearchFor.text: $text")
+        return viewModel.filterFoods(text)
+    }
+
+}

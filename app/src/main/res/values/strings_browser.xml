@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="title_browser">Food browser</string>
+
+    <string name="browser_filtered_by">Filtered by %s</string>
+
+    <string name="browser_search">Search…</string>
+
+</resources>

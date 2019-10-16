@@ -38,7 +38,7 @@ class PFApplication: Application() {
         super.onCreate()
         Log.i(TAG, "onCreate")
 
-        // Application Singletion pattern
+        // Application Singleton pattern
         instance = this
     }
 

@@ -1,12 +1,13 @@
 package fr.yochi376.pregnancyfood.ui.food.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 
-class FoodGroupsAdapter(private val clickListener: (FoodGroup) -> Unit):
+class FoodGroupsAdapter(private val clickListener: (View, FoodGroup) -> Unit):
     RecyclerView.Adapter<AbstractFoodViewHolder>() {
 
     ////////////////////////////////////////////
@@ -43,7 +44,7 @@ class FoodGroupsAdapter(private val clickListener: (FoodGroup) -> Unit):
         holder.bind(foodGroup)
 
         holder.itemView.setOnClickListener {
-            clickListener.invoke(foodGroup)
+            clickListener.invoke(holder.itemView, foodGroup)
         }
     }
 
