@@ -1,18 +1,18 @@
 package fr.yochi376.pregnancyfood.ui.details
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.FoodStatus
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
 import kotlinx.android.synthetic.main.activity_food_details_minerals.*
 import kotlinx.android.synthetic.main.activity_food_details_vitamins.*
 
-class FoodDetailsActivity: AppCompatActivity() {
+class FoodDetailsActivity: BaseActivity() {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////
@@ -43,10 +43,14 @@ class FoodDetailsActivity: AppCompatActivity() {
 
         getExtras()
 
-        initTitle()
-
         fillViewContent()
     }
+
+    ////////////////////////////////////////////
+    // Implementation //////////////////////////
+    ////////////////////////////////////////////
+
+    override fun showBackArrow() = true
 
     ////////////////////////////////////////////
     // Private Methods /////////////////////////
@@ -60,10 +64,6 @@ class FoodDetailsActivity: AppCompatActivity() {
         foodModel = intent.extras!!.getParcelable(EXTRA_FOOD)!!
 
         Log.i(TAG, "show details for $foodModel")
-    }
-
-    private fun initTitle() {
-        title = foodModel.getFoodName(this)
     }
 
     private fun fillViewContent() {

@@ -1,15 +1,15 @@
 package fr.yochi376.pregnancyfood.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import kotlinx.android.synthetic.main.activity_main.*
 
-class DashboardActivity : AppCompatActivity() {
+class DashboardActivity : BaseActivity() {
 
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////

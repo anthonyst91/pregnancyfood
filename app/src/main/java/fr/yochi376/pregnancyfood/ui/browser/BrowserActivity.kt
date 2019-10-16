@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.Menu
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityOptionsCompat
@@ -18,12 +17,13 @@ import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.ui.browser.adapter.FoodLinesAdapter
 import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_browser.*
 
-class BrowserActivity: AppCompatActivity() {
+class BrowserActivity: BaseActivity() {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////
@@ -101,6 +101,12 @@ class BrowserActivity: AppCompatActivity() {
         })
         return super.onCreateOptionsMenu(menu)
     }
+
+    ////////////////////////////////////////////
+    // Implementation //////////////////////////
+    ////////////////////////////////////////////
+
+    override fun showBackArrow() = true
 
     ////////////////////////////////////////////
     // Private Methods /////////////////////////
