@@ -54,6 +54,25 @@ enum class Vitamin(val unit: String,
 
     K2("μg/100g",
         R.string.vitamin_k2,
-        R.drawable.ic_vitamin_k2)
+        R.drawable.ic_vitamin_k2);
+    
+    ////////////////////////////////////////////
+    // Business Methods ////////////////////////
+    ////////////////////////////////////////////
+    
+    fun getReadableValueFor(food: FoodModel) = when (this) {
+        B1 -> "${food.vitaminB1} $unit"
+        B2 -> "${food.vitaminB2} $unit"
+        B3 -> "${food.vitaminB3} $unit"
+        B5 -> "${food.vitaminB5} $unit"
+        B6 -> "${food.vitaminB6} $unit"
+        B9 -> "${food.vitaminB9} $unit"
+        B12 -> "${food.vitaminB12} $unit"
+        C -> "${food.vitaminC} $unit"
+        D -> "${food.vitaminD} $unit"
+        E -> "${food.vitaminE} $unit"
+        K1 -> "${food.vitaminK1} $unit"
+        K2 -> "${food.vitaminK2} $unit"
+    }
 
 }

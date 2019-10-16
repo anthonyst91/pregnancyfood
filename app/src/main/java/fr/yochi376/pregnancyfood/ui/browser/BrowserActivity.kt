@@ -122,7 +122,10 @@ class BrowserActivity: AppCompatActivity() {
         dividerItem.setDrawable(ContextCompat.getDrawable(this, R.drawable.divider)!!)
         rcv_browser.addItemDecoration(dividerItem)
 
-        foodAdapter = FoodLinesAdapter(clickListener = ::onFoodLineClicked)
+        foodAdapter = FoodLinesAdapter(
+            filterMineral = filterMineral,
+            filterVitamin = filterVitamin,
+            clickListener = ::onFoodLineClicked)
         rcv_browser.adapter = foodAdapter
     }
 

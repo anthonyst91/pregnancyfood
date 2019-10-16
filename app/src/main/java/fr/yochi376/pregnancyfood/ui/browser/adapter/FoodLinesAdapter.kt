@@ -5,8 +5,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
+import fr.yochi376.pregnancyfood.core.model.Mineral
+import fr.yochi376.pregnancyfood.core.model.Vitamin
 
 class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
+                       private val filterMineral: Mineral? = null,
+                       private val filterVitamin: Vitamin? = null,
                        private val clickListener: (FoodModel) -> Unit):
     RecyclerView.Adapter<FoodLineViewHolder>() {
 
@@ -22,7 +26,7 @@ class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
 
     override fun onBindViewHolder(holder: FoodLineViewHolder, position: Int) {
         val food = foods[position]
-        holder.bind(food)
+        holder.bind(food, filterMineral, filterVitamin)
 
         holder.itemView.setOnClickListener {
             clickListener.invoke(food)

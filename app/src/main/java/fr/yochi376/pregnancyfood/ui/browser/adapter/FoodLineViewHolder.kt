@@ -6,6 +6,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodModel
+import fr.yochi376.pregnancyfood.core.model.Mineral
+import fr.yochi376.pregnancyfood.core.model.Vitamin
 
 class FoodLineViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
 
@@ -15,17 +17,33 @@ class FoodLineViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
 
     private val ivIcon = itemView.findViewById<ImageView>(R.id.iv_icon)
     private val tvName = itemView.findViewById<TextView>(R.id.tv_name)
+    private val tvExtraInfo = itemView.findViewById<TextView>(R.id.tv_extra_info)
 
     ////////////////////////////////////////////
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    internal fun bind(food: FoodModel) {
+    internal fun bind(food: FoodModel,
+                      mineralFilter: Mineral? = null,
+                      vitaminFilter: Vitamin? = null) {
+        val extendedLine = mineralFilter != null || vitaminFilter != null
+
         ivIcon.apply {
-            setImageResource(food.getFoodStatus().iconRes)
+            if (extendedLine)
+                setImageResource(food.getFoodGroup().icon1Res)
+            else
+                setImageResource(food.getFoodStatus().iconRes)
         }
+
         tvName.apply {
             text = food.getFoodName(context)
+        }
+
+        tvExtraInfo.apply {
+            visibility = if (extendedLine) View.VISIBLE else View.GONE
+
+            text = mineralFilter?.getReadableValueFor(food) ?:
+                    (vitaminFilter?.getReadableValueFor(food) ?: "")
         }
     }
 

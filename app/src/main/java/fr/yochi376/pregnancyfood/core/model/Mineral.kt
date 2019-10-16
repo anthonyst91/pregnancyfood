@@ -50,6 +50,24 @@ enum class Mineral(val unit: String,
 
     IODINE("μg/100g",
         R.string.mineral_iodine,
-        R.drawable.ic_iodine)
+        R.drawable.ic_iodine);
+
+    ////////////////////////////////////////////
+    // Business Methods ////////////////////////
+    ////////////////////////////////////////////
+
+    fun getReadableValueFor(food: FoodModel): String = when (this) {
+        SODIUM -> "${food.sodium} $unit"
+        MAGNESIUM -> "${food.magnesium} $unit"
+        PHOSPHORUS -> "${food.phosphorus} $unit"
+        POTASSIUM -> "${food.potassium} $unit"
+        CALCIUM -> "${food.calcium} $unit"
+        MANGANESE -> "${food.manganese} $unit"
+        IRON -> "${food.iron} $unit"
+        COPPER -> "${food.copper} $unit"
+        ZINC -> "${food.zinc} $unit"
+        SELENIUM -> "${food.selenium} $unit"
+        IODINE -> "${food.iodine} $unit"
+    }
 
 }
