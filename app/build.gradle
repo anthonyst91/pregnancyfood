@@ -73,6 +73,9 @@ dependencies {
     // Google libraries
     implementation 'com.google.android.material:material:1.0.0'
 
+    // Firebase libraries
+    implementation 'com.google.firebase:firebase-analytics:17.2.0'
+
     // Navigation libraries
     implementation 'androidx.navigation:navigation-fragment:2.1.0'
     implementation 'androidx.navigation:navigation-ui:2.1.0'
@@ -96,3 +99,5 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
 
 }
+
+apply plugin: 'com.google.gms.google-services'
