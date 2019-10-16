@@ -67,6 +67,8 @@ class BrowserActivity: AppCompatActivity() {
 
         getExtras()
         initRecycler()
+
+        initTitle()
     }
 
     override fun onStart() {
@@ -99,6 +101,17 @@ class BrowserActivity: AppCompatActivity() {
 
         intent.extras?.takeIf { it.containsKey(EXTRA_FILTER_VITAMIN) }?.run {
             filterVitamin = Vitamin.valueOf(getString(EXTRA_FILTER_VITAMIN)!!)
+        }
+    }
+
+    private fun initTitle() {
+        title = when {
+            filterMineral != null ->
+                getString(R.string.browser_filtered_by, getString(filterMineral!!.nameRes))
+            filterVitamin != null ->
+                getString(R.string.browser_filtered_by, getString(filterVitamin!!.nameRes))
+            else ->
+                getString(filterFoodGroup.nameRes)
         }
     }
 

@@ -7,6 +7,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.squareup.moshi.Json
 import fr.yochi376.pregnancyfood.R
+import java.lang.Exception
 
 /**
  * Columns not handled yet:
@@ -526,6 +527,67 @@ data class FoodModel(
             else -> nameEn
         }
         return name.capitalize()
+    }
+
+    fun getSodiumValue(): Float = sodium.getFloatValue()
+
+    fun getMagnesiumValue(): Float = magnesium.getFloatValue()
+
+    fun getPhosphorusValue(): Float = phosphorus.getFloatValue()
+
+    fun getPotassiumValue(): Float = potassium.getFloatValue()
+
+    fun getCalciumValue(): Float = calcium.getFloatValue()
+
+    fun getManganeseValue(): Float = manganese.getFloatValue()
+
+    fun getIronValue(): Float = iron.getFloatValue()
+
+    fun getCopperValue(): Float = copper.getFloatValue()
+
+    fun getZincValue(): Float = zinc.getFloatValue()
+
+    fun getSeleniumValue(): Float = selenium.getFloatValue()
+
+    fun getIodineValue(): Float = iodine.getFloatValue()
+
+    fun getVitaminB1Value(): Float = vitaminB1.getFloatValue()
+
+    fun getVitaminB2Value(): Float = vitaminB2.getFloatValue()
+
+    fun getVitaminB3Value(): Float = vitaminB3.getFloatValue()
+
+    fun getVitaminB5Value(): Float = vitaminB5.getFloatValue()
+
+    fun getVitaminB6Value(): Float = vitaminB6.getFloatValue()
+
+    fun getVitaminB9Value(): Float = vitaminB9.getFloatValue()
+
+    fun getVitaminB12Value(): Float = vitaminB12.getFloatValue()
+
+    fun getVitaminCValue(): Float = vitaminC.getFloatValue()
+
+    fun getVitaminDValue(): Float = vitaminD.getFloatValue()
+
+    fun getVitaminEValue(): Float = vitaminE.getFloatValue()
+
+    fun getVitaminK1Value(): Float = vitaminK1.getFloatValue()
+
+    fun getVitaminK2Value(): Float = vitaminK2.getFloatValue()
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun String.getFloatValue(): Float = try {
+        replace(" ", "", true)
+            .replace(",", ".", true)
+            .replace("<", "", true)
+            .replace("-", "", true)
+            .replace("traces", "", true)
+            .toFloat()
+    } catch (e: Exception) {
+        0f
     }
 
 }
