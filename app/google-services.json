@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "5935240831",
+    "firebase_url": "https://pregnancy-food.firebaseio.com",
+    "project_id": "pregnancy-food",
+    "storage_bucket": "pregnancy-food.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:5935240831:android:ec2279541c8fd8f5b0114a",
+        "android_client_info": {
+          "package_name": "fr.yochi376.pregnancyfood"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "5935240831-8f6ipbi6i1f3m5j88m4j5q4u62ahr2dl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "fr.yochi376.pregnancyfood",
+            "certificate_hash": "00305e3094fc14a12cbc6cdf789a024ff191bb4e"
+          }
+        },
+        {
+          "client_id": "5935240831-jev7jajnu1jv5e275n3c7duvjf3cj25f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-dh_gUpL5s9N3QjAdhq2MZcEX6kM5FjA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "5935240831-jev7jajnu1jv5e275n3c7duvjf3cj25f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
