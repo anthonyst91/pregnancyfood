@@ -49,8 +49,8 @@ class FoodLineViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
         tvExtraInfo.apply {
             visibility = if (extendedLine) View.VISIBLE else View.GONE
 
-            text = mineralFilter?.getReadableValueFor(food) ?:
-                    (vitaminFilter?.getReadableValueFor(food) ?: "")
+            text = mineralFilter?.getReadableValueFor(context, food) ?:
+                    (vitaminFilter?.getReadableValueFor(context, food) ?: "")
         }
     }
 

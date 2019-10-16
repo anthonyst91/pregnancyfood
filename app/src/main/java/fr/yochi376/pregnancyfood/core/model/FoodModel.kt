@@ -21,6 +21,10 @@ import java.lang.Exception
 @Parcelize
 data class FoodModel(
 
+    ////////////////////////////////////////////
+    // General attributes //////////////////////
+    ////////////////////////////////////////////
+
     /**
      * The food ID from Ciqual table (ORIGFDCD)
      * Example: 24523
@@ -86,6 +90,10 @@ data class FoodModel(
     @ColumnInfo(name = "col_6")
     @field:Json(name = "col_6")
     val subGroup: String,
+
+    ////////////////////////////////////////////
+    // Minerals attributes /////////////////////
+    ////////////////////////////////////////////
 
     /**
      * Amount of sodium in this food
@@ -175,149 +183,9 @@ data class FoodModel(
     @field:Json(name = "col_19")
     val iodine: String,
 
-    /**
-     * Amount of protein in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_20")
-    @field:Json(name = "col_20")
-    val protein: String,
-
-    /**
-     * Amount of raw protein in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_21")
-    @field:Json(name = "col_21")
-    val rawProtein: String,
-
-    /**
-     * Amount of carbohydrates in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_22")
-    @field:Json(name = "col_22")
-    val carbohydrates: String,
-
-    /**
-     * Amount of sugar in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_23")
-    @field:Json(name = "col_23")
-    val sugar: String,
-
-    /**
-     * Amount of starch in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_26")
-    @field:Json(name = "col_26")
-    val starch: String,
-
-    /**
-     * Amount of energy in this food
-     * Unit: kJ/100g
-     */
-    @ColumnInfo(name = "col_24")
-    @field:Json(name = "col_24")
-    val energyKj: String,
-
-    /**
-     * Amount of energy in this food
-     * Unit: kcal/100g
-     */
-    @ColumnInfo(name = "col_25")
-    @field:Json(name = "col_25")
-    val energyKcal: String,
-
-    /**
-     * Amount of energy in this food (Jones's factor)
-     * Unit: kJ/100g
-     */
-    @ColumnInfo(name = "col_27")
-    @field:Json(name = "col_27")
-    val energyJonesKj: String,
-
-    /**
-     * Amount of energy in this food (Jones's factor)
-     * Unit: kcal/100g
-     */
-    @ColumnInfo(name = "col_28")
-    @field:Json(name = "col_28")
-    val energyJonesKcal: String,
-
-    /**
-     * Amount of total polyols in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_29")
-    @field:Json(name = "col_29")
-    val totalPolyols: String,
-
-    /**
-     * Amount of fiber in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_30")
-    @field:Json(name = "col_30")
-    val fiber: String,
-
-    /**
-     * Amount of water in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_31")
-    @field:Json(name = "col_31")
-    val water: String,
-
-    /**
-     * Amount of lipids in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_32")
-    @field:Json(name = "col_32")
-    val lipids: String,
-
-    /**
-     * Amount of saturated fatty acids in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_33")
-    @field:Json(name = "col_33")
-    val saturatedFattyAcids: String,
-
-    /**
-     * Amount of monounsaturated fatty acids in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_34")
-    @field:Json(name = "col_34")
-    val monounsaturatedFattyAcids: String,
-
-    /**
-     * Amount of polyunsaturated fatty acids in this food
-     * Unit: g/100g
-     */
-    @ColumnInfo(name = "col_35")
-    @field:Json(name = "col_35")
-    val polyunsaturatedFattyAcids: String,
-
-    /**
-     * Amount of retinol in this food
-     * Unit: μg/100g
-     */
-    @ColumnInfo(name = "col_50")
-    @field:Json(name = "col_50")
-    val retinol: String,
-
-    /**
-     * Amount of beta carotene in this food
-     * Unit: μg/100g
-     */
-    @ColumnInfo(name = "col_51")
-    @field:Json(name = "col_51")
-    val betaCarotene: String,
+    ////////////////////////////////////////////
+    // Vitamins attributes /////////////////////
+    ////////////////////////////////////////////
 
     /**
      * Amount of D vitamin in this food
@@ -414,6 +282,158 @@ data class FoodModel(
     @ColumnInfo(name = "col_63")
     @field:Json(name = "col_63")
     val vitaminB9: String,
+
+    ////////////////////////////////////////////
+    // Energy attributes ///////////////////////
+    ////////////////////////////////////////////
+
+    /**
+     * Amount of energy in this food
+     * Unit: kJ/100g
+     */
+    @ColumnInfo(name = "col_24")
+    @field:Json(name = "col_24")
+    val energyKj: String,
+
+    /**
+     * Amount of energy in this food
+     * Unit: kcal/100g
+     */
+    @ColumnInfo(name = "col_25")
+    @field:Json(name = "col_25")
+    val energyKcal: String,
+
+    /**
+     * Amount of energy in this food (Jones's factor)
+     * Unit: kJ/100g
+     */
+    @ColumnInfo(name = "col_27")
+    @field:Json(name = "col_27")
+    val energyJonesKj: String,
+
+    /**
+     * Amount of energy in this food (Jones's factor)
+     * Unit: kcal/100g
+     */
+    @ColumnInfo(name = "col_28")
+    @field:Json(name = "col_28")
+    val energyJonesKcal: String,
+
+    ////////////////////////////////////////////
+    // Other components attributes /////////////
+    ////////////////////////////////////////////
+
+    /**
+     * Amount of protein in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_20")
+    @field:Json(name = "col_20")
+    val protein: String,
+
+    /**
+     * Amount of raw protein in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_21")
+    @field:Json(name = "col_21")
+    val rawProtein: String,
+
+    /**
+     * Amount of carbohydrates in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_22")
+    @field:Json(name = "col_22")
+    val carbohydrates: String,
+
+    /**
+     * Amount of sugar in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_23")
+    @field:Json(name = "col_23")
+    val sugar: String,
+
+    /**
+     * Amount of starch in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_26")
+    @field:Json(name = "col_26")
+    val starch: String,
+
+    /**
+     * Amount of total polyols in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_29")
+    @field:Json(name = "col_29")
+    val totalPolyols: String,
+
+    /**
+     * Amount of fiber in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_30")
+    @field:Json(name = "col_30")
+    val fiber: String,
+
+    /**
+     * Amount of water in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_31")
+    @field:Json(name = "col_31")
+    val water: String,
+
+    /**
+     * Amount of lipids in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_32")
+    @field:Json(name = "col_32")
+    val lipids: String,
+
+    /**
+     * Amount of saturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_33")
+    @field:Json(name = "col_33")
+    val saturatedFattyAcids: String,
+
+    /**
+     * Amount of monounsaturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_34")
+    @field:Json(name = "col_34")
+    val monounsaturatedFattyAcids: String,
+
+    /**
+     * Amount of polyunsaturated fatty acids in this food
+     * Unit: g/100g
+     */
+    @ColumnInfo(name = "col_35")
+    @field:Json(name = "col_35")
+    val polyunsaturatedFattyAcids: String,
+
+    /**
+     * Amount of retinol in this food
+     * Unit: μg/100g
+     */
+    @ColumnInfo(name = "col_50")
+    @field:Json(name = "col_50")
+    val retinol: String,
+
+    /**
+     * Amount of beta carotene in this food
+     * Unit: μg/100g
+     */
+    @ColumnInfo(name = "col_51")
+    @field:Json(name = "col_51")
+    val betaCarotene: String,
 
     /**
      * Amount of alcohol in this food
@@ -521,7 +541,7 @@ data class FoodModel(
 
     fun getFoodStatus(): FoodStatus = when (status) {
         FoodStatus.SAFE.key -> FoodStatus.SAFE
-        FoodStatus.WARNING.key -> FoodStatus.WARNING
+        FoodStatus.CAUTION.key -> FoodStatus.CAUTION
         else -> FoodStatus.PROHIBITED
     }
 

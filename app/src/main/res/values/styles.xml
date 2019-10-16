@@ -11,7 +11,7 @@
     <!-- Parent of app styles -->
     <style name="AppStyle"/>
 
-    <style name="AppStyle.RecyclerView">
+    <style name="AppStyle.Scrollable">
         <item name="android:scrollbars">vertical</item>
         <item name="android:fadeScrollbars">false</item>
         <item name="android:scrollbarAlwaysDrawVerticalTrack">true</item>

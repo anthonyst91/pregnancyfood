@@ -1,5 +1,6 @@
 package fr.yochi376.pregnancyfood.core.model
 
+import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import fr.yochi376.pregnancyfood.R
@@ -56,18 +57,32 @@ enum class Mineral(val unit: String,
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    fun getReadableValueFor(food: FoodModel): String = when (this) {
-        SODIUM -> "${food.sodium} $unit"
-        MAGNESIUM -> "${food.magnesium} $unit"
-        PHOSPHORUS -> "${food.phosphorus} $unit"
-        POTASSIUM -> "${food.potassium} $unit"
-        CALCIUM -> "${food.calcium} $unit"
-        MANGANESE -> "${food.manganese} $unit"
-        IRON -> "${food.iron} $unit"
-        COPPER -> "${food.copper} $unit"
-        ZINC -> "${food.zinc} $unit"
-        SELENIUM -> "${food.selenium} $unit"
-        IODINE -> "${food.iodine} $unit"
+    fun getReadableValueFor(context: Context,
+                            food: FoodModel): String = when (this) {
+        SODIUM -> formatValue(context, food.sodium)
+        MAGNESIUM -> formatValue(context, food.magnesium)
+        PHOSPHORUS -> formatValue(context, food.phosphorus)
+        POTASSIUM -> formatValue(context, food.potassium)
+        CALCIUM -> formatValue(context, food.calcium)
+        MANGANESE -> formatValue(context, food.manganese)
+        IRON -> formatValue(context, food.iron)
+        COPPER -> formatValue(context, food.copper)
+        ZINC -> formatValue(context, food.zinc)
+        SELENIUM -> formatValue(context, food.selenium)
+        IODINE -> formatValue(context, food.iodine)
     }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun formatValue(context: Context,
+                            value: String): String =
+        when (value) {
+            "-" -> "-"
+            "0" -> "-"
+            "traces" -> context.getString(R.string.traces)
+            else -> "$value $unit"
+        }
 
 }

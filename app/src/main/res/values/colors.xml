@@ -20,6 +20,13 @@
     <color name="tile_color_green">#8ab85e</color>
     <color name="tile_color_purple">#a468a6</color>
 
+    <color name="color_safe">#25ae88</color>
+    <color name="color_caution">#efce4a</color>
+    <color name="color_prohibited">#d75a4a</color>
+
     <color name="color_divider">#EEEEEE</color>
+
+    <color name="color_disabled">#AAAAAA</color>
+    <color name="color_row_highlight">#F9F9F9</color>
 
 </resources>
