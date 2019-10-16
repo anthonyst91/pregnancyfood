@@ -11,5 +11,6 @@
     <string name="food_state_safety">Safety</string>
     <string name="food_state_minerals">Minerals</string>
     <string name="food_state_vitamins">Vitamins</string>
+    <string name="food_state_misc">Miscellaneous components</string>
 
 </resources>

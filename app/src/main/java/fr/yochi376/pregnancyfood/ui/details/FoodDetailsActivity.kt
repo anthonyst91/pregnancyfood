@@ -4,15 +4,13 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import fr.yochi376.pregnancyfood.R
-import fr.yochi376.pregnancyfood.core.model.FoodModel
-import fr.yochi376.pregnancyfood.core.model.FoodStatus
-import fr.yochi376.pregnancyfood.core.model.Mineral
-import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
 import kotlinx.android.synthetic.main.activity_food_details_group.*
 import kotlinx.android.synthetic.main.activity_food_details_minerals.*
+import kotlinx.android.synthetic.main.activity_food_details_misc.*
 import kotlinx.android.synthetic.main.activity_food_details_safety.*
 import kotlinx.android.synthetic.main.activity_food_details_vitamins.*
 
@@ -127,6 +125,21 @@ class FoodDetailsActivity: BaseActivity() {
             tv_value_vitamin_e.text = Vitamin.E.getReadableValueFor(context, this)
             tv_value_vitamin_k1.text = Vitamin.K1.getReadableValueFor(context, this)
             tv_value_vitamin_k2.text = Vitamin.K2.getReadableValueFor(context, this)
+
+            // Miscellaneous components values
+            tv_value_proteins.text = Misc.PROTEINS.getReadableValueFor(context, this)
+            tv_value_raw_proteins.text = Misc.RAW_PROTEINS.getReadableValueFor(context, this)
+            tv_value_carbohydrates.text = Misc.CARBOHYDRATES.getReadableValueFor(context, this)
+            tv_value_sugar.text = Misc.SUGAR.getReadableValueFor(context, this)
+            tv_value_starch.text = Misc.STARCH.getReadableValueFor(context, this)
+            tv_value_fiber.text = Misc.FIBER.getReadableValueFor(context, this)
+            tv_value_water.text = Misc.WATER.getReadableValueFor(context, this)
+            tv_value_lipids.text = Misc.LIPIDS.getReadableValueFor(context, this)
+            tv_value_sat_fatty_acids.text = Misc.SAT_FATTY_ACIDS.getReadableValueFor(context, this)
+            tv_value_beta_carotene.text = Misc.BETA_CAROTENE.getReadableValueFor(context, this)
+            tv_value_alcohol.text = Misc.ALCOHOL.getReadableValueFor(context, this)
+            tv_value_organic_acids.text = Misc.ORGANIC_ACIDS.getReadableValueFor(context, this)
+            tv_value_cholesterol.text = Misc.CHOLESTEROL.getReadableValueFor(context, this)
 
         }
     }
