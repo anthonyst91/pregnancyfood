@@ -21,8 +21,13 @@
     <color name="tile_color_purple">#a468a6</color>
 
     <color name="color_safe">#25ae88</color>
+    <color name="color_safe_clear">#1125ae88</color>
+
     <color name="color_caution">#efce4a</color>
+    <color name="color_caution_clear">#11efce4a</color>
+
     <color name="color_prohibited">#d75a4a</color>
+    <color name="color_prohibited_clear">#11d75a4a</color>
 
     <color name="color_divider">#EEEEEE</color>
 
