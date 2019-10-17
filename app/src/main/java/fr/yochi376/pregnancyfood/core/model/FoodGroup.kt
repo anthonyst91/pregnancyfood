@@ -101,6 +101,21 @@ enum class FoodGroup(val key: String,
         R.drawable.ic_mustard,
         R.drawable.ic_ketchup,
         R.drawable.ic_oil,
-        R.color.tile_color_purple)
+        R.color.tile_color_purple);
+
+    ////////////////////////////////////////////
+    // Business Methods ////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        fun getByKey(key: String): FoodGroup {
+            FoodGroup.values().forEach { group ->
+                if (group.key == key) return group
+            }
+            return FoodGroup.ALL
+        }
+
+    }
 
 }

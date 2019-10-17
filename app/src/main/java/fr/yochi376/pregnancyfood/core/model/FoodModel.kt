@@ -548,21 +548,9 @@ data class FoodModel(
 
     fun getFoodStatus(): FoodStatus = FoodStatus.getByKey(status)
 
-    fun getFoodGroup(): FoodGroup = when (group) {
-        FoodGroup.BISCUITS.key -> FoodGroup.BISCUITS
-        FoodGroup.MEAT.key -> FoodGroup.MEAT
-        FoodGroup.FISHES.key -> FoodGroup.FISHES
-        FoodGroup.COOKED_DISHES.key -> FoodGroup.COOKED_DISHES
-        FoodGroup.FRUITS.key -> FoodGroup.FRUITS
-        FoodGroup.VEGETABLES.key -> FoodGroup.VEGETABLES
-        FoodGroup.DAIRY.key -> FoodGroup.DAIRY
-        FoodGroup.EGGS.key -> FoodGroup.EGGS
-        FoodGroup.SEEDS.key -> FoodGroup.SEEDS
-        FoodGroup.DRINKS.key -> FoodGroup.DRINKS
-        FoodGroup.SPICES.key -> FoodGroup.SPICES
-        FoodGroup.SAUCES.key -> FoodGroup.SAUCES
-        else -> FoodGroup.COOKED_DISHES
-    }
+    fun getFoodGroup(): FoodGroup = FoodGroup.getByKey(group)
+
+    fun getFoodSubgroup(): FoodSubgroup = FoodSubgroup.getByKey(subGroup)
 
     @SuppressLint("DefaultLocale")
     fun getFoodName(context: Context): String {
