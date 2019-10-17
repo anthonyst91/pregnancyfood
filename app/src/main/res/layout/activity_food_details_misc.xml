@@ -41,7 +41,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_proteins"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_proteins"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -74,7 +74,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_raw_proteins"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -108,7 +108,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_carbohydrates"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_carbohydrates"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -141,7 +141,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_sugar"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -175,7 +175,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_starch"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_starch"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -208,7 +208,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_fiber"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -242,7 +242,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_water"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_water"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -275,7 +275,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_lipids"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -309,7 +309,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_sat_fatty_acids"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_sat_fatty_acids"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -342,7 +342,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_beta_carotene"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -376,7 +376,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_alcohol"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_alcohol"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -409,7 +409,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_organic_acids"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -443,7 +443,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_cholesterol"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_cholesterol"
         style="@style/TextAppearance.MaterialComponents.Body1"

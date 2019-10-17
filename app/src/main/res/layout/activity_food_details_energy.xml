@@ -41,7 +41,7 @@
         app:layout_constraintBottom_toBottomOf="@+id/tv_name_energy"
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_energy"
         style="@style/TextAppearance.MaterialComponents.Body1"
@@ -84,7 +84,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:src="@drawable/ic_launcher_background"
         android:background="@color/color_row_highlight"
-        android:visibility="invisible"/>
+        android:visibility="gone"/>
     <TextView
         android:id="@+id/tv_name_energy_jone"
         style="@style/TextAppearance.MaterialComponents.Body1"

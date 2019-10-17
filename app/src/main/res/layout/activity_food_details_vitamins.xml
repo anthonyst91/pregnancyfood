@@ -420,6 +420,7 @@
         app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
         app:layout_constraintEnd_toEndOf="parent"
         android:gravity="center_vertical|end"
+        android:background="@color/color_row_highlight"
         tools:text="25 mg/100g"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
