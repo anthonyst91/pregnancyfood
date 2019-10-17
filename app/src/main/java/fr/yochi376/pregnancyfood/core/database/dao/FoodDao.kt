@@ -7,25 +7,54 @@ import fr.yochi376.pregnancyfood.core.model.FoodModel
 @Dao
 interface FoodDao {
 
+    ////////////////////////////////////////////
+    // Business Methods - English //////////////
+    ////////////////////////////////////////////
+
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "ORDER BY name_en ASC")
-    fun getAllFoods(): List<FoodModel>
+    fun getAllFoodsEnglish(): List<FoodModel>
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "WHERE status LIKE :status " +
             "ORDER BY name_en ASC")
-    fun getFoodsByStatus(status: Int): List<FoodModel>
+    fun getFoodsByStatusEnglish(status: Int): List<FoodModel>
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "WHERE food_group LIKE :foodGroup " +
             "ORDER BY name_en ASC")
-    fun getFoodsByGroup(foodGroup: String): List<FoodModel>
+    fun getFoodsByGroupEnglish(foodGroup: String): List<FoodModel>
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "WHERE status LIKE :status " +
             "AND food_group LIKE :foodGroup " +
             "ORDER BY name_en ASC")
-    fun getFoodsBy(status: Int,
-                   foodGroup: String): List<FoodModel>
+    fun getFoodsByEnglish(status: Int,
+                          foodGroup: String): List<FoodModel>
+
+    ////////////////////////////////////////////
+    // Business Methods - French ///////////////
+    ////////////////////////////////////////////
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "ORDER BY name_fr ASC")
+    fun getAllFoodsFrench(): List<FoodModel>
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE status LIKE :status " +
+            "ORDER BY name_fr ASC")
+    fun getFoodsByStatusFrench(status: Int): List<FoodModel>
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE food_group LIKE :foodGroup " +
+            "ORDER BY name_fr ASC")
+    fun getFoodsByGroupFrench(foodGroup: String): List<FoodModel>
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE status LIKE :status " +
+            "AND food_group LIKE :foodGroup " +
+            "ORDER BY name_fr ASC")
+    fun getFoodsByFrench(status: Int,
+                         foodGroup: String): List<FoodModel>
 
 }
