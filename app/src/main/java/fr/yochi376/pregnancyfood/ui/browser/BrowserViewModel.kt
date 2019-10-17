@@ -6,8 +6,19 @@ import androidx.lifecycle.ViewModel
 import fr.yochi376.pregnancyfood.PFApplication
 import fr.yochi376.pregnancyfood.core.database.repository.FoodRepository
 import fr.yochi376.pregnancyfood.core.model.*
+import fr.yochi376.pregnancyfood.util.Log
 
 class BrowserViewModel: ViewModel() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TAG = "BrowserViewModel"
+
+    }
 
     ////////////////////////////////////////////
     // Attributes //////////////////////////////
@@ -50,17 +61,12 @@ class BrowserViewModel: ViewModel() {
 
             originFoods = result
 
-            if (!filterFoods(_searchedText.value)) {
-                _foods.postValue(result)
-            }
+            Log.d(TAG, "loadFoods.done, apply searched text: ${_searchedText.value}")
+            filterFoods(_searchedText.value)
         }
     }
 
     fun filterFoods(searchedText: String?): Boolean {
-        if (searchedText == _searchedText.value) {
-            return false
-        }
-
         _searchedText.value = searchedText
 
         if (searchedText == null || searchedText.isBlank()) {
