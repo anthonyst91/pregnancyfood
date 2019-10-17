@@ -1,12 +1,15 @@
 package fr.yochi376.pregnancyfood.ui
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
+import fr.yochi376.pregnancyfood.util.LicensesDialog
 import kotlinx.android.synthetic.main.activity_main.*
 
 class DashboardActivity : BaseActivity() {
@@ -21,6 +24,24 @@ class DashboardActivity : BaseActivity() {
         setContentView(R.layout.activity_main)
 
         initNavigation()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menuInflater.inflate(R.menu.dashboard_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (super.onOptionsItemSelected(item)) return true
+
+        when (item.itemId) {
+            R.id.menu_licenses -> {
+                LicensesDialog().showLicenses(this)
+                return true
+            }
+        }
+        return false
     }
 
     ////////////////////////////////////////////
