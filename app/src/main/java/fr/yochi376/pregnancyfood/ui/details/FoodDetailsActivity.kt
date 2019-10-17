@@ -103,7 +103,7 @@ class FoodDetailsActivity: BaseActivity() {
             // Food group
 
             iv_group_icon.setImageResource(getFoodGroup().icon1Res)
-            tv_group_name.text = subGroup
+            tv_group_name.text = getString(getFoodSubgroup().nameRes)
 
             // Food safety
 
