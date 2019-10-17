@@ -13,12 +13,40 @@
     <string name="risk_contains_raw_ham">Contains raw ham</string>
     <string name="risk_toxoplasmosis">Toxoplasmosis</string>
 
-    <string name="risk_info_well_done">Bien cuire</string>
-    <string name="risk_info_well_done_if_raw_milk">Bien cuire (si fromage au lait cru)</string>
-    <string name="risk_info_well_done_meringue">Bien cuire la meringue</string>
-    <string name="risk_info_well_done_meat">Bien cuire la viande</string>
-    <string name="risk_info_wash_before">Bien laver avant consommation</string>
-    <string name="risk_info_wash_before_well_done">Bien laver avant consommation, bien cuire</string>
-    <string name="risk_info_wash_before_limit">Bien laver avant consommation, limiter la consommation</string>
+    <string name="risk_info_none">None</string>
+    <string name="risk_info_well_done">Cook well-done</string>
+    <string name="risk_info_well_done_if_raw_milk">Cook well-done if raw milk</string>
+    <string name="risk_info_well_done_meringue">Cook the meringue well-done</string>
+    <string name="risk_info_well_done_meat">Cook the meat well-done</string>
+    <string name="risk_info_wash_before">Wash it well before</string>
+    <string name="risk_info_wash_before_well_done">Wash it well before and cook it well-done</string>
+    <string name="risk_info_wash_before_limit">Wash it well before and limit the consumption</string>
+    <string name="risk_info_not_recom_statins">Consumption not recommended (contains statins)</string>
+    <string name="risk_info_not_recom_during_preg">Consumption not recommended during pregnancy</string>
+    <string name="risk_info_consumption_with_moderation">Consume with moderation</string>
+    <string name="risk_info_eat_fresh_and_pasterized">Consume fresh and pasterized</string>
+    <string name="risk_info_eat_pasterized">Consume pasterized</string>
+    <string name="risk_info_eat_pasterized_well_done">Consume pasterized, well-done cooked</string>
+    <string name="risk_info_eat_pasterized_limit_wine">Consume pasterized, limit the consumption (wine)</string>
+    <string name="risk_info_eat_quickly">Consume quickly</string>
+    <string name="risk_info_eat_industrial">Consume only industrial</string>
+    <string name="risk_info_avoid_early_pregnancy">Avoid in early pregnancy</string>
+    <string name="risk_info_avoid_raw_ham">Avoid consumption (contains raw ham)</string>
+    <string name="risk_info_avoid_alcohol">Avoid consumption of alcohol</string>
+    <string name="risk_info_avoid_mayonnaise">Avoid consumption of home-made mayonnaise</string>
+    <string name="risk_info_avoid_raw_meat">Avoid consumption of raw meat</string>
+    <string name="risk_info_limit_consumption">Limit your consumption</string>
+    <string name="risk_info_limit_aspartame">Limit your consumption (aspartame)</string>
+    <string name="risk_info_limit_caffeine">Limit your consumption (caffeine)</string>
+    <string name="risk_info_limit_vitamin_a">Limit your consumption (high concentration of A vitamin)</string>
+    <string name="risk_info_limit_decaffeinated">Limit your consumption (decaffeinated products)</string>
+    <string name="risk_info_limit_heavy_metals">Limit your consumption (contains heavy metals)</string>
+    <string name="risk_info_limit_soja">Limit your consumption (soja: hormonal problems)</string>
+    <string name="risk_info_limit_plants">Limit your consumption (depending the plants origin)</string>
+    <string name="risk_info_privilege_ice">Privilege industrial ice-creams</string>
+    <string name="risk_info_raw_eggs">Contains raw eggs</string>
+    <string name="risk_info_check_composition">Check the composition</string>
+    <string name="risk_info_check_eggs_freshness_well_done">Check the eggs freshness and cook it well-done</string>
+    <string name="risk_info_check_freshness_well_done">Check the freshness and cook it well-done</string>
 
 </resources>

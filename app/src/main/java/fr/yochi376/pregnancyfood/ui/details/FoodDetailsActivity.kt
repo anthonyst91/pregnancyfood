@@ -120,9 +120,9 @@ class FoodDetailsActivity: BaseActivity() {
             tv_risks.text = Risk.getReadableValueFor(context, this)
             tv_risks.setTextColor(ContextCompat.getColor(context, getFoodStatus().colorRes))
 
-            val hasInformation = getFoodStatus() != FoodStatus.SAFE && info.isNotEmpty()
+            val hasInformation = getFoodStatus() != FoodStatus.SAFE && info >= 0
             tv_info.visibility = if (hasInformation) View.VISIBLE else View.GONE
-            tv_info.text = info
+            tv_info.text = RiskInfo.getReadableValueFor(context, this)
             tv_info.setTextColor(ContextCompat.getColor(context, getFoodStatus().colorRes))
 
             // Minerals values

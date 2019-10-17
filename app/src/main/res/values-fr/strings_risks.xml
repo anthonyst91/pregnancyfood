@@ -1,24 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="risk_none">None</string>
-    <string name="risk_premature_delivery">Premature delivery</string>
-    <string name="risk_alcoholic_fetus">Alcoholic fetus</string>
-    <string name="risk_pregnancy_complication">Pregnancy complications</string>
-    <string name="risk_listeriosis">Listeriosis</string>
-    <string name="risk_listeriosis_and_salmonellosis">Listeriosis &amp; salmonellosis</string>
-    <string name="risk_listeriosis_and_toxoplasmosis">Listeriosis &amp; toxoplasmosis</string>
-    <string name="risk_fetus_deformation">Fetus deformation</string>
-    <string name="risk_hormonal_problems">Hormonal problems</string>
-    <string name="risk_contains_raw_ham">Contains raw ham</string>
-    <string name="risk_toxoplasmosis">Toxoplasmosis</string>
+    <string name="risk_none">Aucun</string>
+    <string name="risk_premature_delivery">Accouchement prématuré</string>
+    <string name="risk_alcoholic_fetus">Alcoolisation du foetus</string>
+    <string name="risk_pregnancy_complication">Complications pendant la grossesse</string>
+    <string name="risk_listeriosis">Listériose</string>
+    <string name="risk_listeriosis_and_salmonellosis">Listériose &amp; Salmonellose</string>
+    <string name="risk_listeriosis_and_toxoplasmosis">Listériose &amp; Toxoplasmose</string>
+    <string name="risk_fetus_deformation">Déformation du foetus</string>
+    <string name="risk_hormonal_problems">Problèmes hormonaux</string>
+    <string name="risk_contains_raw_ham">Contient du jambon cru</string>
+    <string name="risk_toxoplasmosis">Toxoplasmose</string>
 
-    <string name="risk_info_well_done">Cook well-done</string>
-    <string name="risk_info_well_done_if_raw_milk">Cook well-done if raw milk</string>
-    <string name="risk_info_well_done_meringue">Cook the meringue well-done</string>
-    <string name="risk_info_well_done_meat">Cook the meat well-done</string>
-    <string name="risk_info_wash_before">Wash it well before</string>
-    <string name="risk_info_wash_before_well_done">Wash it well before and cook it well-done</string>
-    <string name="risk_info_wash_before_limit">Wash it well before and limit the consumption</string>
+    <string name="risk_info_none">Aucun</string>
+    <string name="risk_info_well_done">Bien cuire</string>
+    <string name="risk_info_well_done_if_raw_milk">Bien cuire (si fromage au lait cru)</string>
+    <string name="risk_info_well_done_meringue">Bien cuire la meringue</string>
+    <string name="risk_info_well_done_meat">Bien cuire la viande</string>
+    <string name="risk_info_wash_before">Bien laver avant consommation</string>
+    <string name="risk_info_wash_before_well_done">Bien laver avant consommation, bien cuire</string>
+    <string name="risk_info_wash_before_limit">Bien laver avant consommation, limiter la consommation</string>
+    <string name="risk_info_not_recom_statins">Consommation déconseillée (présence de statines)</string>
+    <string name="risk_info_not_recom_during_preg">Consommation déconseillée pendant la grossesse</string>
+    <string name="risk_info_consumption_with_moderation">Consommer avec modération</string>
+    <string name="risk_info_eat_fresh_and_pasterized">Consommer frais et pasteurisé</string>
+    <string name="risk_info_eat_pasterized">Consommer pasteurisé</string>
+    <string name="risk_info_eat_pasterized_well_done">Consommer pasteurisé, bien cuire</string>
+    <string name="risk_info_eat_pasterized_limit_wine">Consommer pasteurisé, limiter la consommation (vin)</string>
+    <string name="risk_info_eat_quickly">Consommer rapidement</string>
+    <string name="risk_info_eat_industrial">Consommer si industriel</string>
+    <string name="risk_info_avoid_early_pregnancy">Eviter en début de grossesse</string>
+    <string name="risk_info_avoid_raw_ham">Eviter la consommation (présence de jambon cru)</string>
+    <string name="risk_info_avoid_alcohol">Eviter la consommation d\'alcool</string>
+    <string name="risk_info_avoid_mayonnaise">Eviter la consommation de mayonnaise maison</string>
+    <string name="risk_info_avoid_raw_meat">Eviter la consommation de viande crue</string>
+    <string name="risk_info_limit_consumption">Limiter la consommation</string>
+    <string name="risk_info_limit_aspartame">Limiter la consommation (aspartame)</string>
+    <string name="risk_info_limit_caffeine">Limiter la consommation (caféine)</string>
+    <string name="risk_info_limit_vitamin_a">Limiter la consommation (forte concentration de vitamine A)</string>
+    <string name="risk_info_limit_decaffeinated">Limiter la consommation (produits décaféinés)</string>
+    <string name="risk_info_limit_heavy_metals">Limiter la consommation (présence de métaux lourds)</string>
+    <string name="risk_info_limit_soja">Limiter la consommation (soja: problèmes hormonaux)</string>
+    <string name="risk_info_limit_plants">Limiter la consommation (suivant origine des plantes)</string>
+    <string name="risk_info_privilege_ice">Privilégier les glaces industrielles</string>
+    <string name="risk_info_raw_eggs">Présence d\'oeufs crus</string>
+    <string name="risk_info_check_composition">Vérifier la composition</string>
+    <string name="risk_info_check_eggs_freshness_well_done">Vérifier la fraicheur des oeufs, bien cuire</string>
+    <string name="risk_info_check_freshness_well_done">Vérifier la fraicheur, bien cuire</string>
 
 </resources>
