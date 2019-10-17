@@ -53,6 +53,7 @@ data class FoodModel(
     /**
      * The status of this food
      * 1: OK, 2: CAUTION, 3: PROHIBITED
+     * @see fr.yochi376.pregnancyfood.core.model.FoodStatus
      */
     @ColumnInfo(name = "status")
     @field:Json(name = "status")
@@ -60,7 +61,8 @@ data class FoodModel(
 
     /**
      * The risks of this food
-     * Example: Toxoplasmose
+     * Example: Toxoplasmosis
+     * @see fr.yochi376.pregnancyfood.core.model.Risk
      */
     @ColumnInfo(name = "risk")
     @field:Json(name = "risk")
@@ -69,14 +71,16 @@ data class FoodModel(
     /**
      * Extra information about this food
      * Example: Do not eat rare
+     * @see fr.yochi376.pregnancyfood.core.model.RiskInfo
      */
     @ColumnInfo(name = "info")
     @field:Json(name = "info")
-    val info: String,
+    val info: Int,
 
     /**
      * The group of this food
      * Example: Drinks
+     * @see fr.yochi376.pregnancyfood.core.model.FoodGroup
      */
     @ColumnInfo(name = "food_group")
     @field:Json(name = "food_group")
