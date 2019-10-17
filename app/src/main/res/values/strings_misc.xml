@@ -15,4 +15,7 @@
     <string name="misc_organic_acids">Organic acids</string>
     <string name="misc_cholesterol">Cholesterol</string>
 
+    <string name="misc_energy">Energy</string>
+    <string name="misc_energy_jone">Energy (Jone\'s factor)</string>
+
 </resources>

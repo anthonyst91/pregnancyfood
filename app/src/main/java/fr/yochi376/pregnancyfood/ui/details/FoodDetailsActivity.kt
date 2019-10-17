@@ -12,6 +12,7 @@ import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.activity_food_details.*
+import kotlinx.android.synthetic.main.activity_food_details_energy.*
 import kotlinx.android.synthetic.main.activity_food_details_group.*
 import kotlinx.android.synthetic.main.activity_food_details_minerals.*
 import kotlinx.android.synthetic.main.activity_food_details_misc.*
@@ -154,6 +155,7 @@ class FoodDetailsActivity: BaseActivity() {
             fillVitaminInto(context, this, Vitamin.K2, tv_value_vitamin_k2, tv_name_vitamin_k2)
 
             // Miscellaneous components values
+
             tv_value_proteins.text = Misc.PROTEINS.getReadableValueFor(context, this)
             tv_value_raw_proteins.text = Misc.RAW_PROTEINS.getReadableValueFor(context, this)
             tv_value_carbohydrates.text = Misc.CARBOHYDRATES.getReadableValueFor(context, this)
@@ -167,6 +169,13 @@ class FoodDetailsActivity: BaseActivity() {
             tv_value_alcohol.text = Misc.ALCOHOL.getReadableValueFor(context, this)
             tv_value_organic_acids.text = Misc.ORGANIC_ACIDS.getReadableValueFor(context, this)
             tv_value_cholesterol.text = Misc.CHOLESTEROL.getReadableValueFor(context, this)
+
+            // Energy values
+
+            tv_value_energy_kj.text = Misc.ENERGY_KJ.getReadableValueFor(context, this)
+            tv_value_energy_kcal.text = Misc.ENERGY_JONE_KCAL.getReadableValueFor(context, this)
+            tv_value_energy_jone_kj.text = Misc.ENERGY_JONE_KJ.getReadableValueFor(context, this)
+            tv_value_energy_jone_kcal.text = Misc.ENERGY_JONE_KCAL.getReadableValueFor(context, this)
 
         }
     }

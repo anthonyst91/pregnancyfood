@@ -59,6 +59,22 @@ enum class Misc(val unit: String,
 
     CHOLESTEROL("mg/100g",
         R.string.misc_cholesterol,
+        R.drawable.ic_launcher_background),
+
+    ENERGY_KJ("kJ/100g",
+        R.string.misc_energy,
+        R.drawable.ic_launcher_background),
+
+    ENERGY_KCAL("kcal/100g",
+        R.string.misc_energy,
+        R.drawable.ic_launcher_background),
+
+    ENERGY_JONE_KJ("kJ/100g",
+        R.string.misc_energy_jone,
+        R.drawable.ic_launcher_background),
+
+    ENERGY_JONE_KCAL("kcal/100g",
+        R.string.misc_energy_jone,
         R.drawable.ic_launcher_background);
 
     ////////////////////////////////////////////
@@ -80,6 +96,10 @@ enum class Misc(val unit: String,
         ALCOHOL -> formatValue(context, food.alcohol)
         ORGANIC_ACIDS -> formatValue(context, food.organicAcids)
         CHOLESTEROL -> formatValue(context, food.cholesterol)
+        ENERGY_KJ -> formatValue(context, food.energyKj)
+        ENERGY_KCAL -> formatValue(context, food.energyKcal)
+        ENERGY_JONE_KJ -> formatValue(context, food.energyJonesKj)
+        ENERGY_JONE_KCAL -> formatValue(context, food.energyJonesKcal)
     }
 
     ////////////////////////////////////////////

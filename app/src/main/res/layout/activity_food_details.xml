@@ -89,8 +89,20 @@
                 layout="@layout/activity_food_details_misc"/>
         </androidx.cardview.widget.CardView>
 
-        <Space
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_energy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/cv_misc"
+            android:layout_margin="@dimen/margin_small"
+            app:cardElevation="@dimen/elevation_medium"
+            app:cardCornerRadius="@dimen/radius_medium">
+            <include
+                layout="@layout/activity_food_details_energy"/>
+        </androidx.cardview.widget.CardView>
+
+        <Space
+            app:layout_constraintTop_toBottomOf="@+id/cv_energy"
             android:layout_width="match_parent"
             android:layout_height="@dimen/margin_medium_1"/>
 
