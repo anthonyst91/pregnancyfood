@@ -115,9 +115,9 @@ class FoodDetailsActivity: BaseActivity() {
             tv_state_caution.isEnabled = getFoodStatus() == FoodStatus.CAUTION
             tv_state_prohibited.isEnabled = getFoodStatus() == FoodStatus.PROHIBITED
 
-            val hasRisks = getFoodStatus() != FoodStatus.SAFE && risk.isNotEmpty()
+            val hasRisks = getFoodStatus() != FoodStatus.SAFE && risk >= 0
             tv_risks.visibility = if (hasRisks) View.VISIBLE else View.GONE
-            tv_risks.text = risk
+            tv_risks.text = Risk.getReadableValueFor(context, this)
             tv_risks.setTextColor(ContextCompat.getColor(context, getFoodStatus().colorRes))
 
             val hasInformation = getFoodStatus() != FoodStatus.SAFE && info.isNotEmpty()

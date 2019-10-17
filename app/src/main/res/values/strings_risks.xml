@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="risk_none">None</string>
+    <string name="risk_premature_delivery">Premature delivery</string>
+    <string name="risk_alcoholic_fetus">Alcoholic fetus</string>
+    <string name="risk_pregnancy_complication">Pregnancy complications</string>
+    <string name="risk_listeriosis">Listeriosis</string>
+    <string name="risk_listeriosis_and_salmonellosis">Listeriosis &amp; salmonellosis</string>
+    <string name="risk_listeriosis_and_toxoplasmosis">Listeriosis &amp; toxoplasmosis</string>
+    <string name="risk_fetus_deformation">Fetus deformation</string>
+    <string name="risk_hormonal_problems">Hormonal problems</string>
+    <string name="risk_contains_raw_ham">Contains raw ham</string>
+    <string name="risk_toxoplasmosis">Toxoplasmosis</string>
+
+</resources>

@@ -65,7 +65,7 @@ data class FoodModel(
      */
     @ColumnInfo(name = "col_2")
     @field:Json(name = "col_2")
-    val risk: String,
+    val risk: Int,
 
     /**
      * Extra information about this food
