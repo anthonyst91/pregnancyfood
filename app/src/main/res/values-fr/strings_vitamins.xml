@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="vitamin_b1">Vitaminee B1</string>
+    <string name="vitamin_b2">Vitamine B2</string>
+    <string name="vitamin_b3">Vitamine B3 (PP)</string>
+    <string name="vitamin_b5">Vitamine B5</string>
+    <string name="vitamin_b6">Vitamine B6</string>
+    <string name="vitamin_b9">Vitamine B9</string>
+    <string name="vitamin_b12">Vitamine B12</string>
+    <string name="vitamin_c">Vitamine C</string>
+    <string name="vitamin_d">Vitamine D</string>
+    <string name="vitamin_e">Vitamine E</string>
+    <string name="vitamin_k1">Vitamine K1</string>
+    <string name="vitamin_k2">Vitamine K2</string>
+
+</resources>

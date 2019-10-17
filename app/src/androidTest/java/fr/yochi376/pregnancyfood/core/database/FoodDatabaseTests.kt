@@ -49,7 +49,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getAllFoods() {
-        val foods = foodDao.getAllFoods()
+        val foods = foodDao.getAllFoodsEnglish()
         Assert.assertEquals(1296, foods.size)
     }
 
@@ -59,7 +59,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByStatus_Safe() {
-        val foods = foodDao.getFoodsByStatus(FoodStatus.SAFE.key)
+        val foods = foodDao.getFoodsByStatusEnglish(FoodStatus.SAFE.key)
         foods.forEach { food ->
             if (food.status != FoodStatus.SAFE.key) Assert.fail()
         }
@@ -67,7 +67,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByStatus_Warning() {
-        val foods = foodDao.getFoodsByStatus(FoodStatus.CAUTION.key)
+        val foods = foodDao.getFoodsByStatusEnglish(FoodStatus.CAUTION.key)
         foods.forEach { food ->
             if (food.status != FoodStatus.CAUTION.key) Assert.fail()
         }
@@ -75,7 +75,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByStatus_Prohibited() {
-        val foods = foodDao.getFoodsByStatus(FoodStatus.PROHIBITED.key)
+        val foods = foodDao.getFoodsByStatusEnglish(FoodStatus.PROHIBITED.key)
         foods.forEach { food ->
             if (food.status != FoodStatus.PROHIBITED.key) Assert.fail()
         }
@@ -87,7 +87,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByGroup_Biscuits() {
-        val foods = foodDao.getFoodsByGroup(FoodGroup.BISCUITS.key)
+        val foods = foodDao.getFoodsByGroupEnglish(FoodGroup.BISCUITS.key)
         foods.forEach { food ->
             if (food.group != FoodGroup.BISCUITS.key) Assert.fail()
         }
@@ -95,7 +95,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByGroup_Fishes() {
-        val foods = foodDao.getFoodsByGroup(FoodGroup.FISHES.key)
+        val foods = foodDao.getFoodsByGroupEnglish(FoodGroup.FISHES.key)
         foods.forEach { food ->
             if (food.group != FoodGroup.FISHES.key) Assert.fail()
         }
@@ -103,7 +103,7 @@ class FoodDatabaseTests {
 
     @Test
     fun test_getFoodsByGroup_Meat() {
-        val foods = foodDao.getFoodsByGroup(FoodGroup.MEAT.key)
+        val foods = foodDao.getFoodsByGroupEnglish(FoodGroup.MEAT.key)
         foods.forEach { food ->
             if (food.group != FoodGroup.MEAT.key) Assert.fail()
         }

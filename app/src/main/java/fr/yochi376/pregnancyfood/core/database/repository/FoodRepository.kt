@@ -1,6 +1,7 @@
 package fr.yochi376.pregnancyfood.core.database.repository
 
 import android.content.Context
+import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.database.FoodDatabase
 import fr.yochi376.pregnancyfood.core.database.dao.FoodDao
 import fr.yochi376.pregnancyfood.core.model.*
@@ -26,16 +27,16 @@ class FoodRepository(val context: Context) {
     // Attributes //////////////////////////////
     ////////////////////////////////////////////
 
-    private var database: FoodDatabase = FoodDatabase.getInstance(context)
+    private val database: FoodDatabase by lazy {
+        FoodDatabase.getInstance(context)
+    }
 
-    private var foodDao: FoodDao
+    private val foodDao: FoodDao by lazy {
+        database.foodDao()
+    }
 
-    ////////////////////////////////////////////
-    // Constructors ////////////////////////////
-    ////////////////////////////////////////////
-
-    init {
-        foodDao = database.foodDao()
+    private val language: String by lazy {
+        context.getString(R.string.config_language)
     }
 
     ////////////////////////////////////////////
@@ -54,7 +55,9 @@ class FoodRepository(val context: Context) {
         Log.d(TAG, "getAllFood")
 
         CoroutineScope(Dispatchers.IO).launch {
-            val result = foodDao.getAllFoods()
+            val result =
+                if (language == "fr") foodDao.getAllFoodsFrench()
+                else foodDao.getAllFoodsEnglish()
             withContext(Dispatchers.Main) {
                 listener.invoke(result)
             }
@@ -70,7 +73,9 @@ class FoodRepository(val context: Context) {
 
         } else {
             CoroutineScope(Dispatchers.IO).launch {
-                val result = foodDao.getFoodsByStatus(status.key)
+                val result =
+                    if (language == "fr") foodDao.getFoodsByStatusFrench(status.key)
+                    else foodDao.getFoodsByStatusEnglish(status.key)
                 withContext(Dispatchers.Main) {
                     listener.invoke(result)
                 }
@@ -87,7 +92,9 @@ class FoodRepository(val context: Context) {
 
         } else {
             CoroutineScope(Dispatchers.IO).launch {
-                val result = foodDao.getFoodsByGroup(group.key)
+                val result =
+                    if (language == "fr") foodDao.getFoodsByGroupFrench(group.key)
+                    else foodDao.getFoodsByGroupEnglish(group.key)
                 withContext(Dispatchers.Main) {
                     listener.invoke(result)
                 }
@@ -106,7 +113,9 @@ class FoodRepository(val context: Context) {
             status == FoodStatus.ALL -> getFoodsByGroup(group, listener)
 
             else -> CoroutineScope(Dispatchers.IO).launch {
-                val result = foodDao.getFoodsBy(status.key, group.key)
+                val result =
+                    if (language == "fr") foodDao.getFoodsByFrench(status.key, group.key)
+                    else foodDao.getFoodsByEnglish(status.key, group.key)
                 withContext(Dispatchers.Main) {
                     listener.invoke(result)
                 }

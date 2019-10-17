@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="mineral_sodium">Sodium</string>
+    <string name="mineral_magnesium">Magnésium</string>
+    <string name="mineral_phosphorus">Phosphore</string>
+    <string name="mineral_potassium">Potassium</string>
+    <string name="mineral_calcium">Calcium</string>
+    <string name="mineral_manganese">Manganèse</string>
+    <string name="mineral_iron">Fer</string>
+    <string name="mineral_copper">Cuivre</string>
+    <string name="mineral_zinc">Zinc</string>
+    <string name="mineral_selenium">Sélenium</string>
+    <string name="mineral_iodine">Iode</string>
+
+</resources>

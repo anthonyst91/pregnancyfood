@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="misc_proteins">Protéines</string>
+    <string name="misc_raw_proteins">Protéines brutes</string>
+    <string name="misc_carbohydrates">Glucides</string>
+    <string name="misc_sugar">Sucres</string>
+    <string name="misc_starch">Amidon</string>
+    <string name="misc_fiber">Fibres</string>
+    <string name="misc_water">Eau</string>
+    <string name="misc_lipids">Lipides</string>
+    <string name="misc_sat_fatty_acids">Acides gras saturés</string>
+    <string name="misc_beta_carotene">Bêta carotène</string>
+    <string name="misc_alcohol">Alcool</string>
+    <string name="misc_organic_acids">Acides organiques</string>
+    <string name="misc_cholesterol">Cholestérol</string>
+
+    <string name="misc_energy">Energie</string>
+    <string name="misc_energy_jone">Energie (facteur de Jone)</string>
+
+</resources>

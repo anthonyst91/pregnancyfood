@@ -1,0 +1,12 @@
+<resources>
+
+    <string name="app_name">Grossesse et alimentation</string>
+
+    <string name="title_home">Accueil</string>
+    <string name="title_food">Aliments</string>
+    <string name="title_minerals">Minéraux</string>
+    <string name="title_vitamins">Vitamines</string>
+
+    <string name="traces">traces</string>
+
+</resources>
