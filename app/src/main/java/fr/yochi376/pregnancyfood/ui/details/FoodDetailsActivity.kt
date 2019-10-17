@@ -1,9 +1,12 @@
 package fr.yochi376.pregnancyfood.ui.details
 
+import android.content.Context
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.ViewModelProviders
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
@@ -35,9 +38,7 @@ class FoodDetailsActivity: BaseActivity() {
     // Attributes //////////////////////////////
     ////////////////////////////////////////////
 
-    private lateinit var foodModel: FoodModel
-    private var highlightMineral: Mineral? = null
-    private var highlightVitamin: Vitamin? = null
+    private lateinit var viewModel: FoodDetailsViewModel
 
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
@@ -48,8 +49,10 @@ class FoodDetailsActivity: BaseActivity() {
 
         setContentView(R.layout.activity_food_details)
 
-        getExtras()
+        viewModel =
+            ViewModelProviders.of(this).get(FoodDetailsViewModel::class.java)
 
+        getExtras()
         fillViewContent()
     }
 
@@ -69,22 +72,26 @@ class FoodDetailsActivity: BaseActivity() {
         }
 
         intent.extras?.run {
-            foodModel = getParcelable(EXTRA_FOOD)!!
+            val foodModel: FoodModel = getParcelable(EXTRA_FOOD)!!
 
+            var highlightMineral: Mineral? = null
             if (containsKey(EXTRA_HIGHLIGHT_MINERAL)) {
                 highlightMineral = Mineral.valueOf(getString(EXTRA_HIGHLIGHT_MINERAL, Mineral.CALCIUM.name))
             }
 
+            var highlightVitamin: Vitamin? = null
             if (containsKey(EXTRA_HIGHLIGHT_VITAMIN)) {
                 highlightVitamin = Vitamin.valueOf(getString(EXTRA_HIGHLIGHT_VITAMIN, Vitamin.D.name))
             }
-        }
 
-        Log.i(TAG, "show details for $foodModel")
+            viewModel.init(foodModel, highlightMineral, highlightVitamin)
+
+            Log.i(TAG, "show details for $foodModel")
+        }
     }
 
     private fun fillViewContent() {
-        foodModel.run {
+        viewModel.foodModel.value?.run {
 
             val context = this@FoodDetailsActivity
 
@@ -119,145 +126,32 @@ class FoodDetailsActivity: BaseActivity() {
 
             // Minerals values
 
-            tv_value_sodium.text = Mineral.SODIUM.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.SODIUM) {
-                tv_value_sodium.setTypeface(tv_value_sodium.typeface, Typeface.BOLD)
-                tv_name_sodium.setTypeface(tv_name_sodium.typeface, Typeface.BOLD)
-            }
-
-            tv_value_magnesium.text = Mineral.MAGNESIUM.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.MAGNESIUM) {
-                tv_value_magnesium.setTypeface(tv_value_magnesium.typeface, Typeface.BOLD)
-                tv_name_magnesium.setTypeface(tv_value_magnesium.typeface, Typeface.BOLD)
-            }
-
-            tv_value_phosphorus.text = Mineral.PHOSPHORUS.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.PHOSPHORUS) {
-                tv_value_phosphorus.setTypeface(tv_value_phosphorus.typeface, Typeface.BOLD)
-                tv_name_phosphorus.setTypeface(tv_name_phosphorus.typeface, Typeface.BOLD)
-            }
-
-            tv_value_potassium.text = Mineral.POTASSIUM.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.POTASSIUM) {
-                tv_value_potassium.setTypeface(tv_value_potassium.typeface, Typeface.BOLD)
-                tv_name_potassium.setTypeface(tv_name_potassium.typeface, Typeface.BOLD)
-            }
-
-            tv_value_calcium.text = Mineral.CALCIUM.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.CALCIUM) {
-                tv_value_calcium.setTypeface(tv_value_calcium.typeface, Typeface.BOLD)
-                tv_name_calcium.setTypeface(tv_name_calcium.typeface, Typeface.BOLD)
-            }
-
-            tv_value_manganese.text = Mineral.MANGANESE.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.MANGANESE) {
-                tv_value_manganese.setTypeface(tv_value_manganese.typeface, Typeface.BOLD)
-                tv_name_manganese.setTypeface(tv_name_manganese.typeface, Typeface.BOLD)
-            }
-
-            tv_value_iron.text = Mineral.IRON.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.IRON) {
-                tv_value_iron.setTypeface(tv_value_iron.typeface, Typeface.BOLD)
-                tv_name_iron.setTypeface(tv_name_iron.typeface, Typeface.BOLD)
-            }
-
-            tv_value_copper.text = Mineral.COPPER.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.COPPER) {
-                tv_value_copper.setTypeface(tv_value_copper.typeface, Typeface.BOLD)
-                tv_name_copper.setTypeface(tv_name_copper.typeface, Typeface.BOLD)
-            }
-
-            tv_value_zinc.text = Mineral.ZINC.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.ZINC) {
-                tv_value_zinc.setTypeface(tv_value_zinc.typeface, Typeface.BOLD)
-                tv_name_zinc.setTypeface(tv_name_zinc.typeface, Typeface.BOLD)
-            }
-
-            tv_value_selenium.text = Mineral.SELENIUM.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.SELENIUM) {
-                tv_value_selenium.setTypeface(tv_value_selenium.typeface, Typeface.BOLD)
-                tv_name_selenium.setTypeface(tv_name_selenium.typeface, Typeface.BOLD)
-            }
-
-            tv_value_iodine.text = Mineral.IODINE.getReadableValueFor(context, this)
-            if (highlightMineral == Mineral.IODINE) {
-                tv_value_iodine.setTypeface(tv_value_iodine.typeface, Typeface.BOLD)
-                tv_name_iodine.setTypeface(tv_name_iodine.typeface, Typeface.BOLD)
-            }
+            fillMineralInto(context, this, Mineral.SODIUM, tv_value_sodium, tv_name_sodium)
+            fillMineralInto(context, this, Mineral.MAGNESIUM, tv_value_magnesium, tv_name_magnesium)
+            fillMineralInto(context, this, Mineral.PHOSPHORUS, tv_value_phosphorus, tv_name_phosphorus)
+            fillMineralInto(context, this, Mineral.POTASSIUM, tv_value_potassium, tv_name_potassium)
+            fillMineralInto(context, this, Mineral.CALCIUM, tv_value_calcium, tv_name_calcium)
+            fillMineralInto(context, this, Mineral.MANGANESE, tv_value_manganese, tv_name_manganese)
+            fillMineralInto(context, this, Mineral.IRON, tv_value_iron, tv_name_iron)
+            fillMineralInto(context, this, Mineral.COPPER, tv_value_copper, tv_name_copper)
+            fillMineralInto(context, this, Mineral.ZINC, tv_value_zinc, tv_name_zinc)
+            fillMineralInto(context, this, Mineral.SELENIUM, tv_value_selenium, tv_name_selenium)
+            fillMineralInto(context, this, Mineral.IODINE, tv_value_iodine, tv_name_iodine)
 
             // Vitamins values
 
-            tv_value_vitamin_b1.text = Vitamin.B1.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B1) {
-                tv_value_vitamin_b1.setTypeface(tv_value_vitamin_b1.typeface, Typeface.BOLD)
-                tv_name_vitamin_b1.setTypeface(tv_name_vitamin_b1.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b2.text = Vitamin.B2.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B2) {
-                tv_value_vitamin_b2.setTypeface(tv_value_vitamin_b2.typeface, Typeface.BOLD)
-                tv_name_vitamin_b2.setTypeface(tv_name_vitamin_b2.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b3.text = Vitamin.B3.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B3) {
-                tv_value_vitamin_b3.setTypeface(tv_value_vitamin_b3.typeface, Typeface.BOLD)
-                tv_name_vitamin_b3.setTypeface(tv_name_vitamin_b3.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b5.text = Vitamin.B5.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B5) {
-                tv_value_vitamin_b5.setTypeface(tv_value_vitamin_b5.typeface, Typeface.BOLD)
-                tv_name_vitamin_b5.setTypeface(tv_name_vitamin_b5.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b6.text = Vitamin.B6.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B6) {
-                tv_value_vitamin_b6.setTypeface(tv_value_vitamin_b6.typeface, Typeface.BOLD)
-                tv_name_vitamin_b6.setTypeface(tv_name_vitamin_b6.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b9.text = Vitamin.B9.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B9) {
-                tv_value_vitamin_b9.setTypeface(tv_value_vitamin_b9.typeface, Typeface.BOLD)
-                tv_name_vitamin_b9.setTypeface(tv_name_vitamin_b9.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_b12.text = Vitamin.B12.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.B12) {
-                tv_value_vitamin_b12.setTypeface(tv_value_vitamin_b12.typeface, Typeface.BOLD)
-                tv_name_vitamin_b12.setTypeface(tv_name_vitamin_b12.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_c.text = Vitamin.C.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.C) {
-                tv_value_vitamin_c.setTypeface(tv_value_vitamin_c.typeface, Typeface.BOLD)
-                tv_name_vitamin_c.setTypeface(tv_name_vitamin_c.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_d.text = Vitamin.D.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.D) {
-                tv_value_vitamin_d.setTypeface(tv_value_vitamin_d.typeface, Typeface.BOLD)
-                tv_name_vitamin_d.setTypeface(tv_name_vitamin_d.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_e.text = Vitamin.E.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.E) {
-                tv_value_vitamin_e.setTypeface(tv_value_vitamin_e.typeface, Typeface.BOLD)
-                tv_name_vitamin_e.setTypeface(tv_name_vitamin_e.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_k1.text = Vitamin.K1.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.K1) {
-                tv_value_vitamin_k1.setTypeface(tv_value_vitamin_k1.typeface, Typeface.BOLD)
-                tv_name_vitamin_k1.setTypeface(tv_name_vitamin_k1.typeface, Typeface.BOLD)
-            }
-
-            tv_value_vitamin_k2.text = Vitamin.K2.getReadableValueFor(context, this)
-            if (highlightVitamin == Vitamin.K2) {
-                tv_value_vitamin_k2.setTypeface(tv_value_vitamin_k2.typeface, Typeface.BOLD)
-                tv_name_vitamin_k2.setTypeface(tv_name_vitamin_k2.typeface, Typeface.BOLD)
-            }
+            fillVitaminInto(context, this, Vitamin.B1, tv_value_vitamin_b1, tv_name_vitamin_b1)
+            fillVitaminInto(context, this, Vitamin.B2, tv_value_vitamin_b2, tv_name_vitamin_b2)
+            fillVitaminInto(context, this, Vitamin.B3, tv_value_vitamin_b3, tv_name_vitamin_b3)
+            fillVitaminInto(context, this, Vitamin.B5, tv_value_vitamin_b5, tv_name_vitamin_b5)
+            fillVitaminInto(context, this, Vitamin.B6, tv_value_vitamin_b6, tv_name_vitamin_b6)
+            fillVitaminInto(context, this, Vitamin.B9, tv_value_vitamin_b9, tv_name_vitamin_b9)
+            fillVitaminInto(context, this, Vitamin.B12, tv_value_vitamin_b12, tv_name_vitamin_b12)
+            fillVitaminInto(context, this, Vitamin.C, tv_value_vitamin_c, tv_name_vitamin_c)
+            fillVitaminInto(context, this, Vitamin.D, tv_value_vitamin_d, tv_name_vitamin_d)
+            fillVitaminInto(context, this, Vitamin.E, tv_value_vitamin_e, tv_name_vitamin_e)
+            fillVitaminInto(context, this, Vitamin.K1, tv_value_vitamin_k1, tv_name_vitamin_k1)
+            fillVitaminInto(context, this, Vitamin.K2, tv_value_vitamin_k2, tv_name_vitamin_k2)
 
             // Miscellaneous components values
             tv_value_proteins.text = Misc.PROTEINS.getReadableValueFor(context, this)
@@ -274,6 +168,32 @@ class FoodDetailsActivity: BaseActivity() {
             tv_value_organic_acids.text = Misc.ORGANIC_ACIDS.getReadableValueFor(context, this)
             tv_value_cholesterol.text = Misc.CHOLESTEROL.getReadableValueFor(context, this)
 
+        }
+    }
+
+    private fun fillMineralInto(context: Context,
+                                food: FoodModel,
+                                mineral: Mineral,
+                                tvValue: TextView,
+                                tvName: TextView) {
+        tvValue.text = mineral.getReadableValueFor(context, food)
+
+        if (viewModel.highlightMineral.value == mineral) {
+            tvValue.setTypeface(tvValue.typeface, Typeface.BOLD)
+            tvName.setTypeface(tvName.typeface, Typeface.BOLD)
+        }
+    }
+
+    private fun fillVitaminInto(context: Context,
+                                food: FoodModel,
+                                vitamin: Vitamin,
+                                tvValue: TextView,
+                                tvName: TextView) {
+        tvValue.text = vitamin.getReadableValueFor(context, food)
+
+        if (viewModel.highlightVitamin.value == vitamin) {
+            tvValue.setTypeface(tvValue.typeface, Typeface.BOLD)
+            tvName.setTypeface(tvName.typeface, Typeface.BOLD)
         }
     }
 

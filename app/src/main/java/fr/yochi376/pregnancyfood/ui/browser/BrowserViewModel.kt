@@ -22,6 +22,8 @@ class BrowserViewModel: ViewModel() {
     private val _foods = MutableLiveData<List<FoodModel>?>()
     val foods: LiveData<List<FoodModel>?> = _foods
 
+    private val _searchedText = MutableLiveData<String?>().apply { value = "" }
+
     ////////////////////////////////////////////
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
@@ -47,14 +49,22 @@ class BrowserViewModel: ViewModel() {
             }
 
             originFoods = result
-            _foods.postValue(result)
+
+            if (!filterFoods(_searchedText.value)) {
+                _foods.postValue(result)
+            }
         }
     }
 
     fun filterFoods(searchedText: String?): Boolean {
-        return if (searchedText == null || searchedText.isBlank()) {
+        if (searchedText == _searchedText.value) {
+            return false
+        }
+
+        _searchedText.value = searchedText
+
+        if (searchedText == null || searchedText.isBlank()) {
             _foods.postValue(originFoods)
-            false
 
         } else {
             originFoods?.let { origin ->
@@ -62,8 +72,8 @@ class BrowserViewModel: ViewModel() {
                     _foods.postValue(result)
                 }
             }
-            true
         }
+        return true
     }
 
 }

@@ -13,19 +13,44 @@ class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
                        private val filterMineral: Mineral? = null,
                        private val filterVitamin: Vitamin? = null,
                        private val clickListener: (View, FoodModel) -> Unit):
-    RecyclerView.Adapter<FoodLineViewHolder>() {
+    RecyclerView.Adapter<AbstractFoodLineViewHolder>() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TYPE_NORMAL = 0
+        private const val TYPE_ADVANCED = 1
+
+    }
+
+    ////////////////////////////////////////////
+    // Attributes //////////////////////////////
+    ////////////////////////////////////////////
+
+    private val type =
+        if (filterMineral == null && filterVitamin == null) TYPE_NORMAL else TYPE_ADVANCED
 
     ////////////////////////////////////////////
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FoodLineViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AbstractFoodLineViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        val view = inflater.inflate(R.layout.row_food_browser, parent, false)
-        return FoodLineViewHolder(view)
+
+        return if (type == TYPE_NORMAL) {
+            val view = inflater.inflate(R.layout.row_food_browser, parent, false)
+            FoodLineViewHolder(view)
+
+        } else {
+            val view = inflater.inflate(R.layout.row_food_browser_advanced, parent, false)
+            FoodLineAdvancedViewHolder(view)
+        }
     }
 
-    override fun onBindViewHolder(holder: FoodLineViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: AbstractFoodLineViewHolder, position: Int) {
         val food = foods[position]
         holder.bind(food, filterMineral, filterVitamin)
 
