@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="title_food_details">Informations aliment</string>
+
+    <string name="food_state_ok">Sûr</string>
+    <string name="food_state_caution">Attention</string>
+    <string name="food_state_prohibited">Non recommandé</string>
+
+    <string name="food_state_group">Groupe d\'aliments</string>
+    <string name="food_state_safety">Sécurité</string>
+    <string name="food_state_minerals">Minéraux</string>
+    <string name="food_state_vitamins">Vitamines</string>
+    <string name="food_state_misc">Constituants divers</string>
+    <string name="food_state_energy">Energie</string>
+
+</resources>
