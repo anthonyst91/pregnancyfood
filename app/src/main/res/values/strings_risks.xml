@@ -13,4 +13,12 @@
     <string name="risk_contains_raw_ham">Contains raw ham</string>
     <string name="risk_toxoplasmosis">Toxoplasmosis</string>
 
+    <string name="risk_info_well_done">Bien cuire</string>
+    <string name="risk_info_well_done_if_raw_milk">Bien cuire (si fromage au lait cru)</string>
+    <string name="risk_info_well_done_meringue">Bien cuire la meringue</string>
+    <string name="risk_info_well_done_meat">Bien cuire la viande</string>
+    <string name="risk_info_wash_before">Bien laver avant consommation</string>
+    <string name="risk_info_wash_before_well_done">Bien laver avant consommation, bien cuire</string>
+    <string name="risk_info_wash_before_limit">Bien laver avant consommation, limiter la consommation</string>
+
 </resources>
