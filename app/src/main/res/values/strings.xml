@@ -16,4 +16,6 @@
     <string name="open_source_licenses">Open Source Licenses</string>
     <string name="content_credits">Content Credits</string>
 
+    <string name="caution_app_content">The content of this app is only for information and can not replace the advices of a doctor</string>
+
 </resources>

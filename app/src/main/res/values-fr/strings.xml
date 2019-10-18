@@ -16,4 +16,6 @@
     <string name="open_source_licenses">Licences Open Source</string>
     <string name="content_credits">Crédits contenu</string>
 
+    <string name="caution_app_content">Le contenu de cette appli est à titre indicatif et ne peut pas remplacer l\'avis d\'un médecin</string>
+
 </resources>
