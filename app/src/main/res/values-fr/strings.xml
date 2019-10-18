@@ -8,9 +8,11 @@
     <string name="title_vitamins">Vitamines</string>
 
     <string name="title_licenses">Licenses</string>
+    <string name="title_credits">Crédits</string>
 
     <string name="traces">traces</string>
 
     <string name="open_source_licenses">Licences Open Source</string>
+    <string name="content_credits">Crédits contenu</string>
 
 </resources>

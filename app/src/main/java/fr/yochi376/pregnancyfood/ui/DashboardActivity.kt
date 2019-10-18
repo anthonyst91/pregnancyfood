@@ -9,7 +9,8 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
-import fr.yochi376.pregnancyfood.util.LicensesDialog
+import fr.yochi376.pregnancyfood.util.dialog.ContentCreditsDialog
+import fr.yochi376.pregnancyfood.util.dialog.LicensesDialog
 import kotlinx.android.synthetic.main.activity_main.*
 
 class DashboardActivity : BaseActivity() {
@@ -35,13 +36,17 @@ class DashboardActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (super.onOptionsItemSelected(item)) return true
 
-        when (item.itemId) {
-            R.id.menu_licenses -> {
-                LicensesDialog().showLicenses(this)
-                return true
+        return when (item.itemId) {
+            R.id.menu_credits -> {
+                ContentCreditsDialog().show(this)
+                true
             }
+            R.id.menu_licenses -> {
+                LicensesDialog().show(this)
+                true
+            }
+            else -> false
         }
-        return false
     }
 
     ////////////////////////////////////////////
