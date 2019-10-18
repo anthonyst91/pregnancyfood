@@ -21,4 +21,16 @@
         <item name="android:scrollbarTrackVertical">@color/colorPrimary</item>
     </style>
 
+    <style name="AppStyle.PFTitle">
+        <item name="fontFamily">@font/app_font_family</item>
+        <item name="android:fontFamily">@font/app_font_family</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">60sp</item>
+        <item name="autoSizeMaxTextSize">70sp</item>
+        <item name="autoSizeMinTextSize">40sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+
 </resources>
