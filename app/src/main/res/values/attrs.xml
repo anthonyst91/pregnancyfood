@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="TopBannerView">
+        <attr name="topFrontColor" format="reference"/>
+        <attr name="topBackColor" format="reference"/>
+    </declare-styleable>
+
+</resources>

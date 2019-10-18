@@ -7,20 +7,20 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityOptionsCompat
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.gms.ads.AdRequest
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.ui.base.BaseFragment
 import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter
 import fr.yochi376.pregnancyfood.ui.vitamins.adapter.VitaminsAdapter.Companion.TYPE_HEADER
 import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_vitamins.*
 
-class VitaminsFragment : Fragment() {
+class VitaminsFragment : BaseFragment() {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////

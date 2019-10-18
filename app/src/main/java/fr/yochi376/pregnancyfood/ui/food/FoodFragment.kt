@@ -7,18 +7,18 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityOptionsCompat
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
+import fr.yochi376.pregnancyfood.ui.base.BaseFragment
 import fr.yochi376.pregnancyfood.ui.food.adapter.FoodGroupsAdapter
 import fr.yochi376.pregnancyfood.ui.food.adapter.FoodGroupsAdapter.Companion.TYPE_ALL
 import fr.yochi376.pregnancyfood.util.IntentFactory
 import fr.yochi376.pregnancyfood.util.Log
 import kotlinx.android.synthetic.main.fragment_food.*
 
-class FoodFragment : Fragment() {
+class FoodFragment : BaseFragment() {
 
     ////////////////////////////////////////////
     // Constants ///////////////////////////////

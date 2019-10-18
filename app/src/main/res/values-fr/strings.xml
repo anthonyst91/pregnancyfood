@@ -6,6 +6,7 @@
     <string name="title_food">Aliments</string>
     <string name="title_minerals">Minéraux</string>
     <string name="title_vitamins">Vitamines</string>
+    <string name="title_info">Infos</string>
 
     <string name="title_licenses">Licenses</string>
     <string name="title_credits">Crédits</string>
@@ -14,5 +15,7 @@
 
     <string name="open_source_licenses">Licences Open Source</string>
     <string name="content_credits">Crédits contenu</string>
+
+    <string name="caution_app_content">Le contenu de cette appli est à titre indicatif et ne peut pas remplacer l\'avis d\'un médecin</string>
 
 </resources>
