@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import com.google.android.gms.ads.AdRequest
 import fr.yochi376.pregnancyfood.R
+import kotlinx.android.synthetic.main.fragment_home.*
 
 class HomeFragment : Fragment() {
 
@@ -31,5 +33,20 @@ class HomeFragment : Fragment() {
                               container: ViewGroup?,
                               savedInstanceState: Bundle?): View? =
         inflater.inflate(R.layout.fragment_home, container, false)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initAds()
+    }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun initAds() {
+        val adRequest = AdRequest.Builder().build()
+        ad_view.loadAd(adRequest)
+    }
 
 }

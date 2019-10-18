@@ -3,6 +3,13 @@ package fr.yochi376.pregnancyfood
 import android.app.Application
 import fr.yochi376.pregnancyfood.core.database.repository.FoodRepository
 import fr.yochi376.pregnancyfood.util.Log
+import com.google.android.gms.ads.initialization.InitializationStatus
+import com.google.android.gms.ads.initialization.OnInitializationCompleteListener
+import com.google.android.gms.ads.MobileAds
+import androidx.core.content.ContextCompat.getSystemService
+import android.icu.lang.UCharacter.GraphemeClusterBreak.T
+
+
 
 class PFApplication: Application() {
 
@@ -40,6 +47,8 @@ class PFApplication: Application() {
 
         // Application Singleton pattern
         instance = this
+
+        initAdMobs()
     }
 
     override fun onTerminate() {
@@ -48,6 +57,16 @@ class PFApplication: Application() {
         foodRepository.close()
 
         super.onTerminate()
+    }
+
+    ////////////////////////////////////////////
+    // Private Methods /////////////////////////
+    ////////////////////////////////////////////
+
+    private fun initAdMobs() {
+        MobileAds.initialize(this) {
+            Log.i(TAG, "MobileAds.initialied")
+        }
     }
 
 }
