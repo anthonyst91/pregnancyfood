@@ -1,16 +1,17 @@
 package fr.yochi376.pregnancyfood.ui.home
 
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import com.google.android.gms.ads.AdRequest
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.ui.base.BaseFragment
 import kotlinx.android.synthetic.main.fragment_home.*
 
-class HomeFragment : Fragment() {
+class HomeFragment : BaseFragment() {
 
     ////////////////////////////////////////////
     // Attributes //////////////////////////////
@@ -38,6 +39,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initAds()
+        initListeners()
     }
 
     ////////////////////////////////////////////
@@ -47,6 +49,28 @@ class HomeFragment : Fragment() {
     private fun initAds() {
         val adRequest = AdRequest.Builder().build()
         ad_view.loadAd(adRequest)
+    }
+
+    private fun initListeners() {
+        btn_food.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            dashboard?.gotoPage(R.id.navigation_food)
+        }
+
+        btn_minerals.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            dashboard?.gotoPage(R.id.navigation_minerals)
+        }
+
+        btn_vitamins.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            dashboard?.gotoPage(R.id.navigation_vitamins)
+        }
+
+        btn_info.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            dashboard?.gotoPage(R.id.navigation_info)
+        }
     }
 
 }

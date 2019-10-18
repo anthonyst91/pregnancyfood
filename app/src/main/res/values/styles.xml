@@ -33,4 +33,12 @@
         <item name="autoSizeTextType">uniform</item>
     </style>
 
+    <style name="AppStyle.PFTitle.Sub">
+        <item name="android:textSize">40sp</item>
+        <item name="autoSizeMaxTextSize">50sp</item>
+        <item name="autoSizeMinTextSize">20sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+
 </resources>

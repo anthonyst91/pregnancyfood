@@ -3,6 +3,8 @@ package fr.yochi376.pregnancyfood.ui
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import androidx.annotation.IdRes
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
@@ -50,6 +52,14 @@ class DashboardActivity : BaseActivity() {
     }
 
     ////////////////////////////////////////////
+    // Business Methods ////////////////////////
+    ////////////////////////////////////////////
+
+    fun gotoPage(@IdRes pageId: Int) {
+        nav_view.findViewById<View>(pageId).performClick()
+    }
+
+    ////////////////////////////////////////////
     // Private Methods /////////////////////////
     ////////////////////////////////////////////
 
@@ -63,7 +73,8 @@ class DashboardActivity : BaseActivity() {
                 R.id.navigation_home,
                 R.id.navigation_food,
                 R.id.navigation_minerals,
-                R.id.navigation_vitamins
+                R.id.navigation_vitamins,
+                R.id.navigation_info
             )
         )
 
