@@ -10,6 +10,7 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
+import com.google.android.gms.ads.AdRequest
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.Vitamin
@@ -29,7 +30,7 @@ class VitaminsFragment : Fragment() {
 
         private const val TAG = "VitaminsFragment"
 
-        private const val COL_COUNT = 3
+        private const val COL_COUNT = 4
 
     }
 
@@ -59,6 +60,7 @@ class VitaminsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         initRecyclerView()
+        initAds()
     }
 
     ////////////////////////////////////////////
@@ -91,6 +93,11 @@ class VitaminsFragment : Fragment() {
                 view, 0, 0, view.width, view.height).toBundle()
             ActivityCompat.startActivity(it, intent, options)
         }
+    }
+
+    private fun initAds() {
+        val adRequest = AdRequest.Builder().build()
+        ad_view.loadAd(adRequest)
     }
 
 }

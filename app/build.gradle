@@ -16,7 +16,7 @@ android {
     defaultConfig {
         applicationId "fr.yochi376.pregnancyfood"
 
-        minSdkVersion 17
+        minSdkVersion 21
         targetSdkVersion 29
 
         versionCode 1
@@ -35,10 +35,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            resValue "string", "ads_admob_application_id", "ca-app-pub-5256229580826004~4233160805"
+            resValue "string", "ads_admob_home_banner_id", "ca-app-pub-3940256099942544/6300978111"
+            resValue "string", "ads_admob_minerals_banner_id", "ca-app-pub-3940256099942544/6300978111"
+            resValue "string", "ads_admob_vitamins_banner_id", "ca-app-pub-3940256099942544/6300978111"
+        }
         release {
             minifyEnabled false
             signingConfig signingConfigs.signingRelease
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            resValue "string", "ads_admob_application_id", "ca-app-pub-5256229580826004~4233160805"
+            resValue "string", "ads_admob_home_banner_id", "ca-app-pub-5256229580826004/9048156177"
+            resValue "string", "ads_admob_minerals_banner_id", "ca-app-pub-5256229580826004/5532417147"
+            resValue "string", "ads_admob_vitamins_banner_id", "ca-app-pub-5256229580826004/1425651178"
         }
     }
 
@@ -76,6 +87,7 @@ dependencies {
 
     // Firebase libraries
     implementation 'com.google.firebase:firebase-analytics:17.2.0'
+    implementation 'com.google.firebase:firebase-ads:18.2.0'
 
     // Navigation libraries
     implementation 'androidx.navigation:navigation-fragment:2.1.0'
