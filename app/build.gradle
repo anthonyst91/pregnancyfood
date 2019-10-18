@@ -38,6 +38,8 @@ android {
         debug {
             resValue "string", "ads_admob_application_id", "ca-app-pub-5256229580826004~4233160805"
             resValue "string", "ads_admob_home_banner_id", "ca-app-pub-3940256099942544/6300978111"
+            resValue "string", "ads_admob_minerals_banner_id", "ca-app-pub-3940256099942544/6300978111"
+            resValue "string", "ads_admob_vitamins_banner_id", "ca-app-pub-3940256099942544/6300978111"
         }
         release {
             minifyEnabled false
@@ -46,6 +48,8 @@ android {
 
             resValue "string", "ads_admob_application_id", "ca-app-pub-5256229580826004~4233160805"
             resValue "string", "ads_admob_home_banner_id", "ca-app-pub-5256229580826004/9048156177"
+            resValue "string", "ads_admob_minerals_banner_id", "ca-app-pub-5256229580826004/5532417147"
+            resValue "string", "ads_admob_vitamins_banner_id", "ca-app-pub-5256229580826004/1425651178"
         }
     }
 
