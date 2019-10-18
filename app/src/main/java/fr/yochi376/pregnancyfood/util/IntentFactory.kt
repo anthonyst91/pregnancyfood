@@ -2,12 +2,15 @@ package fr.yochi376.pregnancyfood.util
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.FoodGroup
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
 import fr.yochi376.pregnancyfood.ui.browser.BrowserActivity
 import fr.yochi376.pregnancyfood.ui.details.FoodDetailsActivity
+
 
 object IntentFactory {
 
@@ -35,6 +38,22 @@ object IntentFactory {
         highLightMineral?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_MINERAL, it.name)}
         highLightVitamin?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_VITAMIN, it.name)}
         return intent
+    }
+
+    fun getBrowseIntent(link: String): Intent {
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.data = Uri.parse(link)
+        return intent
+    }
+
+    fun getEmailIntent(context: Context,
+                       email: String): Intent {
+        val intent = Intent(Intent.ACTION_SEND)
+        intent.type = "message/rfc822"
+        intent.putExtra(Intent.EXTRA_EMAIL, email)
+        intent.putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.info_email_subject))
+
+        return Intent.createChooser(intent, context.getString(R.string.info_email_choose))
     }
 
 }
