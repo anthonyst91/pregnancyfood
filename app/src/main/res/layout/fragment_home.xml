@@ -82,7 +82,7 @@
             app:layout_constraintBottom_toTopOf="@+id/guideline_horizontal"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
-            android:foreground="?android:attr/selectableItemBackground">
+            android:foreground="@drawable/ripple_accent">
             <ImageView
                 android:id="@+id/iv_icon_1"
                 android:layout_width="@dimen/icon_medium"
@@ -129,7 +129,7 @@
             app:layout_constraintBottom_toTopOf="@+id/guideline_horizontal"
             app:layout_constraintStart_toEndOf="@+id/guideline_vertical"
             app:layout_constraintEnd_toEndOf="parent"
-            android:foreground="?android:attr/selectableItemBackground">
+            android:foreground="@drawable/ripple_accent">
             <ImageView
                 android:id="@+id/iv_icon_2"
                 android:layout_width="@dimen/icon_medium"
@@ -188,7 +188,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
-            android:foreground="?android:attr/selectableItemBackground">
+            android:foreground="@drawable/ripple_accent">
             <ImageView
                 android:id="@+id/iv_icon_3"
                 android:layout_width="@dimen/icon_medium"
@@ -235,7 +235,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/guideline_vertical"
             app:layout_constraintEnd_toEndOf="parent"
-            android:foreground="?android:attr/selectableItemBackground">
+            android:foreground="@drawable/ripple_accent">
             <ImageView
                 android:id="@+id/iv_icon_4"
                 android:layout_width="@dimen/icon_medium"
