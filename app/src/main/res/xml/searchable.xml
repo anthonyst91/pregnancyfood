@@ -4,6 +4,9 @@
 
     android:label="@string/app_name"
     android:hint="@string/search_foods_title"
-    android:voiceSearchMode="showVoiceSearchButton|launchRecognizer" >
+    android:voiceSearchMode="showVoiceSearchButton|launchRecognizer"
+    android:searchSuggestAuthority="fr.yochi376.pregnancyfood.search"
+    android:searchSuggestPath="foods"
+    android:searchSuggestIntentAction="android.intent.action.VIEW">
 
 </searchable>

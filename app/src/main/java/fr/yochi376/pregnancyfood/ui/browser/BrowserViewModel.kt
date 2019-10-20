@@ -36,7 +36,7 @@ class BrowserViewModel: BaseViewModel() {
 
         } else {
             originFoods?.let { origin ->
-                foodRepository.filterFoods(origin, searchedText) { result ->
+                foodRepository.filterFoodsAsync(origin, searchedText) { result ->
                     _foods.postValue(result)
                 }
             }

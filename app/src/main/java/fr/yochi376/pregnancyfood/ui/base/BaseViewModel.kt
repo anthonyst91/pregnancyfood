@@ -49,7 +49,7 @@ abstract class BaseViewModel: ViewModel() {
             else -> FoodStatus.ALL
         }
 
-        foodRepository.getFoodsBy(status, foodGroup) {
+        foodRepository.getFoodsByAsync(status, foodGroup) {
             val result = it.toMutableList()
 
             mineral?.let { m ->

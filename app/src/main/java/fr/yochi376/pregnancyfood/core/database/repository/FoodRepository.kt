@@ -48,11 +48,11 @@ class FoodRepository(val context: Context) {
     }
 
     ////////////////////////////////////////////
-    // Business Methods ////////////////////////
+    // Business Methods - Asynchronous /////////
     ////////////////////////////////////////////
 
-    fun getAllFoods(listener: (List<FoodModel>) -> Unit) {
-        Log.d(TAG, "getAllFood")
+    fun getAllFoodsAsync(listener: (List<FoodModel>) -> Unit) {
+        Log.d(TAG, "getAllFoodsAsync")
 
         CoroutineScope(Dispatchers.IO).launch {
             val result =
@@ -64,12 +64,12 @@ class FoodRepository(val context: Context) {
         }
     }
 
-    fun getFoodsByStatus(status: FoodStatus,
-                         listener: (List<FoodModel>) -> Unit) {
-        Log.d(TAG, "getFoodsByStatus: $status")
+    fun getFoodsByStatusAsync(status: FoodStatus,
+                              listener: (List<FoodModel>) -> Unit) {
+        Log.d(TAG, "getFoodsByStatusAsync: $status")
 
         if (status == FoodStatus.ALL) {
-            getAllFoods(listener)
+            getAllFoodsAsync(listener)
 
         } else {
             CoroutineScope(Dispatchers.IO).launch {
@@ -83,12 +83,12 @@ class FoodRepository(val context: Context) {
         }
     }
 
-    fun getFoodsByGroup(group: FoodGroup,
-                        listener: (List<FoodModel>) -> Unit) {
-        Log.d(TAG, "getFoodsByGroup: $group")
+    fun getFoodsByGroupAsync(group: FoodGroup,
+                             listener: (List<FoodModel>) -> Unit) {
+        Log.d(TAG, "getFoodsByGroupAsync: $group")
 
         if (group == FoodGroup.ALL) {
-            getAllFoods(listener)
+            getAllFoodsAsync(listener)
 
         } else {
             CoroutineScope(Dispatchers.IO).launch {
@@ -102,15 +102,15 @@ class FoodRepository(val context: Context) {
         }
     }
 
-    fun getFoodsBy(status: FoodStatus,
-                   group: FoodGroup,
-                   listener: (List<FoodModel>) -> Unit) {
-        Log.d(TAG, "getFoodsBy.status: $status, group: $group")
+    fun getFoodsByAsync(status: FoodStatus,
+                        group: FoodGroup,
+                        listener: (List<FoodModel>) -> Unit) {
+        Log.d(TAG, "getFoodsByAsync.status: $status, group: $group")
 
         when {
-            group == FoodGroup.ALL -> getFoodsByStatus(status, listener)
+            group == FoodGroup.ALL -> getFoodsByStatusAsync(status, listener)
 
-            status == FoodStatus.ALL -> getFoodsByGroup(group, listener)
+            status == FoodStatus.ALL -> getFoodsByGroupAsync(group, listener)
 
             else -> CoroutineScope(Dispatchers.IO).launch {
                 val result =
@@ -120,6 +120,23 @@ class FoodRepository(val context: Context) {
                     listener.invoke(result)
                 }
             }
+        }
+    }
+
+    ////////////////////////////////////////////
+    // Business Methods - Synchronous //////////
+    ////////////////////////////////////////////
+
+    fun getAllFoodsContaining(searchedText: String?): List<FoodModel> {
+        Log.d(TAG, "getAllFoodsContaining.searchedText: $searchedText")
+
+        if (searchedText.isNullOrEmpty()) {
+            return if (language == "fr") foodDao.getAllFoodsFrench()
+            else foodDao.getAllFoodsEnglish()
+
+        } else {
+            return if (language == "fr") foodDao.getAllFoodsContainingFrench(searchedText)
+            else foodDao.getAllFoodsContainingFrench(searchedText)
         }
     }
 
@@ -166,9 +183,9 @@ class FoodRepository(val context: Context) {
         })
     }
 
-    fun filterFoods(list: List<FoodModel>,
-                    searchedText: String,
-                    resultListener: (List<FoodModel>) -> Unit) {
+    fun filterFoodsAsync(list: List<FoodModel>,
+                         searchedText: String,
+                         resultListener: (List<FoodModel>) -> Unit) {
         CoroutineScope(Dispatchers.IO).launch {
             val result = mutableListOf<FoodModel>()
             list.forEach { food ->

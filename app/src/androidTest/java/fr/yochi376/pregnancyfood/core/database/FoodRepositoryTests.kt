@@ -48,7 +48,7 @@ class FoodRepositoryTests {
         val lock = ReentrantLock()
         val condition = lock.newCondition()
 
-        repository.getAllFoods { foods ->
+        repository.getAllFoodsAsync { foods ->
             Assert.assertEquals(1296, foods.size)
             condition.signal()
         }
@@ -76,7 +76,7 @@ class FoodRepositoryTests {
         val lock = ReentrantLock()
         val condition = lock.newCondition()
 
-        repository.getFoodsByStatus(status) { foods ->
+        repository.getFoodsByStatusAsync(status) { foods ->
             foods.forEach { food ->
                 if (food.status != status.key) {
                     Assert.fail()
@@ -109,7 +109,7 @@ class FoodRepositoryTests {
         val lock = ReentrantLock()
         val condition = lock.newCondition()
 
-        repository.getFoodsByGroup(group) { foods ->
+        repository.getFoodsByGroupAsync(group) { foods ->
             foods.forEach { food ->
                 if (food.group != group.key) {
                     Assert.fail()

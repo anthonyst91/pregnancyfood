@@ -16,6 +16,10 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning">
 
+        <!-- ////////////////// -->
+        <!-- ___ ACTIVITIES ___ -->
+        <!-- ////////////////// -->
+
         <!-- Dashboard Activity (MAIN and LAUNCHER) -->
         <activity
             android:name=".ui.DashboardActivity"
@@ -35,7 +39,8 @@
         <!-- Browser Activity (SEARCH) -->
         <activity
             android:name=".ui.browser.BrowserActivity"
-            android:label="@string/title_browser">
+            android:label="@string/title_browser"
+            android:launchMode="singleTop">
 
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH" />
@@ -49,6 +54,19 @@
         <activity
             android:name=".ui.details.FoodDetailsActivity"
             android:label="@string/title_food_details"/>
+
+        <!-- ///////////////////////// -->
+        <!-- ___ CONTENT PROVIDERS ___ -->
+        <!-- ///////////////////////// -->
+
+        <provider
+            android:name=".ui.search.FoodSearchContentProvider"
+            android:authorities="fr.yochi376.pregnancyfood.search"
+            android:exported="false"/>
+
+        <!-- ///////////////// -->
+        <!-- ___ METADATAS ___ -->
+        <!-- ///////////////// -->
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
