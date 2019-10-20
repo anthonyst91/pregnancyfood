@@ -39,6 +39,8 @@ class DashboardActivity : BaseActivity() {
 
     private lateinit var viewModel: DashboardViewModel
 
+    private var searchView: SearchView? = null
+
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
     ////////////////////////////////////////////
@@ -62,11 +64,18 @@ class DashboardActivity : BaseActivity() {
         showCautionDialogAppContent()
     }
 
+    override fun onBackPressed() {
+        if (!closeSearchView()) {
+            super.onBackPressed()
+        }
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.dashboard_menu, menu)
 
         val searchManager = getSystemService(SEARCH_SERVICE) as SearchManager
         (menu.findItem(R.id.menu_search).actionView as SearchView).apply {
+            searchView = this
             setSearchableInfo(searchManager.getSearchableInfo(componentName))
         }
 
@@ -128,6 +137,16 @@ class DashboardActivity : BaseActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         nav_view.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener { _, _, _ -> closeSearchView() }
+    }
+
+    private fun closeSearchView(): Boolean {
+        searchView?.takeUnless { it.isIconified }?.apply {
+            isIconified = true
+            return true
+        }
+        return false
     }
 
     private fun showCautionDialogAppContent() {
