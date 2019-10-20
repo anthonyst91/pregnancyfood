@@ -7,4 +7,6 @@
 
     <string name="browser_search">Search food</string>
 
+    <string name="browser_empty">No foods found</string>
+
 </resources>

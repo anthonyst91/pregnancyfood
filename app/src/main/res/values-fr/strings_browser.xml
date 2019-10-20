@@ -7,4 +7,6 @@
 
     <string name="browser_search">Cherchez un aliment</string>
 
+    <string name="browser_empty">Aucun aliment trouvé</string>
+
 </resources>

@@ -169,7 +169,15 @@ class BrowserActivity: BaseActivity() {
         foodAdapter.foods = foods
         foodAdapter.notifyDataSetChanged()
 
-        handleSearchQuery()
+        if (foods.isEmpty()) {
+            rcv_browser.visibility = View.GONE
+            cl_empty.visibility = View.VISIBLE
+
+        } else {
+            rcv_browser.visibility = View.VISIBLE
+            cl_empty.visibility = View.GONE
+            handleSearchQuery()
+        }
     }
 
     private fun onFoodLineClicked(view: View,
