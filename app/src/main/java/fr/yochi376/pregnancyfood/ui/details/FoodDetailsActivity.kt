@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.core.model.*
@@ -30,6 +31,7 @@ class FoodDetailsActivity: BaseActivity() {
         private const val TAG = "FoodDetailsActivity"
 
         const val EXTRA_FOOD = "extra.food"
+        const val EXTRA_FOOD_ID = "extra.food_id"
         const val EXTRA_HIGHLIGHT_MINERAL = "extra.highlight_mineral"
         const val EXTRA_HIGHLIGHT_VITAMIN = "extra.highlight_vitamin"
 
@@ -40,6 +42,10 @@ class FoodDetailsActivity: BaseActivity() {
     ////////////////////////////////////////////
 
     private lateinit var viewModel: FoodDetailsViewModel
+
+    private val foodObserver = Observer<FoodModel?> { food ->
+        food?.let { fillViewContent(food) }
+    }
 
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
@@ -52,9 +58,20 @@ class FoodDetailsActivity: BaseActivity() {
 
         viewModel =
             ViewModelProviders.of(this).get(FoodDetailsViewModel::class.java)
+    }
+
+    override fun onStart() {
+        super.onStart()
+
+        viewModel.foodModel.observe(this, foodObserver)
 
         getExtras()
-        fillViewContent()
+    }
+
+    override fun onStop() {
+        viewModel.foodModel.removeObserver(foodObserver)
+
+        super.onStop()
     }
 
     ////////////////////////////////////////////
@@ -68,12 +85,14 @@ class FoodDetailsActivity: BaseActivity() {
     ////////////////////////////////////////////
 
     private fun getExtras() {
-        require(intent?.extras?.containsKey(EXTRA_FOOD) != false) {
-            "missing extra 'food'"
+        require(intent?.extras?.containsKey(EXTRA_FOOD) == true ||
+                intent?.extras?.containsKey(EXTRA_FOOD_ID) == true) {
+            "missing extra '$EXTRA_FOOD' or '$EXTRA_FOOD_ID'"
         }
 
         intent.extras?.run {
-            val foodModel: FoodModel = getParcelable(EXTRA_FOOD)!!
+            val foodModel: FoodModel? = getParcelable(EXTRA_FOOD)
+            val foodId: String? = if (foodModel != null) null else getString(EXTRA_FOOD_ID)
 
             var highlightMineral: Mineral? = null
             if (containsKey(EXTRA_HIGHLIGHT_MINERAL)) {
@@ -85,14 +104,19 @@ class FoodDetailsActivity: BaseActivity() {
                 highlightVitamin = Vitamin.valueOf(getString(EXTRA_HIGHLIGHT_VITAMIN, Vitamin.D.name))
             }
 
-            viewModel.init(foodModel, highlightMineral, highlightVitamin)
+            if (foodModel != null) {
+                viewModel.init(foodModel, highlightMineral, highlightVitamin)
+
+            } else if (!foodId.isNullOrEmpty()){
+                viewModel.init(foodId, highlightMineral, highlightVitamin)
+            }
 
             Log.i(TAG, "show details for $foodModel")
         }
     }
 
-    private fun fillViewContent() {
-        viewModel.foodModel.value?.run {
+    private fun fillViewContent(food: FoodModel) {
+        food.run {
 
             val context = this@FoodDetailsActivity
 

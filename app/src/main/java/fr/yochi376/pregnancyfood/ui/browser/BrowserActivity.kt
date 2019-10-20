@@ -181,9 +181,25 @@ class BrowserActivity: BaseActivity() {
 
     private fun handleSearchQuery() {
         // Verify the action and get the query
-        if (Intent.ACTION_SEARCH == intent.action) {
-            intent.getStringExtra(SearchManager.QUERY)?.also { query ->
-                onSearchFor(query)
+        when (intent.action) {
+
+            Intent.ACTION_SEARCH -> {
+                intent.getStringExtra(SearchManager.QUERY)?.also { query ->
+                    Log.i(TAG, "handleSearchQuery.action_search.query: $query")
+                    onSearchFor(query)
+                }
+            }
+
+            Intent.ACTION_VIEW -> {
+                val foodId = intent.dataString
+                Log.i(TAG, "handleSearchQuery.action_view.foodId: $foodId")
+
+                foodId?.let {
+                    IntentFactory.getFoodDetailsIntent(this, foodId).also {
+                        startActivity(it)
+                        finish()
+                    }
+                }
             }
         }
     }

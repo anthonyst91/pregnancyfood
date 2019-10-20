@@ -8,6 +8,14 @@ import fr.yochi376.pregnancyfood.core.model.FoodModel
 interface FoodDao {
 
     ////////////////////////////////////////////
+    // Business Methods - No language //////////
+    ////////////////////////////////////////////
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE food_id LIKE :foodId")
+    fun getFoodById(foodId: String): FoodModel?
+
+    ////////////////////////////////////////////
     // Business Methods - English //////////////
     ////////////////////////////////////////////
 

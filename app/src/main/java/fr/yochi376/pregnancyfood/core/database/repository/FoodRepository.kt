@@ -51,6 +51,18 @@ class FoodRepository(val context: Context) {
     // Business Methods - Asynchronous /////////
     ////////////////////////////////////////////
 
+    fun getFoodByIdAsync(foodId: String,
+                         listener: (FoodModel?) -> Unit) {
+        Log.d(TAG, "getFoodByIdAsync: $foodId")
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val result = foodDao.getFoodById(foodId)
+            withContext(Dispatchers.Main) {
+                listener.invoke(result)
+            }
+        }
+    }
+
     fun getAllFoodsAsync(listener: (List<FoodModel>) -> Unit) {
         Log.d(TAG, "getAllFoodsAsync")
 
@@ -130,13 +142,13 @@ class FoodRepository(val context: Context) {
     fun getAllFoodsContaining(searchedText: String?): List<FoodModel> {
         Log.d(TAG, "getAllFoodsContaining.searchedText: $searchedText")
 
-        if (searchedText.isNullOrEmpty()) {
-            return if (language == "fr") foodDao.getAllFoodsFrench()
+        return if (searchedText.isNullOrEmpty()) {
+            if (language == "fr") foodDao.getAllFoodsFrench()
             else foodDao.getAllFoodsEnglish()
 
         } else {
-            return if (language == "fr") foodDao.getAllFoodsContainingFrench(searchedText)
-            else foodDao.getAllFoodsContainingFrench(searchedText)
+            if (language == "fr") foodDao.getAllFoodsContainingFrench(searchedText)
+            else foodDao.getAllFoodsContainingEnglish(searchedText)
         }
     }
 

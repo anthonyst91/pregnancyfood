@@ -18,6 +18,14 @@ object IntentFactory {
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
+    /**
+     * Get browser activity intent
+     *
+     * @param context The context
+     * @param foodGroup The food group filter
+     * @param mineral The mineral filter
+     * @param vitamin The vitamin filter
+     */
     fun getBrowserIntent(context: Context,
                          foodGroup: FoodGroup = FoodGroup.ALL,
                          mineral: Mineral? = null,
@@ -29,6 +37,14 @@ object IntentFactory {
         return intent
     }
 
+    /**
+     * Get food details activity intent, passing the food model object itself
+     *
+     * @param context The context
+     * @param food The food to display info from
+     * @param highLightMineral The mineral filter
+     * @param highLightVitamin The vitamin filter
+     */
     fun getFoodDetailsIntent(context: Context,
                              food: FoodModel,
                              highLightMineral: Mineral? = null,
@@ -40,12 +56,42 @@ object IntentFactory {
         return intent
     }
 
+    /**
+     * Get food details activity intent, passing the food id only
+     *
+     * @param context The context
+     * @param foodId The food id of the food to display info from
+     * @param highLightMineral The mineral filter
+     * @param highLightVitamin The vitamin filter
+     */
+    fun getFoodDetailsIntent(context: Context,
+                             foodId: String,
+                             highLightMineral: Mineral? = null,
+                             highLightVitamin: Vitamin? = null): Intent {
+        val intent = Intent(context, FoodDetailsActivity::class.java)
+        intent.putExtra(FoodDetailsActivity.EXTRA_FOOD_ID, foodId)
+        highLightMineral?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_MINERAL, it.name)}
+        highLightVitamin?.let { intent.putExtra(FoodDetailsActivity.EXTRA_HIGHLIGHT_VITAMIN, it.name)}
+        return intent
+    }
+
+    /**
+     * Get browser intent, passing website URL
+     *
+     * @param link The website URL
+     */
     fun getBrowseIntent(link: String): Intent {
         val intent = Intent(Intent.ACTION_VIEW)
         intent.data = Uri.parse(link)
         return intent
     }
 
+    /**
+     * Get email intent, passing the recipient email address
+     *
+     * @param context The context
+     * @param email The recipient email address
+     */
     fun getEmailIntent(context: Context,
                        email: String): Intent {
         val intent = Intent(Intent.ACTION_SEND)

@@ -111,7 +111,7 @@ class FoodSearchContentProvider: ContentProvider() {
                 row[0] = (counterId++).toString()
                 row[1] = food.getFoodName(context!!)
                 row[2] = food.getFoodGroup().icon1Res
-                row[3] = (counterId++).toString()
+                row[3] = food.foodId
 
                 searchResults.addRow(row)
             }
