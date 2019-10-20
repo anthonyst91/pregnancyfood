@@ -64,6 +64,10 @@ class BrowserActivity: BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        if (handleViewQuery()) {
+            return
+        }
+
         viewModel =
             ViewModelProviders.of(this).get(BrowserViewModel::class.java)
 
@@ -78,7 +82,9 @@ class BrowserActivity: BaseActivity() {
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
 
-        handleSearchQuery()
+        if (!handleViewQuery()) {
+            handleSearchQuery()
+        }
     }
 
     override fun onStart() {
@@ -179,29 +185,33 @@ class BrowserActivity: BaseActivity() {
         ActivityCompat.startActivity(this, intent, options)
     }
 
-    private fun handleSearchQuery() {
+    private fun handleSearchQuery(): Boolean {
         // Verify the action and get the query
-        when (intent.action) {
-
-            Intent.ACTION_SEARCH -> {
-                intent.getStringExtra(SearchManager.QUERY)?.also { query ->
-                    Log.i(TAG, "handleSearchQuery.action_search.query: $query")
-                    onSearchFor(query)
-                }
+        if (intent.action == Intent.ACTION_SEARCH) {
+            intent.getStringExtra(SearchManager.QUERY)?.also { query ->
+                Log.i(TAG, "handleSearchQuery.query: $query")
+                onSearchFor(query)
             }
+            return true
+        }
+        return false
+    }
 
-            Intent.ACTION_VIEW -> {
-                val foodId = intent.dataString
-                Log.i(TAG, "handleSearchQuery.action_view.foodId: $foodId")
+    private fun handleViewQuery(): Boolean {
+        // Verify the action and get the query
+        if (intent.action == Intent.ACTION_VIEW) {
+            val foodId = intent.dataString
+            Log.i(TAG, "handleViewQuery.foodId: $foodId")
 
-                foodId?.let {
-                    IntentFactory.getFoodDetailsIntent(this, foodId).also {
-                        startActivity(it)
-                        finish()
-                    }
+            foodId?.let {
+                IntentFactory.getFoodDetailsIntent(this, foodId).also {
+                    startActivity(it)
+                    finish()
                 }
+                return true
             }
         }
+        return false
     }
 
     private fun onSearchFor(text: String?): Boolean {
