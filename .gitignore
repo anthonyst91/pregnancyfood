@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 keystore.properties
+/release
+/releases
