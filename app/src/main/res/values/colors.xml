@@ -34,6 +34,6 @@
     <color name="color_disabled">#AAAAAA</color>
     <color name="color_row_highlight">#F9F9F9</color>
 
-    <color name="ripple_color_accent">#44d50000</color>
+    <color name="ripple_color_accent">#22d50000</color>
 
 </resources>

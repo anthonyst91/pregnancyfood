@@ -1,11 +1,12 @@
 package fr.yochi376.pregnancyfood.ui
 
+import android.app.SearchManager
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.annotation.IdRes
-import androidx.lifecycle.Observer
+import androidx.appcompat.widget.SearchView
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
@@ -13,7 +14,6 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import fr.yochi376.pregnancyfood.PFApplication
 import fr.yochi376.pregnancyfood.R
-import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.Log
 import fr.yochi376.pregnancyfood.util.dialog.ContentCreditsDialog
@@ -39,10 +39,6 @@ class DashboardActivity : BaseActivity() {
 
     private lateinit var viewModel: DashboardViewModel
 
-    private val foodsObserver = Observer<List<FoodModel>?> {
-        onFoodsLoaded(it)
-    }
-
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
     ////////////////////////////////////////////
@@ -64,23 +60,17 @@ class DashboardActivity : BaseActivity() {
         super.onStart()
 
         showCautionDialogAppContent()
-
-        viewModel.apply {
-            foods.observe(this@DashboardActivity, foodsObserver)
-            loadFoods()
-        }
-    }
-
-    override fun onStop() {
-        viewModel.foods.removeObserver(foodsObserver)
-
-        super.onStop()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        super.onCreateOptionsMenu(menu)
         menuInflater.inflate(R.menu.dashboard_menu, menu)
-        return true
+
+        val searchManager = getSystemService(SEARCH_SERVICE) as SearchManager
+        (menu.findItem(R.id.menu_search).actionView as SearchView).apply {
+            setSearchableInfo(searchManager.getSearchableInfo(componentName))
+        }
+
+        return super.onCreateOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -148,12 +138,6 @@ class DashboardActivity : BaseActivity() {
                 PFApplication.getPreferences().showAppContentCautionDialog = false
             }.show(this)
         }
-    }
-
-    private fun onFoodsLoaded(foods: List<FoodModel>?) {
-        Log.i(TAG, "onFoodsLoaded: $foods")
-
-        //TODO set search bar active
     }
 
 }

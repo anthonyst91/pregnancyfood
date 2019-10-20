@@ -24,17 +24,18 @@ class FoodSearchContentProvider: ContentProvider() {
         private const val AUTHORITY = "fr.yochi376.pregnancyfood.search"
         private const val PATH = "foods/"
 
-        private const val FOODS = "$PATH${SearchManager.SUGGEST_URI_PATH_QUERY}/*"
+        const val FOODS_URI_PATH = "$PATH${SearchManager.SUGGEST_URI_PATH_QUERY}/*"
         private const val SEARCH_SUGGESTION_CODE = 1
 
         private val uriMatcher = UriMatcher(UriMatcher.NO_MATCH).also {
-            it.addURI(AUTHORITY, FOODS, SEARCH_SUGGESTION_CODE)
+            it.addURI(AUTHORITY, FOODS_URI_PATH, SEARCH_SUGGESTION_CODE)
         }
 
         private val matrixCursorColumns = arrayOf(
             "_id",
             SearchManager.SUGGEST_COLUMN_TEXT_1,
             SearchManager.SUGGEST_COLUMN_ICON_1,
+            SearchManager.SUGGEST_COLUMN_ICON_2,
             SearchManager.SUGGEST_COLUMN_INTENT_DATA
         )
 
@@ -98,7 +99,7 @@ class FoodSearchContentProvider: ContentProvider() {
         Log.d(TAG, "getSearchResultsCursor: $searchedString")
 
         val searchResults = MatrixCursor(matrixCursorColumns)
-        val row = arrayOfNulls<Any>(4)
+        val row = arrayOfNulls<Any>(matrixCursorColumns.size)
         var counterId = 0
 
         searchedString?.let {
@@ -111,7 +112,8 @@ class FoodSearchContentProvider: ContentProvider() {
                 row[0] = (counterId++).toString()
                 row[1] = food.getFoodName(context!!)
                 row[2] = food.getFoodGroup().icon1Res
-                row[3] = food.foodId
+                row[3] = food.getFoodStatus().iconRes
+                row[4] = food.foodId
 
                 searchResults.addRow(row)
             }
