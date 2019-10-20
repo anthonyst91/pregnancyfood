@@ -1,19 +1,15 @@
 package fr.yochi376.pregnancyfood.ui.home
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import fr.yochi376.pregnancyfood.ui.base.BaseViewModel
 
-class HomeViewModel : ViewModel() {
+class HomeViewModel : BaseViewModel() {
 
     ////////////////////////////////////////////
-    // Attributes //////////////////////////////
+    // Implementation //////////////////////////
     ////////////////////////////////////////////
 
-    private val _text = MutableLiveData<String>().apply {
-        value = "This is the home page"
+    override fun onFoodsLoaded() {
+        // nothing to do for the moment
     }
-
-    val text: LiveData<String> = _text
 
 }
