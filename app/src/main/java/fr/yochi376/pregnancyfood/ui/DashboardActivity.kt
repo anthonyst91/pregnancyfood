@@ -5,19 +5,43 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.annotation.IdRes
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import fr.yochi376.pregnancyfood.PFApplication
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
+import fr.yochi376.pregnancyfood.util.Log
 import fr.yochi376.pregnancyfood.util.dialog.ContentCreditsDialog
 import fr.yochi376.pregnancyfood.util.dialog.LicensesDialog
 import fr.yochi376.pregnancyfood.util.dialog.SimpleDialog
 import kotlinx.android.synthetic.main.activity_main.*
 
 class DashboardActivity : BaseActivity() {
+
+    ////////////////////////////////////////////
+    // Constants ///////////////////////////////
+    ////////////////////////////////////////////
+
+    companion object {
+
+        private const val TAG = "DashboardActivity"
+
+    }
+
+    ////////////////////////////////////////////
+    // Attributes //////////////////////////////
+    ////////////////////////////////////////////
+
+    private lateinit var viewModel: DashboardViewModel
+
+    private val foodsObserver = Observer<List<FoodModel>?> {
+        onFoodsLoaded(it)
+    }
 
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
@@ -28,6 +52,11 @@ class DashboardActivity : BaseActivity() {
 
         setContentView(R.layout.activity_main)
 
+        setDefaultKeyMode(DEFAULT_KEYS_SEARCH_LOCAL)
+
+        viewModel =
+            ViewModelProviders.of(this).get(DashboardViewModel::class.java)
+
         initNavigation()
     }
 
@@ -35,6 +64,17 @@ class DashboardActivity : BaseActivity() {
         super.onStart()
 
         showCautionDialogAppContent()
+
+        viewModel.apply {
+            foods.observe(this@DashboardActivity, foodsObserver)
+            loadFoods()
+        }
+    }
+
+    override fun onStop() {
+        viewModel.foods.removeObserver(foodsObserver)
+
+        super.onStop()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -47,6 +87,10 @@ class DashboardActivity : BaseActivity() {
         if (super.onOptionsItemSelected(item)) return true
 
         return when (item.itemId) {
+            R.id.menu_search -> {
+                onSearchRequested()
+                true
+            }
             R.id.menu_credits -> {
                 ContentCreditsDialog().show(this)
                 true
@@ -57,6 +101,11 @@ class DashboardActivity : BaseActivity() {
             }
             else -> false
         }
+    }
+
+    override fun onSearchRequested(): Boolean {
+        Log.i(TAG, "onSearchRequested")
+        return super.onSearchRequested()
     }
 
     ////////////////////////////////////////////
@@ -99,6 +148,12 @@ class DashboardActivity : BaseActivity() {
                 PFApplication.getPreferences().showAppContentCautionDialog = false
             }.show(this)
         }
+    }
+
+    private fun onFoodsLoaded(foods: List<FoodModel>?) {
+        Log.i(TAG, "onFoodsLoaded: $foods")
+
+        //TODO set search bar active
     }
 
 }
