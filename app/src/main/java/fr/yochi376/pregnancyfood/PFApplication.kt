@@ -1,15 +1,10 @@
 package fr.yochi376.pregnancyfood
 
 import android.app.Application
+import com.google.android.gms.ads.MobileAds
 import fr.yochi376.pregnancyfood.core.database.repository.FoodRepository
 import fr.yochi376.pregnancyfood.util.Log
-import com.google.android.gms.ads.initialization.InitializationStatus
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener
-import com.google.android.gms.ads.MobileAds
-import androidx.core.content.ContextCompat.getSystemService
-import android.icu.lang.UCharacter.GraphemeClusterBreak.T
-
-
+import fr.yochi376.pregnancyfood.util.persistance.SharedPrefsManager
 
 class PFApplication: Application() {
 
@@ -27,6 +22,8 @@ class PFApplication: Application() {
 
         fun getFoodRepository() = getInstance().foodRepository
 
+        fun getPreferences() = getInstance().preferences
+
     }
 
     ////////////////////////////////////////////
@@ -35,6 +32,10 @@ class PFApplication: Application() {
 
     private val foodRepository: FoodRepository by lazy {
         FoodRepository(this)
+    }
+
+    private val preferences: SharedPrefsManager by lazy {
+        SharedPrefsManager(this)
     }
 
     ////////////////////////////////////////////

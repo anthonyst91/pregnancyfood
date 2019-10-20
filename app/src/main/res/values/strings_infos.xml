@@ -2,7 +2,7 @@
 <resources>
 
     <string name="info_pregnancy"><b>Congratulations for your pregancy!</b>\n\nThis application will help you to find the best foods for you, and avoid the risks for your baby.</string>
-    <string name="info_doctor"><b>Be careful!</b>\n\nThe content of this app and all the data are only for information, and can not replace the advices of a real doctor. Please consult your gynecologist if you have any question during your pregnancy.</string>
+    <string name="info_doctor"><b>Be careful!</b>\n\nThe content of this app and all the data are only for information, and can not replace the advices of a real doctor. Please consult your gynecologist or your midwife if you have any question during your pregnancy.</string>
     <string name="info_vitamins"><b>Take care to you and your baby!</b>\n\nThis application also lists the best foods by vitamins and minerals: adopt a varied diet to prevent any deficiencies and help your baby grow!</string>
     <string name="info_ciqual"><b>French food composition table</b>\n\nThe content of the app is powered by the Ciqual food table. You can consult the full table online here:\n<b>https://ciqual.anses.fr</b></string>
     <string name="info_send"><b>Help to improve the content!</b>\n\nYou miss a food? Something is wrong in the app? Any suggestion of improvement? Feel free to contact the developer at:\n<b>anthony.st91@gmail.com</b></string>
@@ -12,5 +12,7 @@
     <string name="info_email" translatable="false">anthony.st91@gmail.com</string>
     <string name="info_email_subject">About Pregnancy Food</string>
     <string name="info_email_choose">Send email…</string>
+
+    <string name="caution_app_content_title">About the content of this app</string>
 
 </resources>

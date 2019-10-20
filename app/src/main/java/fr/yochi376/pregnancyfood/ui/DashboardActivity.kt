@@ -9,10 +9,12 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import fr.yochi376.pregnancyfood.PFApplication
 import fr.yochi376.pregnancyfood.R
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.util.dialog.ContentCreditsDialog
 import fr.yochi376.pregnancyfood.util.dialog.LicensesDialog
+import fr.yochi376.pregnancyfood.util.dialog.SimpleDialog
 import kotlinx.android.synthetic.main.activity_main.*
 
 class DashboardActivity : BaseActivity() {
@@ -27,6 +29,12 @@ class DashboardActivity : BaseActivity() {
         setContentView(R.layout.activity_main)
 
         initNavigation()
+    }
+
+    override fun onStart() {
+        super.onStart()
+
+        showCautionDialogAppContent()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -81,6 +89,16 @@ class DashboardActivity : BaseActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         nav_view.setupWithNavController(navController)
+    }
+
+    private fun showCautionDialogAppContent() {
+        if (PFApplication.getPreferences().showAppContentCautionDialog) {
+            SimpleDialog(
+                getString(R.string.caution_app_content_title),
+                getString(R.string.info_doctor)) {
+                PFApplication.getPreferences().showAppContentCautionDialog = false
+            }.show(this)
+        }
     }
 
 }

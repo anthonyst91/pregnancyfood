@@ -2,12 +2,14 @@
 <resources>
 
     <string name="info_pregnancy"><b>Félicitations pour votre grossesse !</b>\n\nCette application va vous aider à trouver les meilleurs aliments pour vous, et éviter les risques pour votre bébé.</string>
-    <string name="info_doctor"><b>Faites attention !</b>\n\nLe contenu de cette application et toutes les données sont données à titre informatif, et ne peuvent en aucun cas remplacer l\'avis de votre médecin. Consultez votre gynécologue si vous avez des questions pendant votre grossesse.</string>
+    <string name="info_doctor"><b>Faites attention !</b>\n\nLe contenu de cette application et toutes les données sont données à titre informatif, et ne peuvent en aucun cas remplacer l\'avis de votre médecin. Consultez votre gynécologue ou votre sage-femme si vous avez des questions pendant votre grossesse.</string>
     <string name="info_vitamins"><b>Prenez soin de votre bébé !</b>\n\nCette application liste aussi les aliments les plus riches en vitamines et minéraux : adoptez un régime varié et aidez votre bébé à bien grandir !</string>
     <string name="info_ciqual"><b>Table de composition nutritionnelle Française</b>\n\nLe contenu de cette application est propulsé par la table Ciqual. Vous pouvez consulter son contenu en ligne à ce lien :\n<b>https://ciqual.anses.fr</b></string>
     <string name="info_send"><b>Aidez à améliorer le contenu !</b>\n\nIl vous manque un aliment ? Quelque chose est eronné ? Des idées d\'amélioration ? N\'hésitez pas à contacter le développeur :\n<b>anthony.st91@gmail.com</b></string>
 
     <string name="info_email_subject">A propos de Grossesse &amp; Alimentation</string>
     <string name="info_email_choose">Envoyer un e-mail…</string>
+
+    <string name="caution_app_content_title">A propos du contenu de cette appli</string>
 
 </resources>
