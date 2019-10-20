@@ -8,12 +8,25 @@ import fr.yochi376.pregnancyfood.core.model.FoodModel
 interface FoodDao {
 
     ////////////////////////////////////////////
+    // Business Methods - No language //////////
+    ////////////////////////////////////////////
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE food_id LIKE :foodId")
+    fun getFoodById(foodId: String): FoodModel?
+
+    ////////////////////////////////////////////
     // Business Methods - English //////////////
     ////////////////////////////////////////////
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "ORDER BY name_en ASC")
     fun getAllFoodsEnglish(): List<FoodModel>
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE name_en LIKE '%' || :searchedText || '%' " +
+            "ORDER BY name_en ASC")
+    fun getAllFoodsContainingEnglish(searchedText: String): List<FoodModel>
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "WHERE status LIKE :status " +
@@ -39,6 +52,11 @@ interface FoodDao {
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "ORDER BY name_fr ASC")
     fun getAllFoodsFrench(): List<FoodModel>
+
+    @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
+            "WHERE name_fr LIKE '%' || :searchedText || '%' " +
+            "ORDER BY name_fr ASC")
+    fun getAllFoodsContainingFrench(searchedText: String): List<FoodModel>
 
     @Query("SELECT * FROM ${FoodModel.TABLE_NAME} " +
             "WHERE status LIKE :status " +

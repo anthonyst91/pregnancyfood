@@ -1,5 +1,7 @@
 package fr.yochi376.pregnancyfood.ui.browser
 
+import android.app.SearchManager
+import android.content.Intent
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.Menu
@@ -52,11 +54,7 @@ class BrowserActivity: BaseActivity() {
     private lateinit var foodAdapter: FoodLinesAdapter
 
     private var foodsObserver: Observer<List<FoodModel>?> = Observer { list ->
-        list?.let {
-            Log.d(TAG, "foods received.size: ${it.size}")
-            foodAdapter.foods = it
-            foodAdapter.notifyDataSetChanged()
-        }
+        list?.let { onFoodsLoaded(it) }
     }
 
     ////////////////////////////////////////////
@@ -65,6 +63,10 @@ class BrowserActivity: BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (handleViewQuery()) {
+            return
+        }
 
         viewModel =
             ViewModelProviders.of(this).get(BrowserViewModel::class.java)
@@ -77,12 +79,21 @@ class BrowserActivity: BaseActivity() {
         initTitle()
     }
 
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+
+        if (!handleViewQuery()) {
+            handleSearchQuery()
+        }
+    }
+
     override fun onStart() {
         super.onStart()
 
-        viewModel.foods.observe(this, foodsObserver)
-
-        viewModel.loadFoods(filterFoodGroup, filterMineral, filterVitamin)
+        viewModel.apply {
+            foods.observe(this@BrowserActivity, foodsObserver)
+            loadFoods(filterFoodGroup, filterMineral, filterVitamin)
+        }
     }
 
     override fun onStop() {
@@ -152,6 +163,15 @@ class BrowserActivity: BaseActivity() {
         rcv_browser.adapter = foodAdapter
     }
 
+    private fun onFoodsLoaded(foods: List<FoodModel>) {
+        Log.d(TAG, "onFoodsLoaded.size: ${foods.size}")
+
+        foodAdapter.foods = foods
+        foodAdapter.notifyDataSetChanged()
+
+        handleSearchQuery()
+    }
+
     private fun onFoodLineClicked(view: View,
                                   food: FoodModel) {
         Log.i(TAG, "onFoodLineClicked.food: $food")
@@ -163,6 +183,35 @@ class BrowserActivity: BaseActivity() {
         val options = ActivityOptionsCompat.makeScaleUpAnimation(
             view, 0, 0, view.width, view.height).toBundle()
         ActivityCompat.startActivity(this, intent, options)
+    }
+
+    private fun handleSearchQuery(): Boolean {
+        // Verify the action and get the query
+        if (intent.action == Intent.ACTION_SEARCH) {
+            intent.getStringExtra(SearchManager.QUERY)?.also { query ->
+                Log.i(TAG, "handleSearchQuery.query: $query")
+                onSearchFor(query)
+            }
+            return true
+        }
+        return false
+    }
+
+    private fun handleViewQuery(): Boolean {
+        // Verify the action and get the query
+        if (intent.action == Intent.ACTION_VIEW) {
+            val foodId = intent.dataString
+            Log.i(TAG, "handleViewQuery.foodId: $foodId")
+
+            foodId?.let {
+                IntentFactory.getFoodDetailsIntent(this, foodId).also {
+                    startActivity(it)
+                    finish()
+                }
+                return true
+            }
+        }
+        return false
     }
 
     private fun onSearchFor(text: String?): Boolean {

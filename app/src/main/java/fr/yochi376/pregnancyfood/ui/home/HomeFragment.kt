@@ -17,7 +17,7 @@ class HomeFragment : BaseFragment() {
     // Attributes //////////////////////////////
     ////////////////////////////////////////////
 
-    private lateinit var homeViewModel: HomeViewModel
+    private lateinit var viewModel: HomeViewModel
 
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
@@ -26,7 +26,7 @@ class HomeFragment : BaseFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        homeViewModel =
+        viewModel =
             ViewModelProviders.of(this).get(HomeViewModel::class.java)
     }
 
