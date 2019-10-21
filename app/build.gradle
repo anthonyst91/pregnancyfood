@@ -19,8 +19,8 @@ android {
         minSdkVersion 21
         targetSdkVersion 29
 
-        versionCode 1
-        versionName "0.1"
+        versionCode 1000
+        versionName "1.00"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -42,10 +42,13 @@ android {
             resValue "string", "ads_admob_vitamins_banner_id", "ca-app-pub-3940256099942544/6300978111"
             resValue "string", "ads_admob_info_banner_id", "ca-app-pub-3940256099942544/6300978111"
         }
+
         release {
-            minifyEnabled false
-            signingConfig signingConfigs.signingRelease
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            signingConfig signingConfigs.signingRelease
 
             resValue "string", "ads_admob_application_id", "ca-app-pub-5256229580826004~4233160805"
             resValue "string", "ads_admob_home_banner_id", "ca-app-pub-5256229580826004/9048156177"

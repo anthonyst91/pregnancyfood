@@ -5,17 +5,36 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Android framework
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Fragment
+-keep public class * extends androidx.fragment.app.Fragment
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# AndroidX librairies
+
+-keep class androidx.appcompat.** { *; }
+-keep interface androidx.appcompat.** { *; }
+-keep class androidx.appcompat.** { *; }
+-keep interface androidx.appcompat.** { *; }
+
+-keep public class * extends androidx.appcompat.widget.SearchView {
+   public <init>(android.content.Context);
+   public <init>(android.content.Context, android.util.AttributeSet);
+}
+
+# Kotlin framework
+
+-dontwarn kotlin.**
+
+# Data classes
+
+-keepclassmembers class fr.yochi376.pregnancyfood.core.model.** {
+  <init>(...);
+  <fields>;
+}
+
+# Moshi library
+
+-dontwarn org.jetbrains.annotations.**
+-keep class kotlin.Metadata { *; }
