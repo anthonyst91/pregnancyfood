@@ -57,14 +57,14 @@ class BrowserActivity: BaseActivity() {
         list?.let { onFoodsLoaded(it) }
     }
 
+    private var searchQueryHandled: Boolean = false
+
     ////////////////////////////////////////////
     // Lifecycle ///////////////////////////////
     ////////////////////////////////////////////
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        Log.e(TAG, "ON CREATE")
 
         if (handleViewQuery()) {
             return
@@ -85,6 +85,7 @@ class BrowserActivity: BaseActivity() {
         super.onNewIntent(intent)
 
         if (!handleViewQuery()) {
+            searchQueryHandled = false
             handleSearchQuery()
         }
     }
@@ -152,8 +153,6 @@ class BrowserActivity: BaseActivity() {
     }
 
     private fun initRecycler() {
-        Log.e(TAG, "INIT RECYCLER")
-
         rcv_browser.layoutManager = LinearLayoutManager(this)
 
         val dividerItem = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
@@ -199,11 +198,12 @@ class BrowserActivity: BaseActivity() {
 
     private fun handleSearchQuery(): Boolean {
         // Verify the action and get the query
-        if (intent.action == Intent.ACTION_SEARCH) {
+        if (intent.action == Intent.ACTION_SEARCH && !searchQueryHandled) {
             intent.getStringExtra(SearchManager.QUERY)?.also { query ->
                 Log.i(TAG, "handleSearchQuery.query: $query")
                 onSearchFor(query)
             }
+            searchQueryHandled = true
             return true
         }
         return false
