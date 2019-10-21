@@ -64,6 +64,8 @@ class BrowserActivity: BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        Log.e(TAG, "ON CREATE")
+
         if (handleViewQuery()) {
             return
         }
@@ -150,6 +152,8 @@ class BrowserActivity: BaseActivity() {
     }
 
     private fun initRecycler() {
+        Log.e(TAG, "INIT RECYCLER")
+
         rcv_browser.layoutManager = LinearLayoutManager(this)
 
         val dividerItem = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
