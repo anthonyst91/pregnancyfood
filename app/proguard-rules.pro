@@ -18,10 +18,8 @@
 -keep class androidx.appcompat.** { *; }
 -keep interface androidx.appcompat.** { *; }
 
--keep public class * extends androidx.appcompat.widget.SearchView {
-   public <init>(android.content.Context);
-   public <init>(android.content.Context, android.util.AttributeSet);
-}
+-keep class androidx.appcompat.widget.SearchView { *; }
+-keep class android.support.v7.widget.SearchView { *; }
 
 # Kotlin framework
 
