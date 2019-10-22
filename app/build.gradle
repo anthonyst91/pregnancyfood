@@ -27,7 +27,7 @@ android {
 
     signingConfigs {
         signingRelease {
-            keyAlias 'pregnant'
+            keyAlias 'pregnancy'
             keyPassword keystoreProperties['password']
             storeFile file('../yochi.keystore')
             storePassword keystoreProperties['password']
