@@ -16,19 +16,19 @@
     <string name="vitamin_k1">Vitamine K1</string>
     <string name="vitamin_k2">Vitamine K2</string>
 
-    <string name="vitamin_a1_advice">Vitamin A (beta carotene)</string>
-    <string name="vitamin_a2_advice">Vitamin A (retinol)</string>
-    <string name="vitamin_b1_advice">Vitamin B1</string>
-    <string name="vitamin_b2_advice">Vitamin B2</string>
-    <string name="vitamin_b3_advice">Vitamin B3 (PP)</string>
-    <string name="vitamin_b5_advice">Vitamin B5</string>
-    <string name="vitamin_b6_advice">Vitamin B6</string>
-    <string name="vitamin_b9_advice">Vitamin B9</string>
-    <string name="vitamin_b12_advice">Vitamin B12</string>
-    <string name="vitamin_c_advice">Vitamin C</string>
-    <string name="vitamin_d_advice">Vitamin D</string>
-    <string name="vitamin_e_advice">Vitamin E</string>
-    <string name="vitamin_k1_advice">Vitamin K1</string>
-    <string name="vitamin_k2_advice">Vitamin K2</string>
+    <string name="vitamin_a1_advice">La <b>vitamine A</b> est importante pour la qualité de la vision et l\'immunité. Le <b>bêta carotène</b> est aussi un excellent anti-oxydant. Pendant la grossesse, elle permet de prévenir les risques liés à la prématurité.</string>
+    <string name="vitamin_a2_advice">La <b>vitamine A sous forme de rétinol</b> peut être toxique prise à trop grande dose, surtout pour le fœtus chez qui les risques de malformations congénitales dans le cas d\'une telle surdose sont bien documentés. Dans les aliments, il n\'y a que le foie dont il faut limiter la consommation durant la grossesse car sa teneur en rétinol est très élevée.</string>
+    <string name="vitamin_b1_advice">La <b>vitamine B1 (thiamine)</b> joue un rôle majeur dans la production d\'énergie et la transmission de l\'influx nerveux. Elle peut aider à soutenir l\'humeur et la mémoire, l\'insuffisance cardiaque, et prévenir les complications du diabète. Elle joue un rôle crucial dans le développement cérébral du bébé</string>
+    <string name="vitamin_b2_advice">La <b>vitamine B2</b> est une vitamine essentielle à la production d\'énergie. Elle joue aussi un rôle indirect d\'antioxydant. Elle peut aider à prévenir ou soulager la migraine, prévenir l\'anémie, prévenir la cataracte. Pour le nourrisson, la vitamine B2 est primordiale pour un développement normal.</string>
+    <string name="vitamin_b3_advice">La <b>vitamine B3 (PP)</b> nous aide à nous procurer de l\'énergie. Elle permet de fabriquer des hormones et des messagers chimiques du cerveau. La vitamine B3 peut être utile aux femmes enceintes et qui allaitent, aux personnes souffrant de cholestérol et triglycérides trop élevés.</string>
+    <string name="vitamin_b5_advice">La <b>vitamine B5 (acide pantothénique)</b> intervient dans la production d\'énergie, la réponse au stress, la synthèse de l\'hémoglobine, la transmission de l\'influx nerveux. Elle accélère la cicatrisation et la croissance de la peau, des ongles et des cheveux.</string>
+    <string name="vitamin_b6_advice">La <b>vitamine B6 (pyridoxine)</b> aide l\'organisme à lutter contre les produits toxiques, les virus et les bactéries grâce à la synthèse de taurine, elle fixe le magnésium et joue un rôle dans la réponse au stress. Pendant la grossesse et pour le nourrisson, favorise la croissance et la reproduction des cellules.</string>
+    <string name="vitamin_b9_advice">La <b>vitamine B9 (acide folique)</b> aide à subvenir aux besoins en protéines, à synthétiser des messagers chimiques du cerveau et des acides nucléiques pour l\'ADN et l\'ARN. Elle permet le recyclage d\'une substance toxique, l\'homocystéine. L\'apport d\'acide folique avant et pendant la grossesse réduit de 70% les possibilités de malformations du tube neural.</string>
+    <string name="vitamin_b12_advice">La <b>vitamine B12 (cobalamines)</b> est nécessaire aux globules rouges et aux cellules nerveuses. Elle intervient dans la synthèse de l\'ADN qui supporte le code génétique des cellules. Durant la grossesse, elle est indispensable pour la formation du système nerveux central du bébé.</string>
+    <string name="vitamin_c_advice">La <b>vitamine C (acide ascorbique)</b> est un antioxydant qui nous protège des dégâts de l\'oxygène. Elle renforce la peau, les tissus et les os. Elle soutient l\'activité du cerveau en l\'aidant à fabriquer plusieurs messagers chimiques. Elle favorise l\'absorption du fer mais aide à se débarrasser des métaux toxiques comme le plomb. Durant la grossesse, la vitamine C renforce le placenta.</string>
+    <string name="vitamin_d_advice">En facilitant l\'assimilation du calcium et sa fixation, la <b>vitamine D</b> est indispensable à notre système osseux. Elle module également l\'immunité. Durant la grossesse, elle assure la solidité du squelette du bébé.</string>
+    <string name="vitamin_e_advice">La <b>vitamine E</b> est un antioxydant. Elle protège de l\'oxydation, les corps gras de l\'organisme (membranes cellulaires, cholestérol…). Elle possède aussi des propriétés anti-inflammatoires. Durant la grossesse, elle est protectrice du cerveau du bébé.</string>
+    <string name="vitamin_k1_advice">Les <b>vitamines K</b> participent activement au processus de coagulation du sang. Pour cette raison, elles jouent un rôle primordial durant la grossesse, à l\'accouchement et chez le nourrisson.</string>
+    <string name="vitamin_k2_advice">@string/vitamin_k1_advice</string>
 
 </resources>

@@ -16,19 +16,19 @@
     <string name="vitamin_k1">Vitamin K1</string>
     <string name="vitamin_k2">Vitamin K2</string>
 
-    <string name="vitamin_a1_advice">Vitamin A (beta carotene)</string>
-    <string name="vitamin_a2_advice">Vitamin A (retinol)</string>
-    <string name="vitamin_b1_advice">Vitamin B1</string>
-    <string name="vitamin_b2_advice">Vitamin B2</string>
-    <string name="vitamin_b3_advice">Vitamin B3 (PP)</string>
-    <string name="vitamin_b5_advice">Vitamin B5</string>
-    <string name="vitamin_b6_advice">Vitamin B6</string>
-    <string name="vitamin_b9_advice">Vitamin B9</string>
-    <string name="vitamin_b12_advice">Vitamin B12</string>
-    <string name="vitamin_c_advice">Vitamin C</string>
-    <string name="vitamin_d_advice">Vitamin D</string>
-    <string name="vitamin_e_advice">Vitamin E</string>
-    <string name="vitamin_k1_advice">Vitamin K1</string>
-    <string name="vitamin_k2_advice">Vitamin K2</string>
+    <string name="vitamin_a1_advice">The <b>vitamin A</b> is important for the quality of vision and immunity. The <b>beta carotene</b> is also an excellent antioxidant. During pregnancy, it prevents the risks associated with prematurity.</string>
+    <string name="vitamin_a2_advice">The <b>vitamin A retinol</b> may be toxic at too high a dose, especially for the fetus who has a well-documented risk of congenital malformations in the event of such an overdose. In food, there is only the liver whose consumption must be limited during pregnancy because its retinol content is very high.</string>
+    <string name="vitamin_b1_advice">The <b>vitamin B1 (thiamine)</b> plays a major role in the production of energy and the transmission of nerve impulses. It can help support mood and memory, heart failure, and prevent diabetes complications. It plays a crucial role in the brain development of the baby</string>
+    <string name="vitamin_b2_advice">The <b>vitamin B2</b> is a vitamin essential for the production of energy. It also plays an indirect role of antioxidant. It can help prevent or relieve migraine, prevent anemia, prevent cataracts. For infants, vitamin B2 is essential for normal development.</string>
+    <string name="vitamin_b3_advice">The <b>vitamin B3 (PP)</b> helps us get energy. It makes hormones and chemical messengers of the brain. Vitamin B3 may be useful for pregnant and breastfeeding women, people with high cholesterol and triglycerides.</string>
+    <string name="vitamin_b5_advice">The <b>vitamin B5 (pantothenic acid)</b> is involved in energy production, stress response, hemoglobin synthesis, nerve impulse transmission. It speeds up the healing and growth of skin, nails and hair.</string>
+    <string name="vitamin_b6_advice">The <b>vitamin B6 (Pyridoxine)</b> Helps the body fight toxins, viruses and bacteria with taurine synthesis, binds magnesium and plays a role in stress response . During pregnancy and for the infant, promotes cell growth and reproduction.</string>
+    <string name="vitamin_b9_advice">The <b>vitamin B9 (folic acid)</b> helps to provide protein, synthesize chemical messengers of the brain and nucleic acids for DNA and RNA. It allows the recycling of a toxic substance, homocysteine. The intake of folic acid before and during pregnancy reduces by 70% the possibility of neural tube defects.</string>
+    <string name="vitamin_b12_advice">The <b>vitamin B12 (cobalamin)</b> is needed for red blood cells and nerve cells. It is involved in the synthesis of DNA that supports the genetic code of cells. During pregnancy, it is essential for the formation of the central nervous system of the baby.</string>
+    <string name="vitamin_c_advice">The <b>vitamin C (Ascorbic Acid)</b> is an antioxidant that protects us from the damage of oxygen. It strengthens the skin, tissues and bones. It supports the activity of the brain by helping it to make several chemical messengers. It promotes the absorption of iron but helps to get rid of toxic metals such as lead. During pregnancy, vitamin C strengthens the placenta.</string>
+    <string name="vitamin_d_advice">By facilitating the assimilation of calcium and its fixation, The <b>vitamin D</b> is essential for our bone system. It also modulates immunity. During pregnancy, it ensures the strength of the baby\'s skeleton</string>
+    <string name="vitamin_e_advice">The <b>vitamin E</b> is an antioxidant. It protects the fatty substances of the body from oxidation (cell membranes, cholesterol…). It also has anti-inflammatory properties. During pregnancy, she is protective of the baby\'s brain.</string>
+    <string name="vitamin_k1_advice">The <b>vitamins K</b> are actively involved in the process of blood clotting. For this reason, they play a vital role during pregnancy, childbirth and infancy.</string>
+    <string name="vitamin_k2_advice">@string/vitamin_k1_advice</string>
 
 </resources>

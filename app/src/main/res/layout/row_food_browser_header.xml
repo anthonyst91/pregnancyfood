@@ -5,8 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/margin_medium_1"
-    android:foreground="?android:attr/selectableItemBackground">
+    android:paddingBottom="@dimen/margin_medium_1">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cv_icons"
@@ -19,7 +18,7 @@
         android:layout_margin="@dimen/margin_medium_1"
         app:cardElevation="@dimen/elevation_medium"
         app:cardCornerRadius="@dimen/radius_medium"
-        app:cardBackgroundColor="@color/tile_color_gray">
+        app:cardBackgroundColor="@color/colorPrimaryDark">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -30,6 +29,7 @@
                 android:layout_width="@dimen/icon_medium"
                 android:layout_height="@dimen/icon_medium"
                 app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 tools:src="@drawable/ic_vitamin_a1"/>
@@ -43,8 +43,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/iv_image"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:paddingStart="@dimen/margin_small"
-                android:paddingEnd="@dimen/margin_small"
+                android:padding="@dimen/margin_small"
                 android:gravity="center_vertical"
                 android:textColor="@android:color/white"
                 tools:text="Here are some advices regarding the following list of foods. It's good to know!"/>
