@@ -6,6 +6,7 @@ import fr.yochi376.pregnancyfood.core.database.FoodDatabase
 import fr.yochi376.pregnancyfood.core.database.dao.FoodDao
 import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.util.Log
+import fr.yochi376.pregnancyfood.util.SearchUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -196,9 +197,11 @@ class FoodRepository(val context: Context) {
     }
 
     fun filterFoodsAsync(list: List<FoodModel>,
-                         searchedText: String,
+                         _searchedText: String,
                          resultListener: (List<FoodModel>) -> Unit) {
         CoroutineScope(Dispatchers.IO).launch {
+            val searchedText = SearchUtils.filterSpecialChars(_searchedText)
+
             val result = mutableListOf<FoodModel>()
             list.forEach { food ->
                 if (food.getFoodName(context).contains(searchedText, true)) {

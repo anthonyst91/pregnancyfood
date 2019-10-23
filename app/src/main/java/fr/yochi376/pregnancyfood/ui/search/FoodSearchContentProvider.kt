@@ -9,6 +9,7 @@ import android.database.MatrixCursor
 import android.net.Uri
 import fr.yochi376.pregnancyfood.PFApplication
 import fr.yochi376.pregnancyfood.util.Log
+import fr.yochi376.pregnancyfood.util.SearchUtils
 import java.util.*
 
 class FoodSearchContentProvider: ContentProvider() {
@@ -96,14 +97,16 @@ class FoodSearchContentProvider: ContentProvider() {
     // Private Methods /////////////////////////
     ////////////////////////////////////////////
 
-    private fun getSearchResultsCursor(searchedString: String?): MatrixCursor {
-        Log.d(TAG, "getSearchResultsCursor: $searchedString")
+    private fun getSearchResultsCursor(_searchedString: String?): MatrixCursor {
+        Log.d(TAG, "getSearchResultsCursor: $_searchedString")
 
         val searchResults = MatrixCursor(matrixCursorColumns)
         val row = arrayOfNulls<Any>(matrixCursorColumns.size)
         var counterId = 0
 
-        searchedString?.let {
+        _searchedString?.let {
+            val searchedString = SearchUtils.filterSpecialChars(_searchedString)
+
             val foods = foodRepository.getAllFoodsContaining(searchedString)
             Log.d(TAG, "getSearchResultsCursor.found foods: ${foods.size}")
 
