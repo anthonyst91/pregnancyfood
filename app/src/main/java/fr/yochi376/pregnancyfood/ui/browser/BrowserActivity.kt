@@ -15,10 +15,7 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import fr.yochi376.pregnancyfood.R
-import fr.yochi376.pregnancyfood.core.model.FoodGroup
-import fr.yochi376.pregnancyfood.core.model.FoodModel
-import fr.yochi376.pregnancyfood.core.model.Mineral
-import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.ui.base.BaseActivity
 import fr.yochi376.pregnancyfood.ui.browser.adapter.FoodLinesAdapter
 import fr.yochi376.pregnancyfood.util.IntentFactory
@@ -38,6 +35,7 @@ class BrowserActivity: BaseActivity() {
         const val EXTRA_FILTER_GROUP = "extra.filter_group"
         const val EXTRA_FILTER_MINERAL = "extra.filter_mineral"
         const val EXTRA_FILTER_VITAMIN = "extra.filter_vitamin"
+        const val EXTRA_ADVICE = "extra.advice"
 
     }
 
@@ -50,6 +48,7 @@ class BrowserActivity: BaseActivity() {
     private lateinit var filterFoodGroup: FoodGroup
     private var filterMineral: Mineral? = null
     private var filterVitamin: Vitamin? = null
+    private var advice: AdviceModel? = null
 
     private lateinit var foodAdapter: FoodLinesAdapter
 
@@ -139,6 +138,10 @@ class BrowserActivity: BaseActivity() {
         intent.extras?.takeIf { it.containsKey(EXTRA_FILTER_VITAMIN) }?.run {
             filterVitamin = Vitamin.valueOf(getString(EXTRA_FILTER_VITAMIN)!!)
         }
+
+        intent.extras?.takeIf { it.containsKey(EXTRA_ADVICE) }?.run {
+            advice = getParcelable(EXTRA_ADVICE)!!
+        }
     }
 
     private fun initTitle() {
@@ -162,6 +165,7 @@ class BrowserActivity: BaseActivity() {
         foodAdapter = FoodLinesAdapter(
             filterMineral = filterMineral,
             filterVitamin = filterVitamin,
+            advice = advice,
             clickListener = ::onFoodLineClicked)
         rcv_browser.adapter = foodAdapter
     }

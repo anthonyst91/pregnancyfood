@@ -12,10 +12,10 @@ class FoodLineViewHolder(itemView: View): AbstractFoodLineViewHolder(itemView) {
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    override fun bind(food: FoodModel,
-                      mineralFilter: Mineral?,
-                      vitaminFilter: Vitamin? ) {
-        super.bind(food, mineralFilter, vitaminFilter)
+    override fun bindFood(food: FoodModel,
+                          mineralFilter: Mineral?,
+                          vitaminFilter: Vitamin? ) {
+        super.bindFood(food, mineralFilter, vitaminFilter)
 
         ivIcon.apply {
             setImageResource(food.getFoodStatus().iconRes)

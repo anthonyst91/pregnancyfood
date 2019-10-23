@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.annotation.CallSuper
 import androidx.recyclerview.widget.RecyclerView
 import fr.yochi376.pregnancyfood.R
+import fr.yochi376.pregnancyfood.core.model.AdviceModel
 import fr.yochi376.pregnancyfood.core.model.FoodModel
 import fr.yochi376.pregnancyfood.core.model.Mineral
 import fr.yochi376.pregnancyfood.core.model.Vitamin
@@ -24,12 +25,17 @@ abstract class AbstractFoodLineViewHolder(itemView: View): RecyclerView.ViewHold
     ////////////////////////////////////////////
 
     @CallSuper
-    internal open fun bind(food: FoodModel,
-                           mineralFilter: Mineral? = null,
-                           vitaminFilter: Vitamin? = null) {
+    internal open fun bindFood(food: FoodModel,
+                               mineralFilter: Mineral? = null,
+                               vitaminFilter: Vitamin? = null) {
         tvName.apply {
             text = food.getFoodName(context)
         }
+    }
+
+    @CallSuper
+    internal open fun bindAdvice(advice: AdviceModel) {
+        //ignore here, let the children override this method
     }
 
 }
