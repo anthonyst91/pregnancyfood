@@ -165,6 +165,8 @@ class FoodDetailsActivity: BaseActivity() {
 
             // Vitamins values
 
+            fillVitaminInto(context, this, Vitamin.A1, tv_value_vitamin_a1, tv_name_vitamin_a1)
+            fillVitaminInto(context, this, Vitamin.A2, tv_value_vitamin_a2, tv_name_vitamin_a2)
             fillVitaminInto(context, this, Vitamin.B1, tv_value_vitamin_b1, tv_name_vitamin_b1)
             fillVitaminInto(context, this, Vitamin.B2, tv_value_vitamin_b2, tv_name_vitamin_b2)
             fillVitaminInto(context, this, Vitamin.B3, tv_value_vitamin_b3, tv_name_vitamin_b3)
@@ -189,7 +191,6 @@ class FoodDetailsActivity: BaseActivity() {
             tv_value_water.text = Misc.WATER.getReadableValueFor(context, this)
             tv_value_lipids.text = Misc.LIPIDS.getReadableValueFor(context, this)
             tv_value_sat_fatty_acids.text = Misc.SAT_FATTY_ACIDS.getReadableValueFor(context, this)
-            tv_value_beta_carotene.text = Misc.BETA_CAROTENE.getReadableValueFor(context, this)
             tv_value_alcohol.text = Misc.ALCOHOL.getReadableValueFor(context, this)
             tv_value_organic_acids.text = Misc.ORGANIC_ACIDS.getReadableValueFor(context, this)
             tv_value_cholesterol.text = Misc.CHOLESTEROL.getReadableValueFor(context, this)

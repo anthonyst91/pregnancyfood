@@ -12,7 +12,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5"/>
+        app:layout_constraintGuide_percent="0.65"/>
 
     <TextView
         android:id="@+id/tv_misc_title"
@@ -333,41 +333,6 @@
         tools:text="-"/>
 
     <ImageView
-        android:id="@+id/iv_beta_carotene"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintTop_toTopOf="@+id/tv_name_beta_carotene"
-        app:layout_constraintBottom_toBottomOf="@+id/tv_name_beta_carotene"
-        app:layout_constraintStart_toStartOf="parent"
-        android:src="@drawable/ic_launcher_background"
-        android:background="@color/color_row_highlight"
-        android:visibility="gone"/>
-    <TextView
-        android:id="@+id/tv_name_beta_carotene"
-        style="@style/TextAppearance.MaterialComponents.Body1"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/tv_name_sat_fatty_acids"
-        app:layout_constraintStart_toEndOf="@+id/iv_beta_carotene"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical"
-        android:paddingStart="@dimen/margin_small"
-        android:text="@string/misc_beta_carotene"
-        android:background="@color/color_row_highlight"/>
-    <TextView
-        android:id="@+id/tv_value_beta_carotene"
-        style="@style/TextAppearance.MaterialComponents.Body2"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintTop_toTopOf="@+id/tv_name_beta_carotene"
-        app:layout_constraintBottom_toBottomOf="@+id/tv_name_beta_carotene"
-        app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center_vertical|end"
-        android:background="@color/color_row_highlight"
-        tools:text="-"/>
-
-    <ImageView
         android:id="@+id/iv_alcohol"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -382,7 +347,7 @@
         style="@style/TextAppearance.MaterialComponents.Body1"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/tv_name_beta_carotene"
+        app:layout_constraintTop_toBottomOf="@+id/tv_name_sat_fatty_acids"
         app:layout_constraintStart_toEndOf="@+id/iv_alcohol"
         app:layout_constraintEnd_toEndOf="@+id/guideline_vertical"
         android:paddingStart="@dimen/margin_small"

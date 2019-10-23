@@ -180,6 +180,8 @@ class FoodRepository(val context: Context) {
                          vitamin: Vitamin) {
         list.sortWith(Comparator { v1, v2 ->
             when (vitamin) {
+                Vitamin.A1 -> v2.getVitaminA1Value().compareTo(v1.getVitaminA1Value())
+                Vitamin.A2 -> v2.getVitaminA2Value().compareTo(v1.getVitaminA2Value())
                 Vitamin.B1 -> v2.getVitaminB1Value().compareTo(v1.getVitaminB1Value())
                 Vitamin.B2 -> v2.getVitaminB2Value().compareTo(v1.getVitaminB2Value())
                 Vitamin.B3 -> v2.getVitaminB3Value().compareTo(v1.getVitaminB3Value())

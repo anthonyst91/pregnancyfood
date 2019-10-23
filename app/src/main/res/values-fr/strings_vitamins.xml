@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string name="vitamin_a1">Vitamin A (bêta carotène)</string>
+    <string name="vitamin_a2">Vitamin A (rétinol)</string>
     <string name="vitamin_b1">Vitaminee B1</string>
     <string name="vitamin_b2">Vitamine B2</string>
     <string name="vitamin_b3">Vitamine B3 (PP)</string>

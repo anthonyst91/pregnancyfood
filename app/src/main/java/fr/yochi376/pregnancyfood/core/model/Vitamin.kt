@@ -9,6 +9,14 @@ enum class Vitamin(val unit: String,
                    @StringRes val nameRes: Int,
                    @DrawableRes val iconRes: Int) {
 
+    A1("μg/100g",
+        R.string.vitamin_a1,
+        R.drawable.ic_vitamin_a1),
+
+    A2("μg/100g",
+        R.string.vitamin_a2,
+        R.drawable.ic_vitamin_a2),
+
     B1("mg/100g",
         R.string.vitamin_b1,
         R.drawable.ic_vitamin_b1),
@@ -63,6 +71,8 @@ enum class Vitamin(val unit: String,
 
     fun getReadableValueFor(context: Context,
                             food: FoodModel) = when (this) {
+        A1 -> formatValue(context, food.betaCarotene)
+        A2 -> formatValue(context, food.vitaminAretinol)
         B1 -> formatValue(context, food.vitaminB1)
         B2 -> formatValue(context, food.vitaminB2)
         B3 -> formatValue(context, food.vitaminB3)
