@@ -21,12 +21,12 @@ class FoodLineAdvancedViewHolder(itemView: View): AbstractFoodLineViewHolder(ite
     // Business Methods ////////////////////////
     ////////////////////////////////////////////
 
-    override fun bind(food: FoodModel,
-                      mineralFilter: Mineral?,
-                      vitaminFilter: Vitamin? ) {
-        super.bind(food, mineralFilter, vitaminFilter)
+    override fun bindFood(food: FoodModel,
+                          mineralFilter: Mineral?,
+                          vitaminFilter: Vitamin? ) {
+        super.bindFood(food, mineralFilter, vitaminFilter)
 
-        ivIcon.apply {
+        ivIcon?.apply {
             setImageResource(food.getFoodGroup().icon1Res)
         }
 
