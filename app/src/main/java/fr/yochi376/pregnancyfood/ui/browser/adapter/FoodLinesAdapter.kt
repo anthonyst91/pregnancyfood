@@ -47,7 +47,7 @@ class FoodLinesAdapter(var foods: List<FoodModel> = listOf(),
             }
             else -> {
                 val view = inflater.inflate(R.layout.row_food_browser_header, parent, false)
-                FoodLineAdvancedViewHolder(view)
+                FoodLinesHeaderViewHolder(view)
             }
         }
     }

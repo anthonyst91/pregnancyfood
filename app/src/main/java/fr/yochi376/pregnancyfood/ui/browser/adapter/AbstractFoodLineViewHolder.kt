@@ -17,8 +17,8 @@ abstract class AbstractFoodLineViewHolder(itemView: View): RecyclerView.ViewHold
     // Attributes //////////////////////////////
     ////////////////////////////////////////////
 
-    protected val ivIcon: ImageView = itemView.findViewById(R.id.iv_icon)
-    private val tvName = itemView.findViewById<TextView>(R.id.tv_name)
+    protected val ivIcon: ImageView? = itemView.findViewById(R.id.iv_icon)
+    private val tvName = itemView.findViewById<TextView?>(R.id.tv_name)
 
     ////////////////////////////////////////////
     // Business Methods ////////////////////////
@@ -28,7 +28,7 @@ abstract class AbstractFoodLineViewHolder(itemView: View): RecyclerView.ViewHold
     internal open fun bindFood(food: FoodModel,
                                mineralFilter: Mineral? = null,
                                vitaminFilter: Vitamin? = null) {
-        tvName.apply {
+        tvName?.apply {
             text = food.getFoodName(context)
         }
     }

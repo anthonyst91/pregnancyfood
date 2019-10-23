@@ -26,7 +26,7 @@ class FoodLineAdvancedViewHolder(itemView: View): AbstractFoodLineViewHolder(ite
                           vitaminFilter: Vitamin? ) {
         super.bindFood(food, mineralFilter, vitaminFilter)
 
-        ivIcon.apply {
+        ivIcon?.apply {
             setImageResource(food.getFoodGroup().icon1Res)
         }
 

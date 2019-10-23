@@ -87,6 +87,23 @@ enum class Vitamin(val unit: String,
         K2 -> formatValue(context, food.vitaminK2)
     }
 
+    fun getAdvice(): AdviceModel = when (this) {
+        A1 -> AdviceModel(R.string.vitamin_a1_advice, iconRes)
+        A2 -> AdviceModel(R.string.vitamin_a2_advice, iconRes)
+        B1 -> AdviceModel(R.string.vitamin_b1_advice, iconRes)
+        B2 -> AdviceModel(R.string.vitamin_b2_advice, iconRes)
+        B3 -> AdviceModel(R.string.vitamin_b3_advice, iconRes)
+        B5 -> AdviceModel(R.string.vitamin_b5_advice, iconRes)
+        B6 -> AdviceModel(R.string.vitamin_b6_advice, iconRes)
+        B9 -> AdviceModel(R.string.vitamin_b9_advice, iconRes)
+        B12 -> AdviceModel(R.string.vitamin_b12_advice, iconRes)
+        C -> AdviceModel(R.string.vitamin_c_advice, iconRes)
+        D -> AdviceModel(R.string.vitamin_d_advice, iconRes)
+        E -> AdviceModel(R.string.vitamin_e_advice, iconRes)
+        K1 -> AdviceModel(R.string.vitamin_k1_advice, iconRes)
+        K2 -> AdviceModel(R.string.vitamin_k2_advice, iconRes)
+    }
+
     ////////////////////////////////////////////
     // Private Methods /////////////////////////
     ////////////////////////////////////////////

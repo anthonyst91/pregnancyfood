@@ -16,4 +16,19 @@
     <string name="vitamin_k1">Vitamin K1</string>
     <string name="vitamin_k2">Vitamin K2</string>
 
+    <string name="vitamin_a1_advice">Vitamin A (beta carotene)</string>
+    <string name="vitamin_a2_advice">Vitamin A (retinol)</string>
+    <string name="vitamin_b1_advice">Vitamin B1</string>
+    <string name="vitamin_b2_advice">Vitamin B2</string>
+    <string name="vitamin_b3_advice">Vitamin B3 (PP)</string>
+    <string name="vitamin_b5_advice">Vitamin B5</string>
+    <string name="vitamin_b6_advice">Vitamin B6</string>
+    <string name="vitamin_b9_advice">Vitamin B9</string>
+    <string name="vitamin_b12_advice">Vitamin B12</string>
+    <string name="vitamin_c_advice">Vitamin C</string>
+    <string name="vitamin_d_advice">Vitamin D</string>
+    <string name="vitamin_e_advice">Vitamin E</string>
+    <string name="vitamin_k1_advice">Vitamin K1</string>
+    <string name="vitamin_k2_advice">Vitamin K2</string>
+
 </resources>
