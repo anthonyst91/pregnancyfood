@@ -88,7 +88,9 @@ class MineralsFragment : BaseFragment() {
         view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
 
         context?.let {
-            val intent = IntentFactory.getBrowserIntent(it, FoodGroup.ALL, mineral = mineral)
+            val intent = IntentFactory.getBrowserIntent(it, FoodGroup.ALL,
+                mineral = mineral, advice = mineral.getAdvice()
+            )
             val options = ActivityOptionsCompat.makeScaleUpAnimation(
                 view, 0, 0, view.width, view.height).toBundle()
             ActivityCompat.startActivity(it, intent, options)
