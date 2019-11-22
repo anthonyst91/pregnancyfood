@@ -12,7 +12,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5"/>
+        app:layout_constraintGuide_percent="0.65"/>
 
     <TextView
         android:id="@+id/tv_vitamins_title"
@@ -34,6 +34,71 @@
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <ImageView
+        android:id="@+id/iv_vitamin_a1"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="@+id/tv_name_vitamin_a1"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_name_vitamin_a1"
+        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/ic_vitamin_a1"/>
+    <TextView
+        android:id="@+id/tv_name_vitamin_a1"
+        style="@style/TextAppearance.MaterialComponents.Body1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/space_title"
+        app:layout_constraintStart_toEndOf="@+id/iv_vitamin_a1"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical"
+        android:paddingStart="@dimen/margin_small"
+        android:text="@string/vitamin_a1"/>
+    <TextView
+        android:id="@+id/tv_value_vitamin_a1"
+        style="@style/TextAppearance.MaterialComponents.Body2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="@+id/tv_name_vitamin_a1"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_name_vitamin_a1"
+        app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center_vertical|end"
+        tools:text="5.2 mg/100g"/>
+
+    <ImageView
+        android:id="@+id/iv_vitamin_a2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="@+id/tv_name_vitamin_a2"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_name_vitamin_a2"
+        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/ic_vitamin_a2"
+        android:background="@color/color_row_highlight"/>
+    <TextView
+        android:id="@+id/tv_name_vitamin_a2"
+        style="@style/TextAppearance.MaterialComponents.Body1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/iv_vitamin_a1"
+        app:layout_constraintStart_toEndOf="@+id/iv_vitamin_a2"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical"
+        android:paddingStart="@dimen/margin_small"
+        android:text="@string/vitamin_a2"
+        android:background="@color/color_row_highlight"/>
+    <TextView
+        android:id="@+id/tv_value_vitamin_a2"
+        style="@style/TextAppearance.MaterialComponents.Body2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="@+id/tv_name_vitamin_a2"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_name_vitamin_a2"
+        app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center_vertical|end"
+        android:background="@color/color_row_highlight"
+        tools:text="3.6 mg/100g"/>
+
+    <ImageView
         android:id="@+id/iv_vitamin_b1"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -47,7 +112,7 @@
         style="@style/TextAppearance.MaterialComponents.Body1"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/space_title"
+        app:layout_constraintTop_toBottomOf="@+id/iv_vitamin_a2"
         app:layout_constraintStart_toEndOf="@+id/iv_vitamin_b1"
         app:layout_constraintEnd_toEndOf="@+id/guideline_vertical"
         android:paddingStart="@dimen/margin_small"

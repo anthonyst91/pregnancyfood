@@ -4,10 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import fr.yochi376.pregnancyfood.R
-import fr.yochi376.pregnancyfood.core.model.FoodGroup
-import fr.yochi376.pregnancyfood.core.model.FoodModel
-import fr.yochi376.pregnancyfood.core.model.Mineral
-import fr.yochi376.pregnancyfood.core.model.Vitamin
+import fr.yochi376.pregnancyfood.core.model.*
 import fr.yochi376.pregnancyfood.ui.browser.BrowserActivity
 import fr.yochi376.pregnancyfood.ui.details.FoodDetailsActivity
 
@@ -25,15 +22,18 @@ object IntentFactory {
      * @param foodGroup The food group filter
      * @param mineral The mineral filter
      * @param vitamin The vitamin filter
+     * @param advice Optional advice to be displayed at the top of the list
      */
     fun getBrowserIntent(context: Context,
                          foodGroup: FoodGroup = FoodGroup.ALL,
                          mineral: Mineral? = null,
-                         vitamin: Vitamin? = null): Intent {
+                         vitamin: Vitamin? = null,
+                         advice: AdviceModel? = null): Intent {
         val intent = Intent(context, BrowserActivity::class.java)
         intent.putExtra(BrowserActivity.EXTRA_FILTER_GROUP, foodGroup.name)
         mineral?.let { intent.putExtra(BrowserActivity.EXTRA_FILTER_MINERAL, it.name) }
         vitamin?.let { intent.putExtra(BrowserActivity.EXTRA_FILTER_VITAMIN, it.name) }
+        advice?.let { intent.putExtra(BrowserActivity.EXTRA_ADVICE, advice) }
         return intent
     }
 

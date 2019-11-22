@@ -199,6 +199,22 @@ data class FoodModel(
     ////////////////////////////////////////////
 
     /**
+     * Amount of A vitamin (retinol) in this food
+     * Unit: μg/100g
+     */
+    @ColumnInfo(name = "retinol")
+    @field:Json(name = "retinol")
+    val vitaminAretinol: String,
+
+    /**
+     * Amount of A vitamin (beta carotene) in this food
+     * Unit: μg/100g
+     */
+    @ColumnInfo(name = "betaCarotene")
+    @field:Json(name = "betaCarotene")
+    val betaCarotene: String,
+
+    /**
      * Amount of D vitamin in this food
      * Unit: μg/100g
      */
@@ -431,22 +447,6 @@ data class FoodModel(
     val polyunsaturatedFattyAcids: String,
 
     /**
-     * Amount of retinol in this food
-     * Unit: μg/100g
-     */
-    @ColumnInfo(name = "retinol")
-    @field:Json(name = "retinol")
-    val retinol: String,
-
-    /**
-     * Amount of beta carotene in this food
-     * Unit: μg/100g
-     */
-    @ColumnInfo(name = "betaCarotene")
-    @field:Json(name = "betaCarotene")
-    val betaCarotene: String,
-
-    /**
      * Amount of alcohol in this food
      * Unit: g/100g
      */
@@ -582,6 +582,10 @@ data class FoodModel(
     fun getSeleniumValue(): Float = selenium.getFloatValue()
 
     fun getIodineValue(): Float = iodine.getFloatValue()
+
+    fun getVitaminA1Value(): Float = betaCarotene.getFloatValue()
+
+    fun getVitaminA2Value(): Float = vitaminAretinol.getFloatValue()
 
     fun getVitaminB1Value(): Float = vitaminB1.getFloatValue()
 

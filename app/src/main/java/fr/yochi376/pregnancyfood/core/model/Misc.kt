@@ -45,10 +45,6 @@ enum class Misc(val unit: String,
         R.string.misc_sat_fatty_acids,
         R.drawable.ic_launcher_background),
 
-    BETA_CAROTENE("μg/100g",
-        R.string.misc_beta_carotene,
-        R.drawable.ic_launcher_background),
-
     ALCOHOL("g/100g",
         R.string.misc_alcohol,
         R.drawable.ic_launcher_background),
@@ -92,7 +88,6 @@ enum class Misc(val unit: String,
         WATER -> formatValue(context, food.water)
         LIPIDS -> formatValue(context, food.lipids)
         SAT_FATTY_ACIDS -> formatValue(context, food.saturatedFattyAcids)
-        BETA_CAROTENE -> formatValue(context, food.betaCarotene)
         ALCOHOL -> formatValue(context, food.alcohol)
         ORGANIC_ACIDS -> formatValue(context, food.organicAcids)
         CHOLESTEROL -> formatValue(context, food.cholesterol)

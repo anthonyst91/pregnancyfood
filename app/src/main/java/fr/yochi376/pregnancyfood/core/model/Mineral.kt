@@ -72,6 +72,20 @@ enum class Mineral(val unit: String,
         IODINE -> formatValue(context, food.iodine)
     }
 
+    fun getAdvice(): AdviceModel = when (this) {
+        SODIUM -> AdviceModel(R.string.mineral_sodium_advice, iconRes)
+        MAGNESIUM -> AdviceModel(R.string.mineral_magnesium_advice, iconRes)
+        PHOSPHORUS -> AdviceModel(R.string.mineral_phosphorus_advice, iconRes)
+        POTASSIUM -> AdviceModel(R.string.mineral_potassium_advice, iconRes)
+        CALCIUM -> AdviceModel(R.string.mineral_calcium_advice, iconRes)
+        MANGANESE -> AdviceModel(R.string.mineral_manganese_advice, iconRes)
+        IRON -> AdviceModel(R.string.mineral_iron_advice, iconRes)
+        COPPER -> AdviceModel(R.string.mineral_copper_advice, iconRes)
+        ZINC -> AdviceModel(R.string.mineral_zinc_advice, iconRes)
+        SELENIUM -> AdviceModel(R.string.mineral_selenium_advice, iconRes)
+        IODINE -> AdviceModel(R.string.mineral_iodine_advice, iconRes)
+    }
+
     ////////////////////////////////////////////
     // Private Methods /////////////////////////
     ////////////////////////////////////////////

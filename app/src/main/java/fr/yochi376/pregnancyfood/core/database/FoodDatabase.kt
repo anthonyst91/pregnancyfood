@@ -23,7 +23,7 @@ abstract class FoodDatabase internal constructor(): RoomDatabase() {
         private const val ASSETS_DATABASE_PATH = "database/food_db.v%d.sqlite"
 
         const val DATABASE_NAME = "food_database"
-        const val DATABASE_VERSION = 1
+        const val DATABASE_VERSION = 2
 
         private var instance: FoodDatabase? = null
 
@@ -36,6 +36,7 @@ abstract class FoodDatabase internal constructor(): RoomDatabase() {
                 instance = Room
                     .databaseBuilder(context, FoodDatabase::class.java, DATABASE_NAME)
                     .createFromAsset(databasePath)
+                    .fallbackToDestructiveMigration()
                     .build()
             }
             return instance!!
